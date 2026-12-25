@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>投资学 · 期末通关</title>
+<style>
+
+:root{
+  --bg:#f5efe3; --paper:#fffdf8; --ink:#1c2a3a; --muted:#6b6455; --line:#e4d9c3;
+  --red:#b5402f; --gold:#c8912f; --teal:#2f7d6d; --navy:#1b2a41;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); line-height:1.75;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background-color:var(--bg);
+  background-image:radial-gradient(rgba(170,140,90,.09) 1px, transparent 1px);
+  background-size:22px 22px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Noto Serif SC","Songti SC","SimSun",serif}
+button{font-family:inherit}
+header.top{position:sticky;top:0;z-index:60;background:rgba(245,239,227,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:"Noto Serif SC",serif;font-weight:900;font-size:19px;letter-spacing:.5px;color:var(--navy);white-space:nowrap;cursor:pointer;background:none;border:none;padding:0}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
+nav button{border:1.5px solid transparent;background:transparent;font-size:14px;font-weight:700;color:var(--muted);padding:6px 13px;border-radius:999px;cursor:pointer;transition:all .15s}
+nav button:hover{color:var(--navy);background:#ece3d0}
+nav button.on{background:var(--navy);color:#fff}
+nav button.on:hover{background:var(--navy);color:#fff}
+
+/* ===== 首页 Hero ===== */
+#hero{max-width:1080px;margin:18px auto 0;padding:0 18px}
+.hero-card{background:linear-gradient(135deg,#fff8ea,#fdf1dc);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(90,70,30,.08)}
+.hero-text{padding:24px 28px 8px}
+.hero-text .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:#8a4b1f;background:#f3dfb8;padding:3px 11px;border-radius:999px}
+.hero-text h1{font-size:34px;margin:10px 0 6px;letter-spacing:1px;color:var(--navy)}
+.hero-text p{margin:0;color:var(--muted);max-width:800px;font-size:15px}
+.hero-img{display:block;width:100%;height:auto}
+body:not([data-view="home"]) #hero{display:none}
+
+main{max-width:1080px;margin:0 auto;padding:18px 18px 60px}
+footer.foot{max-width:1080px;margin:0 auto;padding:0 18px 60px;font-size:12.5px;color:#9a8f78;line-height:1.8}
+
+/* ===== 通用 ===== */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:center}
+.stat b{display:block;font-family:"Noto Serif SC",serif;font-size:25px;color:var(--navy);line-height:1.3}
+.stat span{font-size:13px;color:var(--muted)}
+.sec{margin-top:26px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head h2{font-size:22px;margin:0;position:relative;padding-left:14px}
+.sec-head h2::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:3px;background:var(--red)}
+.sec-head p{margin:0;color:var(--muted);font-size:14px}
+.ch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ch-card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:14px 16px 12px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .15s, box-shadow .15s}
+.ch-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(60,40,10,.1)}
+.ch-card-top{display:flex;align-items:center;gap:6px}
+.ch-emoji{font-size:20px}
+.ch-no{font-size:12px;font-weight:700;color:#fff;background:var(--c);padding:1px 8px;border-radius:999px}
+.ch-name{font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px}
+.ch-card p{margin:0;font-size:13.5px;line-height:1.7;color:#3c3a35;flex:1}
+.mini-bar{height:6px;background:#ece3d0;border-radius:99px;overflow:hidden}
+.mini-bar i{display:block;height:100%;background:var(--c);border-radius:99px;transition:width .3s}
+.ch-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+/* 计划 */
+.plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.plan-col{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.plan-head{margin-bottom:6px}
+.plan-day{font-family:"Noto Serif SC",serif;font-weight:900;font-size:18px}
+.plan-time{font-size:12px;color:#fff;background:var(--red);border-radius:99px;padding:1px 9px;margin-left:8px;vertical-align:2px}
+.plan-sub{font-size:13px;color:var(--muted);display:block;margin-top:1px}
+.task{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px dashed #eadfca}
+.task:last-child{border-bottom:0}
+.task label{display:flex;gap:8px;flex:1;cursor:pointer;font-size:14px;line-height:1.6}
+.task input{margin-top:5px;accent-color:var(--teal);width:16px;height:16px;flex:none;cursor:pointer}
+.task.done span{text-decoration:line-through;color:#a39a86}
+.go-btn{flex:none;font-size:12px;font-weight:700;border:1px solid var(--line);background:#f7f0e0;color:#8a5a2b;border-radius:999px;padding:2px 10px;cursor:pointer;white-space:nowrap}
+.go-btn:hover{background:#efe2c6}
+.note-box{margin-top:14px;background:#fff4e5;border:1px dashed var(--red);border-radius:14px;padding:12px 16px;font-size:14px;color:#5a3a22}
+
+/* 章节 */
+.ch-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ch-tab{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:#5d5647;cursor:pointer}
+.ch-tab:hover{border-color:var(--c);color:var(--c)}
+.ch-tab.on{background:var(--c);border-color:var(--c);color:#fff}
+.ch-hero{background:linear-gradient(135deg,var(--paper),#fbf3e2);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:20px;padding:18px 24px;margin-bottom:16px}
+.ch-hero .kicker{font-size:13px;color:var(--muted);letter-spacing:.5px}
+.ch-hero h2{margin:4px 0 12px;font-size:28px}
+.oneline{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start}
+.oneline span{flex:none;font-size:12px;font-weight:800;color:#fff;background:var(--c);padding:3px 10px;border-radius:999px;margin-top:3px;white-space:nowrap}
+.oneline p{margin:0;font-size:15.5px;font-weight:700;color:#2a2a2a;font-family:"Noto Serif SC",serif}
+.visual{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 18px 14px;margin-bottom:16px}
+.visual-t{font-weight:800;font-size:15px;color:#8a4b1f;margin-bottom:10px}
+.visual-t::before{content:"▍";color:var(--gold);margin-right:2px}
+.dg-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+svg.dg{display:block;width:100%;min-width:560px;height:auto;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+svg.dg .dt{font-size:15px;font-weight:700}
+svg.dg .dw{font-size:14px;font-weight:700;fill:#fff}
+svg.dg .ds{font-size:12.5px;fill:#5d5647}
+svg.dg .dk{font-size:13px;font-weight:700;fill:#b5402f}
+.dg-cap{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs-card{border-radius:16px;padding:12px 16px;border:1px solid var(--line)}
+.vs-card h4{margin:0 0 6px;font-size:15.5px}
+.vs-card ul{margin:0;padding-left:18px;font-size:14px}
+.vs-card p{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1.65}
+.vs-nb{background:#f1f4f8;border-color:#c9d4e0}
+.vs-eq{background:#fdf3e3;border-color:#e9cf9f}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13.5px;background:#faf3e4;border:1px solid #ead9b8;border-radius:10px;padding:5px 10px;line-height:1.55}
+.chip b{color:var(--red)}
+
+.pt{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px 20px 10px;margin-bottom:14px}
+.pt.is-s{border-left:6px solid var(--red)}
+.pt-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.pt-head h3{margin:0;font-size:18px;flex:1;min-width:200px;line-height:1.5}
+.pg{font-size:12px;color:var(--muted);background:#f1e9d8;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tier{font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.tier-S{background:#b5402f;color:#fff}
+.tier-A{background:#e9b24c;color:#3d2a00}
+.tier-B{background:#d8d2c4;color:#5a5548}
+.ans{margin:6px 0 4px;padding-left:20px}
+.ans li{margin:5px 0;font-size:15px;line-height:1.78}
+.kw{color:var(--red);font-weight:800}
+.tip{margin:8px 0 6px;background:#eef6f3;border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:7px 12px;font-size:14px;color:#294f46}
+.pt-foot{display:flex;justify-content:flex-end;margin-top:2px}
+.star{font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:3px 12px;cursor:pointer}
+.star.on{background:#fff4e5;border-color:var(--gold);color:#8a4b1f}
+.tbl-scroll{overflow-x:auto;margin:10px 0 6px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:520px;border:1px solid var(--line)}
+.tbl th{background:var(--navy);color:#fff;font-weight:700;text-align:left;padding:8px 12px;font-size:13.5px}
+.tbl td{padding:8px 12px;border-top:1px solid #eee3cf;vertical-align:top;background:#fff}
+.tbl td.rowh{font-weight:700;background:#faf3e4;white-space:nowrap;color:#5d4a2c}
+.tbl-title{font-size:16px;margin:14px 0 4px}
+.ch-nav{display:flex;justify-content:space-between;margin-top:16px}
+.ch-nav button{font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 16px;cursor:pointer;color:var(--ink)}
+.ch-nav button:hover{border-color:var(--gold)}
+
+/* 闪卡 */
+.deck-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.deck{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:#5d5647;cursor:pointer}
+.deck:hover{border-color:var(--gold)}
+.deck.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.flash-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.flash-top .bar{flex:1;height:8px;border-radius:99px;background:#e8dcc4;overflow:hidden}
+.flash-top .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px}
+.flash{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 28px;min-height:260px;cursor:pointer;box-shadow:0 10px 26px rgba(80,55,20,.08);display:flex;flex-direction:column;user-select:none}
+.flash.back{background:#fffcf3;cursor:default}
+.flash-tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.ch-pill{font-size:12px;font-weight:700;color:#fff;background:var(--c);padding:2px 10px;border-radius:999px}
+.ok-pill{font-size:12px;font-weight:700;color:#8a4b1f;background:#fff0d4;padding:2px 10px;border-radius:999px}
+.f-front{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;padding:10px 0}
+.f-q{font-family:"Noto Serif SC",serif;font-size:26px;font-weight:900;line-height:1.5}
+.f-hint{font-size:13px;color:#a89a7c}
+.f-back{animation:pop .25s ease}
+.f-a-label{font-family:"Noto Serif SC",serif;font-weight:800;font-size:15.5px;color:#8a4b1f;border-bottom:2px dashed #ecd9b0;padding-bottom:8px;margin-bottom:8px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.flash-ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.flash-ctrl button{font-weight:700;font-size:15px;padding:10px 22px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;color:var(--ink)}
+.flash-ctrl button:hover{transform:translateY(-1px)}
+.flash-ctrl .no{background:#fdecea;border-color:#f0b9b2;color:#a33224}
+.flash-ctrl .yes{background:#e6f4ee;border-color:#9fd3bf;color:#1f6b58}
+.shuf{display:flex;justify-content:center;margin-top:10px}
+.shuf button{font-size:13px;font-weight:700;border:1px dashed var(--line);background:transparent;border-radius:999px;padding:4px 14px;cursor:pointer;color:var(--muted)}
+
+/* 刷题 */
+.quiz-pick{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.pool-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q-msg{margin-top:12px;background:#fff4e5;border:1px dashed var(--red);border-radius:12px;padding:8px 14px;font-size:14px;color:#8a3b22}
+.q-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 8px 22px rgba(80,55,20,.06)}
+.q-meta{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:10px;flex-wrap:wrap}
+.q-type{background:#f1e9d8;border-radius:999px;padding:1px 9px;font-weight:700}
+.q-text{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:800;line-height:1.65;margin-bottom:14px}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;font-size:15.5px;padding:11px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;display:flex;gap:10px;line-height:1.6;color:var(--ink);align-items:flex-start}
+.opt:hover{border-color:var(--gold);background:#fffaf0}
+.opt .lt{flex:none;width:26px;height:26px;border-radius:50%;background:#f1e9d8;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+.opt.right{border-color:#2f9a7e;background:#e9f6f0}
+.opt.right .lt{background:#2f9a7e;color:#fff}
+.opt.wrong{border-color:#d2543f;background:#fdeeeb}
+.opt.wrong .lt{background:#d2543f;color:#fff}
+.opt.dis{cursor:default}
+.opt.dis:hover{background:inherit}
+.fill-row{display:flex;gap:10px;flex-wrap:wrap}
+.fill-row input{flex:1;min-width:200px;font-size:16px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;outline:none;color:var(--ink)}
+.fill-row input:focus{border-color:var(--gold)}
+.btn{font-weight:700;font-size:15px;padding:10px 20px;border-radius:14px;border:none;background:var(--navy);color:#fff;cursor:pointer}
+.btn:hover{opacity:.92}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.q-res{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:14.5px;line-height:1.75}
+.q-res.ok{background:#e9f6f0;border:1px solid #9fd3bf}
+.q-res.bad{background:#fdeeeb;border:1px solid #f0b9b2}
+.q-res b.v{color:var(--red)}
+.q-res .go-btn{margin-top:6px}
+.q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap}
+.wlist{padding-left:22px;font-size:14.5px;line-height:1.7}
+.wlist li{margin-bottom:8px}
+.ans-inline{color:var(--red);font-weight:700}
+
+/* 考前10分钟 */
+.cram-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cram-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px 18px}
+.cram-card.wide{grid-column:1 / -1}
+.cram-card h3{margin:0 0 10px;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.step{background:#fff8ea;border:1px solid #ecd9b0;border-radius:14px;padding:10px 12px;position:relative}
+.step b{display:block;font-family:"Noto Serif SC",serif;font-size:16px;color:#8a4b1f}
+.step span{font-size:12.5px;color:var(--muted);line-height:1.55;display:block}
+.step i{position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-style:normal;font-size:18px;color:var(--gold);z-index:2}
+.step:last-child i{display:none}
+.quote{font-size:13.5px;color:#4d4636;margin:0;line-height:1.8}
+
+/* 响应式 */
+@media(max-width:860px){
+  .ch-grid{grid-template-columns:repeat(2,1fr)}
+  .plan-grid{grid-template-columns:1fr}
+  .cram-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .step i{display:none}
+  .vs-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .ch-grid{grid-template-columns:1fr}
+  .hero-text{padding:18px 18px 4px}
+  .hero-text h1{font-size:26px}
+  .f-q{font-size:21px}
+  .flash{padding:18px 16px}
+  .q-text{font-size:18px}
+  .q-card{padding:16px 14px}
+  .top-in{padding:8px 12px}
+  nav{margin-left:0}
+  nav button{font-size:13px;padding:5px 10px}
+  main{padding:14px 12px 56px}
+  #hero{padding:0 12px;margin-top:12px}
+  footer.foot{padding:0 12px 50px}
+  .ch-hero{padding:14px 16px}
+  .ch-hero h2{font-size:23px}
+  .oneline{flex-direction:column;gap:6px}
+  .pt{padding:13px 14px 8px}
+}
+
+
+/* ===== 投资学打星版 · 在《国际商法》壳基础上的补充样式 ===== */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ch-card .ch-emoji{width:36px;height:36px;border-radius:12px;background:#f7eedf;display:inline-flex;align-items:center;justify-content:center;font-size:18px;flex:none;border:none;color:var(--c)}
+.ch-card .ch-name{font-size:16.5px}
+.ch-no{background:var(--c)}
+.cat-grid .ch-card p{min-height:3.4em}
+.tier{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap;line-height:1.6}
+.tier-t1{background:#fff0d4;color:#8a5a1f;border:1px solid #edd3a3}
+.tier-t3{background:#f6d58a;color:#5a3b00}
+.tier-t5{background:#b5402f;color:#fff}
+.tier-pending{background:#e9e2d2;color:#6b6455}
+.tier-special{background:#dbe7f4;color:#244b78}
+
+.plain-box{background:#fff7e8;border:1px solid #eed9b5;border-radius:12px;padding:10px 14px;margin:8px 0 10px;font-size:14.5px;color:#4a3c25;line-height:1.78}
+.plain-box b{color:#8a4b1f;margin-right:6px;font-family:"Noto Serif SC",serif}
+
+/* 考点：按章节 / 按题型 切换 */
+.org-switch{display:inline-flex;background:#efe6d5;border-radius:999px;padding:4px;margin-bottom:12px;gap:2px}
+.org-switch button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;color:#6b6455;cursor:pointer;font-family:inherit}
+.org-switch button.on{background:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(20,35,62,.18)}
+.calc-jump{margin:-6px 0 14px;display:flex;justify-content:flex-start}
+.calc-jump .btn{white-space:normal;text-align:left;line-height:1.55;border-radius:14px}
+.ch-card .ch-no{font-size:11.5px}
+.sub-label{font-size:13px;font-weight:800;color:#8a4b1f;margin:11px 0 3px;letter-spacing:.3px}
+.pt{padding-bottom:14px}
+.pt .ans li{font-size:14.5px}
+.star-note{font-size:12.5px;color:var(--muted);margin:0 0 8px;line-height:1.65}
+.rel{font-size:12.5px;color:var(--muted);line-height:1.6}
+.pt-foot{justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pt-list .tip{font-size:14px}
+
+/* 互动计算器 */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.calc-box{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.calc-box summary{cursor:pointer;padding:12px 16px;font-weight:800;font-size:15.5px;color:var(--navy);list-style:none;line-height:1.5}
+.calc-box summary::-webkit-details-marker{display:none}
+.calc-box summary::before{content:"🧮 ";color:var(--gold)}
+.calc-box[open] summary{border-bottom:1px dashed var(--line);background:#fff8ea}
+.calc-body{padding:12px 16px 14px}
+.calc-intro{margin:0 0 8px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.formula-line{background:#f7f0e0;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:8px 12px;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.calc-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:12px 0 6px}
+.calc-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:2px;line-height:1.45}
+.input-unit{display:flex;align-items:center;gap:6px}
+.calc-input{flex:1;min-width:0;width:100%;font-size:14px;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);outline:none;font-family:inherit}
+.calc-input:focus{border-color:var(--gold)}
+.unit{font-size:12px;color:var(--muted);flex:none}
+.calc-form-note{margin:0 0 6px;font-size:12px;color:var(--muted);line-height:1.65}
+.calc-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.btn.small{font-size:12.5px;padding:5px 12px;border-radius:999px}
+.calc-out{margin-top:6px}
+.calc-hero{background:linear-gradient(135deg,#fff8ea,#fdf1dc);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.calc-hero .ch-label{font-size:12px;color:var(--muted);display:block}
+.calc-hero .ch-value{font-family:"Noto Serif SC",serif;font-size:24px;font-weight:900;color:var(--navy);line-height:1.35}
+.calc-hero .ch-value small{font-size:12px;font-weight:600;color:var(--muted);margin-left:4px}
+.calc-metrics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.calc-metrics .metric{font-size:12px;background:#f7f0e0;border:1px solid #ecd9b0;border-radius:8px;padding:4px 8px;line-height:1.55}
+.calc-metrics .metric b{color:#8a4b1f;font-weight:800}
+.calc-error{font-size:13px;background:#fdeeeb;border:1px solid #f0b9b2;color:#8a3b22;border-radius:10px;padding:8px 10px;line-height:1.65}
+.calc-steps summary{font-size:12.5px;font-weight:700;color:#8a4b1f;cursor:pointer;padding:4px 0}
+.calc-steps ol{margin:4px 0 0;padding-left:18px}
+.calc-steps li{font-size:12.5px;line-height:1.7;margin-bottom:8px}
+.calc-steps .mathline{display:block;font-family:Consolas,"Courier New",monospace;font-size:12px;background:#fbf7ee;border-radius:6px;padding:3px 6px;margin:3px 0;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.65}
+.calc-steps .step-note{color:var(--muted);font-size:12px;display:block;margin-top:2px}
+
+/* 刷题：新增主观题自测 */
+.reveal-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.reveal-row .unit{font-size:13px;line-height:1.6;flex:1;min-width:180px}
+.self-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn.yes{background:#e6f4ee;color:#1f6b58;border:1.5px solid #9fd3bf}
+.btn.no{background:#fdecea;color:#a33224;border:1.5px solid #f0b9b2}
+.q-res .sub-label{color:#8a4b1f}
+.q-res .ans{margin:4px 0 6px;padding-left:20px}
+.q-res .ans li{font-size:14px;line-height:1.72;margin:3px 0}
+.q-meta .tier{font-size:11.5px;padding:1px 8px}
+.quiz-pick h2{font-family:"Noto Serif SC",serif}
+.q-pool-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pool-note{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+.q-foot .q-meta{margin:0}
+
+/* 考前10分钟补充 */
+.formula-chips .chip{font-size:13.2px;line-height:1.75;background:#fffdf8}
+.cram-card .slogan-list{display:flex;flex-direction:column;gap:8px}
+.slogan-line{font-size:14px;line-height:1.7;border-bottom:1px dashed #eadfca;padding-bottom:7px}
+.slogan-line:last-child{border-bottom:0;padding-bottom:0}
+.slogan-line b{font-family:"Noto Serif SC",serif;color:var(--navy)}
+.slogan-line .tier{margin-right:6px}
+.cram-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+@media(max-width:860px){
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .calc-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .cat-grid{grid-template-columns:1fr}
+  .calc-fields{grid-template-columns:1fr 1fr}
+  .calc-hero .ch-value{font-size:21px}
+  .f-q{font-size:22px}
+  .stat b{font-size:22px}
+  .stat span{font-size:12px}
+}
+
+</style>
+</head>
+<body data-view="home">
+
+<header class="top">
+  <div class="top-in">
+    <button class="brand" data-act="go" data-go="home">📈 投资学 · 期末通关</button>
+    <nav id="nav">
+      <button data-view="home" class="on">总览</button>
+      <button data-view="chapters">考点</button>
+      <button data-view="cards">闪卡</button>
+      <button data-view="quiz">刷题</button>
+      <button data-view="cram">考前10分钟</button>
+    </nav>
+  </div>
+</header>
+
+<div id="hero">
+  <div class="hero-card">
+    <div class="hero-text">
+      <span class="tag">打星版 · 原笔记星级 × 题库精练 · 图示互动复习</span>
+      <h1>投资学 · 期末通关</h1>
+      <p>把笔记里的标星重点做成「四类速览 + 考点背诵 + 闪卡自测 + 刷题闯关 + 考前10分钟」五件套。先背 ★★★ 简答和 ★★★★★ 论述，再用 ★ 客观题保底，计算题套模板。</p>
+    </div>
+    <img class="hero-img" src="data:image/jpeg;base64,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xArStj66QhGU1uOPFbm7o9UqbcN9no/gws+iO/eUgs8pquSU5qrNCSjs6Zs9jOjHKV7MnXrKB7evYCwtjUOxKeW1icgZSNQ4lTfvL+Yos4gcbyxPl1l/uZz5Bm2DV6xluK/tli2t40EdNJT3KrsPmOnQWVWJdw6j237dorgVkPEfLZbGufzCnpXm9BzGKhN9t6OJeKy0733hEpqb7OD+EZrlxXjW08q1culfMoGWmsdpVYwh71xvEbGjZguWHZsFQCwUDInGHaUChppcQFsxqxtDDhwNeIdwFTG3WFtC4BNSA62uGKGt61j1mJymMrvrUpX10a23djOZYaFNXOlSt1kr3NvbWFYT0p6REyFbXSNv4UllTMBsvwSymYbyzoO66A6VqMNsx+9PdRxwkdme9b8RDRUTp2gcrCtBxLOuYBs9zmO3wukLa0gJTW10N3byyjBOo+GOILalp+6JEHJt851luDyG/wCHWFyhp08cNEpp8sE9jbsrMDUhhBOmu+ITamiXH2BajCDBLF4PArHAd6R4xMi2Aau1BmDS9aBpC3DSzRtLK1xq/iFDZpLMeNXGvldHwQDrcjowCVWh042FRPTBPRh4DJRt3GPvLm2joDV8LacE8ZmnNW/Je5tNeKogqNm5rQDIs4rV0xiIUbGY23fx/EEszEVKnjqDXyn8B40zpo6J2Z6KdqCuB4CLYu+bPXwNqGtAxK+4q/Ms5p0M0cZZD20gAUYP4jQmZKmPHXavJ9/2eK1LEqdf41s+m+z5TNnlf//aAAwDAQACAAMAAAAQ99999999999999999999999999999991iVh999DB4199999999999999999999999999999999999999999999999999999999h+9d547/z49tdRR1993SF8999999999999999999999999999999999999999999999xNt51MP88888+Oa/wDY+d3TbP8ALD333333333333333377777777777777777777777777G3/K/wA8888888888/8ANikK6YS4PkN/vvvvvvvvvvvvvvvvvvvsvvvvvvvvvvvvvvvvvvpDuHvPPPPPPPPPPPPPPLeHJ4Gdg7CP0fvvvv8A/wC++++++CCCCCCaCCCCCCCCCCCCCCCCCECL/wDPPPPPPPPPPPPPPPNrYPezvyYQb+4AgghIQggggggjjjjjjjjjjjjjjjjjjjjjjjkPj/8AzzzzzzzzzzzzzzzzygEK6QEHmheuNo4444444444477777777777777777777777rzrXzzzzzzzzzzzzzzzzy19XhnmsGkf2P8//AO++++++++++8888888888888888888888nc38888888888888888888SD4M6msNF5/OVj888888888888888888888888888888888W/wDPPPPPPPPPPPPPPPPPPPPI5+3qBLE5tu0bfPPPPHfPPPPPffffffffffffffffffffZvVPPPPPPPPPPPPPPPPPPOgy55oXXhq2Sk+JfdvfffffffffccccccccccccYcsccccccYsfvPPPPPPPPPPPPPPPPOMhXTiVn3vL017zdvgPcccccccccQQQQQQQQQQQQQQQQQQQQQQBPPPPPPPPPPPPPPPPPPLZ5Y6eXNmYc8LYAEbvQwQQQQQQQQTTTTTTTTTTTTTTTTTTTTWbCfPPPPPPPPPPPPPPPPPPPP8Ar09PW5xVGfKIYxs0000080003333333333333333333325Vzzzzzzzzzzzzzzzzzzzzz86EnVEZUPESg7Wj/AP8AfffTfffff/8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD8/wBvPPPPPPPPPPPPPPPPPPPELcpvf6yTRie2fdxlv/8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/APd1vPPPPPPPPPPPPPPPPPPKP9TAkyzSNzh+A6ng+v8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP6f3PPPPPPPPPPPPPPPPPPPALyK+9JUWk/NEs53yzf/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD79/8Azzzzzzzzzzzzzzzzzz9afrRi8nKcpYKCre353/8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AO/jrzzzzzzzzzzzzzzzzzy1q70oBgrXlJUBdYq73n//AP8A/wD/AP8A/wAMMMMMMMMMMMMMMMMMMMMOcPfzzzzzzzzzzzzzzzzzy88loWAztV6SLufFtpwMMMMMMMMM8888888+E888888888889+9jzzzzzzzzzzzzzzzzzz16t1hPUksibsli+9M888888888/wB999999999999999999999f/8APPPPPPPPPPPPPPPPPPPP0amqkXuKLp8FPffffffffffffPPPPPPPPPPPPPPPPPPPPPD/ADrzzzzzzzzzzzzzzzzzzz6qQivzcmQay3zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzyyuznzzzzzzzzzzzzzzzzzzzzw7O1g8Dzzzzzzzzzzzzzzzz77777777777777777777777jj7/zzzzzzzzzzzzzzzzzzz+xRb+dD7777777777777777777777777777777777777775jT5Tzzzzzzzzzzzzzzzzzjy4377777777777777777777//xAAjEQADAAEEAwEAAwEAAAAAAAAAAREhEDFAUCBBUTBgYXGB/9oACAEDAQE/EP5PGUUUR/i0Q2/Ra3QneyTCQk82g/FLCFGjVMVNL1yCSW36NUfxq9wQtE4VMa47XhxxUqKOA1Rp2EGgfyV70pkL7EMfkk24hptH+1MWeIlRKcGBXayWw8mw3omPAo008cQ6KCVEpwyai0sL4XRoPUUofTJThNxUgqx5d0f4yYo9XSJ74e0s85VfBoxw2Z0aVfEScEhdLqJHrFdKI9XVQ4m8oY275YPrlvROGy7sHpDEEtWCk19kGNFodQe6J1cdzwN3P5LhpWF4Nf8AQa4H0ZIZQlT7iR76Go4eyMoYEj56Fvw5IhqIx6IME2YpokbDEzJMs0g3dKIVCjnMXGREtuaPGLlcDUQTRIDSJ+j/AJFp6g2PXBplz3x0gkQ4QlZQwJeRI9h/IjeNJhG+Y/gbGjxj++VcnemzirbKMchmMQ3UGjwOY3ZMJCqByUTxFqrUFt0GziNFMtg2KjNMliE6jdRqoSg/oa8BgTKUSJUPeH2hsJCNSlEe+lDTFRWG7RXaIpTYfDszcVEcgpINlGdifBBabkEJkatRmSFFke8GpRG4fQLfhtVQs+Bs1ekkQmwfGiMVuKkYjFMawXIvYRCZmo8pfQqbz0S4aaFJ7EZ0WvI5RzcIbaSFyQzmiYombgR0qkyMnWN2/Cwf3m4bSe5Z0bMAiwQmAJKiIogaCbwCo3uExIiA1yS0Vti/P8dEuK7SwMJJBpJEtQuLY87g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" alt="投资学复习插画">
+  </div>
+</div>
+
+<main id="app"></main>
+<footer class="foot">内容整理自原手写笔记 104 页（50 张知识卡）与交接模拟题库 69 题；星级照录原笔记核对清单，未确认的标「待核对」。题目为模拟练习，不是老师原题，也不代表官方评分标准。</footer>
+
+<script>window.ZQ_DATA={"meta":{"title":"投资学 · 期末通关","subtitle":"打星版 · 笔记星级 × 题库精练","cardCount":50,"questionCount":69,"source":"原手写笔记104页＋交接模拟题库；题目为模拟练习，不是老师原题。"},"cards":[{"id":"k-a01","title":"有价证券与证券投资入门","pages":[1,2],"cats":["objective"],"star":"★","starNote":"第1页“有价证券1★”已确认；第2页内容星级待核对。","plain":"证券像一张写得明明白白的“权利凭证”：拿着它，你就拥有一项财产权利。有价证券还标着金额，可以转让、能卖钱，但它本身不是厂房设备，而是代表对真实资产的权利。","points":["证券：用来证明或设定民事财产权利的书⾯凭证，分为证据证券、凭证证券和有价证券。","有价证券：标有一定票面金额、证明持有人取得一定收入的权利，可转让；常见为资本证券（股票、债券）及衍生工具。","证券投资：用货币购买股票、债券等金融资产，以承担风险为代价取得未来收益；本质是让渡资金使用权、换取未来的收入流。"],"mnemonic":"证券是一张纸，纸背后是权利；有价能转让，投资换未来。","exam":"易错：有价证券不是“普通收据”，它代表实实在在的财产权利。","testedBy":["supplement-1"]},{"id":"k-a02","title":"投资的构成与风险偏好","pages":[3,4],"cats":["objective"],"star":"★","starNote":"第3页“投资构成1★”已确认；第4页风险偏好待核对。","plain":"投资像三个人配合做事：你出钱（主体），买的东西是股票或债券（客体），而经济、政策、市场这些大环境是天气（环境）。风险偏好就是每个人对“路上颠不颠”的忍耐程度。","points":["投资三要素：投资主体（出资者）、投资客体（股票、债券等标的）、投资环境（宏观经济、政策、市场等外部条件）。","风险：未来结果的不确定性；既可能带来损失，也可能带来额外收益。","风险偏好：同收益下偏好稳定的是风险厌恶者；愿为更高收益接受更大波动的是风险偏好者；介于两者之间是风险中性/中立。"],"mnemonic":"主体谁出钱，客体买什么，环境怎么样；怕颠的多要稳定。","exam":"易错：风险厌恶者是“同收益偏好更小波动”，不是偏好更大波动。","testedBy":["supplement-2","supplement-4"]},{"id":"k-a03","title":"证券市场的五项功能","pages":[5,10,11],"cats":["short","objective"],"star":"★★★","starNote":"第10、11页“证券市场功能3★”已确认。","plain":"把证券市场想成一个大型“资金转盘”：手里有闲钱的人把钱放进来，缺钱的企业从这里拿钱去经营；买卖的人多了，价格就商量出来，钱也会流向更有效率的公司；大家分散买，风险小一些；政府还能从这里看出经济冷热。","points":["筹资与投资功能：企业发行证券筹钱，投资者用闲钱买证券；同时把储蓄转化为生产性投资。","资本定价功能：供求竞争与交易形成价格，反映企业价值与风险，为资源流动提供信号。","资源配置功能：收益率和价格信号引导资金流向效率高、成长性好的行业和企业。","风险分散功能：通过证券组合、衍生工具等分散非系统性风险或转移风险。","宏观调控功能：市场行情反映经济预期，为政府观察经济、制定货币政策与财政政策提供依据。"],"mnemonic":"筹钱、定价、分资源、散风险、当经济温度计。","exam":"简答要写全五点，每点“名称＋一句话作用”；选择常把“保证不亏”混进功能里，那当然不是。","testedBy":["short-1","choice-2"]},{"id":"k-a04","title":"证券市场的分类","pages":[6,10,11],"cats":["objective"],"star":"★","starNote":"第6页“市场分类1★”、第10、11页“分类1★”已确认。","plain":"市场可以按“卖的是新货还是二手货”分：企业第一次把新股票卖给投资者是一级市场；投资者之间转手买卖，是二级市场。","points":["按发行与交易顺序：一级市场（发行市场）为新股、新债首次发行筹资；二级市场（流通市场）为已发行证券的转手交易，提供流动性。","按期限：货币市场交易一年以内短期工具（国库券、同业拆借等）；资本市场交易一年以上长期工具（长期债券、股票）。","按组织形式：场内交易（交易所集中撮合）与场外交易（柜台、做市商等）。","按品种：股票市场、债券市场、基金市场、衍生品市场等。"],"mnemonic":"一级买新货，二级转二手；一年以内货币，以上资本。","exam":"易错：IPO、企业首次公开发行属于一级市场；交易所里买卖已上市股票属于二级市场。","testedBy":["choice-1","judge-1"]},{"id":"k-a05","title":"证券市场参与者","pages":[7,10,11],"cats":["objective"],"star":"★","starNote":"第10、11页“主要参与者1★”已确认。","plain":"一场比赛不只有球员：企业是来筹钱的发行人，投资者是买方，证券公司在中间搭桥，交易所提供场地和规则，证监会当裁判，还有登记结算等后勤。","points":["证券发行人：政府、企业、金融机构等筹资方。","证券投资者：个人投资者与机构投资者（基金、保险、券商、社保等）。","中介机构：证券公司、会计师事务所、律师事务所、资产评估机构等提供承销、保荐、审计、咨询等服务。","自律与监管机构：证券交易所、证券业协会（自律）和证监会等监管部门。","其他：证券登记结算机构、托管机构、投资者保护基金等。"],"mnemonic":"发行人、投资人、中介搭桥、交易所、监管裁判。","exam":"易错：参与者绝不只是发行人和投资者，市场是多方分工合作的。","testedBy":["supplement-3"]},{"id":"k-a06","title":"个人投资规划五步","pages":[8,9,10,11],"cats":["essay"],"star":"★★★★★","starNote":"第8、10、11页“投资规划5★”已确认。","plain":"把投资想成一次旅行：先问自己有多少钱、敢担多大风险，定好目的地（目标）；再把钱分成住店、吃饭、游玩几份（配置资产）；然后挑具体走哪条路线、坐哪班车（选择证券）；路上看天气和进度再调整（定期调整）；回来复盘这趟值不值（评价业绩）。","points":["明确目标与限制：调查收入、资产、负债和日常支出，结合资金期限、风险承受能力定收益与风险目标，同时考虑税收、流动性、法律法规和特殊需求。","配置资产：按目标把资金分配到现金、债券、股票等大类，近期要用的钱重流动性，长期资金可承担一定波动。","选择证券：在大类下比较具体品种的内在价值、价格、风险及相关性，分散持有并控制集中度。","定期调整：检查实际权重与目标权重的偏离，根据市场环境与自身情况变化适时再平衡。","评价业绩：把组合收益与所担风险同原定目标、市场基准比较，找出差异原因，再把结论反馈到下一轮规划。"],"mnemonic":"定目标、分资金、选证券、调组合、看结果；五步连成一个圈。","exam":"五星论述按约250字版本作答：每步先写名称再写关键动作，最后点出“目标→约束→实施→反馈”的循环关系。","testedBy":["essay-1"]},{"id":"k-b01","title":"债券的要素、特征与分类","pages":[12,13,37],"cats":["objective"],"star":"★","starNote":"第12页“债券要素、票息1★”、第37页“债券特征1★”已确认；第13页待核对。","plain":"债券就像一张有固定格式的借条：面值说明借了多少，票面利率说明按什么比例付利息，期限说明什么时候还本。","points":["基本要素：面值、票面利率、期限、付息方式、发行人、偿还方式，以及是否有特殊条款。","年票息＝面值×票面利率（如100元×6%＝6元）；票面利率通常发行时定好，不代表你的实际收益率。","特征：偿还性（到期还本）、流动性、收益性（利息及价差）、安全性（有还本付息保障但仍有违约风险）；可交易债券还具有价格波动性。","分类：按发行主体分政府债券、金融债券、公司（企业）债券；按付息方式分固定利率、浮动利率、零息；按期限分短期、中期、长期。"],"mnemonic":"面值定本金，票息看利率，期限管还钱；借条也有风险。","exam":"易错：票面利率决定票息，不直接等于市场到期收益率；票息＝面值×票面利率，不是面值×期限。","testedBy":["choice-3"]},{"id":"k-b02","title":"债券收益率家族","pages":[14,19],"cats":["objective"],"star":"待核对","starNote":"原笔记此页内容的标星情况待核对。","plain":"同样一张债券，不同算法口径不同：票面利率只管“按借条应付多少”，当期收益率看“今年利息占买价多少”，持有期收益率还要算低买高卖的价差，到期收益率则把全部现金流和到期还本都考虑进去。","points":["票面利率＝年票息÷面值，是合同写明的付息比例。","当期收益率＝年票息÷当前价格；只反映利息，不包含到期还本损益。","持有期收益率＝[票息收入＋（期末价格−期初价格）]÷期初价格；最粗略的简单口径，未考虑利息再投资。","到期收益率（YTM）：使未来各期利息和到期面值的现值之和等于当前市场价格的内含折现率；假设持有至到期且利息按YTM再投资。"],"mnemonic":"票面看脸，当期看价，持有看差价，到期收益率把全程折成率。","exam":"本APP题库没有单独考收益率公式的选择题，但它是债券估值和计算的基础；待核对星级，不等于不考。","testedBy":[]},{"id":"k-b03","title":"债券定价、全价与净价","pages":[15,16,37],"cats":["objective","calc"],"star":"★","starNote":"第16、37页“全价净价1★”已确认；第15页定价折现待核对。","plain":"买债券就是买一串未来现金：以后每年拿利息，到期拿回面值。把将来的每一笔钱按市场利率打个折，再全部相加，就是它今天值多少钱。净价是债券本身的报价，全价还要加上已经赚到手但还没发的那几天利息。","points":["债券价格＝每期票息的现值之和＋到期面值的现值；折现率用市场要求的收益率（到期收益率）。","全价（含息价）＝净价＋应计利息；应计利息是上一次付息日到结算日之间已经积累、尚未支付的利息。","报价通常报净价，实际交割支付全价；全价使买方不能“白拿”上一期利息。"],"mnemonic":"未来现金流分别折现再相加；净价是牌价，全价＝净价＋应计利息。","exam":"易错：全价＝净价＋应计利息，不是减；参考choice-6。","testedBy":["choice-6"]},{"id":"k-b04","title":"溢折平价、债价结论与到期收敛","pages":[17,38],"cats":["objective","calc"],"star":"★","starNote":"第38页“债价结论1★”已确认；第17页待核对。","plain":"债券的价格和市场利率像跷跷板：市场利率涨，原来那张低息债券就不值钱了，价格跌；市场利率跌，老债券反而吃香，价格涨。票面利率给得高，债券就卖得贵（溢价）；给得低，就卖得便宜（折价）。离到期越近，价格越靠回面值。","points":["票面利率＝市场到期收益率→价格等于面值，平价。","票面利率＞市场到期收益率→票息更诱人，价格高于面值，溢价。","票面利率＜市场到期收益率→票息偏低，价格低于面值，折价。","价格与到期收益率反向变动：YTM上升，固定利率债券价格下降，反之上升。","其他条件不变，随着到期日临近，溢价或折价幅度逐渐缩小，净价向面值收敛；普通固定息无期权债券到期按面值兑付。"],"mnemonic":"票高卖贵，票低卖贱，相等平价；利率涨债价跌；到期都朝面值走。","exam":"高频：choice-4、choice-5、judge-2、supplement-5围绕这五句话换着问。","testedBy":["choice-4","choice-5","judge-2","supplement-5"]},{"id":"k-b05","title":"久期、修正久期与凸性","pages":[18,31,32,33,38],"cats":["objective"],"star":"★","starNote":"第31页“修正久期1★”、第38页“久期与凸性1★”已确认；第18、32、33页（凸性、麦考利久期等）星级待核对。","plain":"久期像“债券对利率的过敏程度”。零息债只在到期还一次钱，所以麦考利久期就等于剩余期限；但付息债中途会还利息，平均收回钱的时间更短，久期就小于到期期限。修正久期把“年份”换成“利率变1个百分点，价格大约跌几个百分点”。凸性补上弯度：利率下降涨得更多，利率上升跌得更少。","points":["麦考利久期（D）＝各期现金流到达时间 t 按现值权重加权的平均期限：D＝Σ t×[C_t/(1+y)^t]÷P。","零息债券只有到期一笔现金流，D＝剩余期限；附息债券D＜到期期限。<br>修正久期 D*＝D÷(1+y)（一年复利一次时）。","利率敏感度：ΔP/P≈−D*×Δy；其他条件不变，修正久期越大，债券价格对利率变化越敏感。","凸性描述价格—收益率曲线的弯曲：利率下降的涨幅大于相同幅度利率上升的跌幅（涨多跌少），是久期近似的二阶修正。"],"mnemonic":"零息久期等于到期；有息久期比到期短；修正是久期除以（1+y）；凸性让涨多跌少。","exam":"易错：麦考利久期不是最后还本的时间（只有零息债才恰好相等）；修正久期越大越敏感，不是越小。","testedBy":["judge-4","supplement-6"]},{"id":"k-b06","title":"年金、先付年金与永续年金","pages":[20,21,38],"cats":["objective","calc"],"star":"★","starNote":"第38页“永续年金1★”已确认；第20、21页年金类型星级待核对。","plain":"普通年金是“年底发红包”，先付年金是“年初就发”，同一串红包，先付的每一笔都多赚了一年利息，所以更值钱。永续年金则是“永远发下去的红包”，没有到期还本，价值就是每期金额除以折现率。","points":["普通年金（后付）：每期期末等额收付。终值F＝A[(1+r)^T−1]/r；现值P＝A[1−(1+r)^−T]/r。","先付年金：每期期初等额收付，现值和终值都等于普通年金结果×(1+r)。","永续年金：每期期末支付C、折现率r且r＞0，现值P＝C/r，没有终值。","易错：普通年金在期末，先付在期初；先付现值更大。"],"mnemonic":"普通期末，先付期初；先付乘（1+r）；永续就是每期钱除以r。","exam":"计算：choice-7为每年末10元、r＝5%，P＝10÷5%＝200元。判断“普通年金期初、先付期末”正好反了。","testedBy":["choice-7","judge-3"]},{"id":"k-b07","title":"收益率曲线、即期利率与远期利率","pages":[22,23,24,25,38],"cats":["short","objective"],"star":"★★★","starNote":"第38页“期限结构3★”已确认；第22至25页细分内容待核对。","plain":"把不同期限的债券收益率画成一条线，就是收益率曲线：通常长期利率更高，线向上；有时短期更高，线倒挂。即期利率是“今天借、到期一次还”的利率；远期利率是“今天先约好、未来某时才开始的利率”。","points":["利率期限结构：其他条件相同（风险、流动性、税收等一致）时，债券到期收益率与期限之间的关系；对应图形为收益率曲线。","常见形状：向上倾斜（长期高于短期）、平坦、向下倾斜（倒挂）。","即期利率是零息债券的到期收益率；远期利率是投资者同意在未来某时点开始的借贷利率，可由即期利率按无套利关系推出。","研究期限结构要区分：预期未来利率、流动性风险补偿、供求分割等因素。"],"mnemonic":"横轴期限，纵轴收益率；向上是常态，倒挂是信号；即期从今天起，远期约未来。","exam":"简答期限结构四理论时可先用这一段开头，再分理论作答；选择题常结合choice-8问哪种理论有额外溢价。","testedBy":["short-2"]},{"id":"k-b08","title":"利率期限结构四大理论","pages":[26,27,28,29,30,38],"cats":["short","objective"],"star":"★★★","starNote":"第38页“期限结构3★”已确认；第27、28、29页三理论各1★；第26、30页待核对。","plain":"为什么不一年一年滚着存，偏偏有人愿意一次锁定五年？四种理论各解释一部分：①预期理论说你锁定五年，是因为你猜未来短期利率会往上走；②流动性偏好说长期钱锁死不舒服，得加“辛苦费”（流动性溢价）；③流动性溢价理论把前两种合起来；④市场分割说你只敢买熟悉的期限，各期限各自定价；⑤偏好期限说是习惯偏爱某期限，但给够补偿就会换。","points":["预期理论（纯预期）：不同期限债券是完全替代品；长期利率等于当前短期利率与未来预期短期利率的平均；预期短期利率上升→收益率曲线向上倾斜，预期下降→向下。","流动性偏好理论：投资者偏好短期债券，长期债券流动性差、价格波动大，必须给予额外流动性溢价（风险溢价）；因此收益率曲线通常比纯粹预期向上倾斜。","流动性溢价理论：预期因素＋流动性溢价共同决定期限结构；长期利率＝未来预期短期利率的平均＋正的期限溢价，能解释曲线为何通常向上倾斜。","市场分割理论：不同期限市场由各自供求决定，因制度、偏好等资金不自由流动；长短期利率相互独立，曲线形状看各期限供求。","偏好期限理论（预期理论修正）：投资者有期限偏好，但若风险补偿足够，会离开偏好期限；长期利率由预期与风险补偿共同决定。"],"mnemonic":"预期算未来；偏好要加钱；溢价折中是预期加钱；分割各管各；习惯给够钱也搬家。","exam":"简答2要写全四种并点出“能否替代”的假设：预期完全替代；市场分割几乎不可替代；偏好期限有偏好但可被补偿说服。choice-8“额外风险溢价”选流动性偏好。","testedBy":["short-2","choice-8"]},{"id":"k-b09","title":"特殊债券：可回售、可赎回、可转换","pages":[34,35,36,37,38],"cats":["objective"],"star":"★","starNote":"第38页“特殊债券1★”、第37页“转换溢价、债券特征1★”已确认；第34至36页星级待核对。","plain":"这三种债都多塞了一个“选择权”：可赎回是发行人有权提前还钱；可回售是你（持有人）有权提前把债卖回去；可转换是你有权把债换成公司股票。谁握权利，谁占便宜；所以可赎回债对发行人有利，票面往往给得高一点补偿你。","points":["可赎回债券：发行人拥有提前赎回权（看涨期权）；当市场利率下降时发行人以更低成本再融资，对发行人有利、持有人不利。","可回售债券：持有人拥有提前回售权（看跌期权）；利率上升、债价下跌时可按约定卖回给发行人，对持有人有利。","可转换债券：持有人有权按约定转股价将债券转为发行公司股票；兼有债底保护和股性，转股会增加股本、摊薄原股东权益。","转换溢价＝可转债交易价格（或转换价值口径按教材）相对于其转换价值的溢价部分；转换价值＝转股数×普通股市价。","区分：可赎回权归发行人；可回售权、可转换权归投资者。"],"mnemonic":"赎回是发行人说“提前还”；回售是投资人说“你买回”；转股是投资人说“换股票”。","exam":"易错：choice-9可赎回权归发行人；supplement-7说“都归投资者”是错的，因为可赎回不归投资者。","testedBy":["choice-9","supplement-7"]},{"id":"k-c01","title":"股票术语、特征与重要日期","pages":[39,40,50],"cats":["objective"],"star":"★","starNote":"第50页“股票术语1★、特征1★”已确认；第39、40页星级待核对。","plain":"股票像一张“公司股份会员证”：你出一份钱，就是公司的一份主人，能分红、能投票，但公司不保证你拿固定股息，经营不好还会亏。买股票要看日子：过了股权登记日之后的“除息日”再买，就拿不到这次已经宣告的股利。","points":["股票：股份有限公司发行的、证明股东所有权的资本证券，代表对公司剩余收益和剩余财产的索取权。","特征：收益性（股利＋资本利得）、风险性、永久性（公司存续期内原则上不还本）、流动性、参与性（表决权）。","重要日期：股利宣告日（董事会宣布）→股权登记日（登记在册才有股利）→除权除息日（当天及以后买入不再享有本次权利）→股利支付日（发放）。","除息后股价在理论上会扣除本次股利，除息后买入不能获得该次已除的现金股利。"],"mnemonic":"股票是所有权，不还本、不保息；宣告、登记、除权、支付；除息买的不领息。","exam":"易错：普通股股息不固定；除息后买入不再享有已除股利。","testedBy":["supplement-8","judge-5"]},{"id":"k-c02","title":"普通股与优先股","pages":[41,50],"cats":["short","objective"],"star":"待核对","starNote":"第41、50页该对比点的原笔记标星待核对；题库按★★★简答整理。","plain":"普通股像公司里的“正式主人”：能投票、能参与公司决策，但分红排在最后，公司赚得多才可能多分。优先股像“先吃饭但不怎么管事的贵宾”：分红和清算排在普通股前面，常常拿固定比例股息，代价是通常没有表决权、也不能参与剩余利润分配。","points":["表决权：普通股股东有表决权，可参与重大决策；优先股通常无表决权（除拖欠股息等特别约定）。","股利分配：优先股按约定股息率优先领取，通常固定；普通股股息不固定，从剩余利润中分配，公司好可多得。","剩余财产分配：公司清算时先还债权人，再优先股，最后才到普通股；普通股剩余索取权在最后。","风险与收益：普通股风险更高、预期收益空间也更大；优先股收益较稳定但通常不能参与公司高增长的额外剩余收益，仍承担公司违约风险。"],"mnemonic":"普通有票、息不固定、分钱排最后；优先没票、股息先拿、但封顶且不能参与剩余。","exam":"比较题要成对写：表决权、股息、剩余财产、风险收益四维度，别只写“优先股先分红”。","testedBy":["short-3","choice-10","judge-5"]},{"id":"k-c03","title":"股票类别与股价的含义","pages":[42,43,50],"cats":["objective"],"star":"待核对","starNote":"原笔记此部分星级待核对。","plain":"同一个价格数字，口径可能不同：面值是印在股票上的，账面值是会计账算的，清算是公司关门分家产时算的，市场价格才是交易所里真金白银成交的。股票按特点还有不同叫法：稳健的大蓝筹、成长快的成长股、分红多的收益股等等。","points":["按股东权利：普通股、优先股；按投资风格：蓝筹股（规模大、业绩稳）、成长股（收入利润增长快、分红少）、周期股、防御股等。","我国按上市地/投资者：A股（境内人民币普通股）、B股（境内外币）、H股（香港上市）、N股（纽约上市）等。","股票面值：公司章程规定的每股金额；账面价值（每股净资产）＝净资产÷股本（股数）；清算价值；市场价值（市价）＝交易所成交价。"],"mnemonic":"面值印着，账面算着，清算分了才有，市价成交才算；风格分蓝筹、成长、收益。","exam":"本APP题库暂无直接对应题；属于名词辨认，复习时别把市价和账面价值混为一谈。","testedBy":[]},{"id":"k-c04","title":"股利贴现模型：零增长与固定增长","pages":[44],"cats":["objective","short"],"star":"★","starNote":"第44页“零增长、固定增长1★”已确认。","plain":"股票值多少钱？把它以后给你的股利想成一串红包，折回今天。零增长就是每年红包一样多，直接用“明年红包÷必要收益率”；固定增长是红包每年按g变大，分母要减掉增长率g。","points":["一般股利贴现模型：P0＝Σ D_t÷(1+r)^t，股票内在价值是未来股利现值之和。","零增长模型（g＝0）：P0＝D÷r，其中D为每期固定股利，r为投资者要求的必要收益率。","固定增长模型（戈登模型）：P0＝D1÷(r−g)，D1＝D0×(1+g)是下一期预期股利；r＞g时模型成立，r≤g时价格无意义。","合理必要收益率r可由CAPM等估计；g是股利（通常近似盈利）的长期可持续增长率。"],"mnemonic":"零增长：股利除以r；固定增长：明年股利除以（r减g）；分子用下一期，不是刚发的。","exam":"常见陷阱：固定增长模型分子不是D0，而是D1＝D0(1+g)。简答股票估值绝对法时会用到。","testedBy":["short-12"]},{"id":"k-c05","title":"两阶段股利模型与终值折现","pages":[45,46,47],"cats":["short","objective"],"star":"待核对","starNote":"原笔记此部分星级待核对。","plain":"很多公司前几年像青春期长个子（高速增长），后面进入成年期稳步增长。两阶段模型就是：前N年每年股利单独折现，第N年以后所有股利先算一个“终点价”，再把这个终点价折回今天。","points":["适用：预期股利先高速增长一段时间（高增长期），之后转入较低但稳定的永续增长（稳定期）。","第一步：预测高速期每年股利D1…DN，分别除以(1+r)^t折现并相加。","第二步：用固定增长模型算稳定期在N时点的价值：P_N＝D_{N+1}÷(r−g2)，D_{N+1}＝D_N×(1+g2)。","第三步：总内在价值V0＝Σ_{t=1}^{N} D_t÷(1+r)^t＋P_N÷(1+r)^N。","局限：高增长持续时间、增长率与折现率都是估计值，输入稍变结果就可能差很多；若股利不稳定、长期不分红则DDM受限。"],"mnemonic":"高速期逐笔折，稳定期算终值再折回；终值用N+1年股利，乘在N期。","exam":"股票估值简答常考“绝对法包括零增长、固定增长、两阶段或多阶段DDM”；计算时终值折现别多数或少数一期。","testedBy":["short-12"]},{"id":"k-c06","title":"市盈率与可比公司估值","pages":[48,49],"cats":["short","objective"],"star":"待核对","starNote":"原笔记此部分星级待核对。","plain":"相对估值就是“看邻居卖多少钱”：同行差不多的公司平均赚1元市场愿给20元，那么本公司每股赚2元，大约就值40元。它算得快，但选错可比公司或市场整体太热时会跟着估高。","points":["市盈率PE＝每股市价÷每股收益（或总市值÷净利润）；市净率PB＝市价÷每股净资产；市销率PS等也是常见相对倍数。","可比公司法：选业务、规模、风险、成长性相似的同行业可比公司，得出合理倍数（如行业平均PE），再乘本公司相应财务指标得到估值。","PKEG：市盈率相对盈利增长率越高，通常说明市场给的成长溢价越高，要结合增长可持续性判断贵不贵。","优点：简单直观、反映市场预期；局限：亏损公司PE失效、周期性行业利润波动大、可比公司难寻、市场情绪会造成整体高估或低估。"],"mnemonic":"相对估值看邻居：合理PE乘自己的每股收益；便宜有原因，贵也有故事。","exam":"reference笔记强调：可比公司≠随便找一家，要真正可比；估值结果是一个区间不是精确真值。","testedBy":["short-12"]},{"id":"k-c07","title":"股票估值：绝对估值与相对估值","pages":[51],"cats":["short","calc"],"star":"★★★","starNote":"第51页“股票估值3★”已确认。","plain":"给股票定价有两条路：一条是“自己算它未来能给多少钱”，把未来股利/现金流折回今天，叫绝对估值；另一条是“问市场同类卖什么价”，用市盈率等倍数比较，叫相对估值。前者看内在价值，后者看市场参照。","points":["绝对估值（内在价值法）：以公司自身未来现金流为基础，用合适贴现率折现；股票常用股利贴现模型（零增长、固定增长、多阶段DDM）或自由现金流模型。","相对估值（乘数法）：用可比公司或行业平均的市盈率、市净率、市销率等，乘目标公司的盈利、净资产等得到估值；无需详细预测长期现金流。","绝对法优点：逻辑上回归价值、不受短期市场情绪干扰；缺点：增长率、贴现率等假设敏感，且对不分红或现金流不稳定公司难用。","相对法优点：简单、有市场参照、易用于亏损或新兴行业；缺点：依赖市场有效性、可比公司选择主观，市场整体高估时会被高估。"],"mnemonic":"绝对法自己折未来，相对法借市场比倍数；一个问值多少，一个问街上卖多少。","exam":"简答12按“定义→常用模型→优缺点→适用场景”成对比较，至少举出DDM和PE两种代表。","testedBy":["short-12"]},{"id":"k-d01","title":"金融衍生工具与远期合约","pages":[52,53,71,72],"cats":["objective","short"],"star":"★","starNote":"第71、72页“远期合约特点1★”已确认；第52、53页待核对。","plain":"衍生产品的价值是“跟着别的资产走的”。远期是最直接的：买卖双方私下约定，未来某天用今天说好的价格交货付钱，不到交易所标准化，也没有交易所帮你担保，所以对方赖账的风险要自己担。","points":["金融衍生工具：价值依赖基础资产（股票、债券、汇率、利率、商品等）的金融合约；基本功能是风险管理、价格发现和套利等。","主要类型：远期、期货、期权、互换等。","远期合约：交易双方约定在未来某一确定时间、以事先约定的价格买卖一定数量标的资产的协议。","特点：场外协商定制、非标准、通常无保证金和交易所结算担保、流动性较差、违约信用风险较高；到期时一般对冲或实物/现金交割了结。"],"mnemonic":"远期：私下谈、量体裁衣、到期才算账、信用风险自己扛。","exam":"易错：forward是“现在约好、未来交割”；supplement-9“双方场外定制”是对的。","testedBy":["short-4","supplement-9"]},{"id":"k-d02","title":"期货合约与交易制度","pages":[53,54,55,56,72],"cats":["objective","short"],"star":"★","starNote":"第72页“期货制度1★、投资者1★”已确认；第53至56页待核对。","plain":"期货像交易所统一印好的“标准合同”：在哪交货、交什么品质、何时交，都提前写死，大家只谈价格。怕对方赖账，所以买卖双方都要交保证金，并且每天收盘算账，赚了拿走，亏了要补钱。","points":["期货合约：在交易所集中交易的标准化合约，规定标的资产的数量、质量、交割时间地点等，只有价格由竞价产生。","保证金制度：交易双方缴纳初始保证金，若亏损导致保证金低于维持水平要补足追加保证金。","逐日盯市（每日无负债结算）：每个交易日按结算价计算盈亏，盈利划入、亏损从保证金扣除，盯市不是到期才结算。","平仓与交割：大多数合约在到期前通过反向交易平仓了结，少数持有至到期进行实物或现金交割。","交易者三类：套期保值者（转移价格风险，锁成本/售价）、投机者（承担风险博价差）、套利者（利用价格偏离赚无风险或低风险价差）；目的不同。","与远期重要区别：期货场内有标准化合约、保证金和逐日盯市，信用风险低、流动性较高。"],"mnemonic":"期货：标准化、交易所、保证金、每天算账、大多平仓；套保怕涨跌，投机赌涨跌，套利赚差价。","exam":"易错：交保证金≠不用每日结算；套保、投机、套利目的并不相同。","testedBy":["choice-11","supplement-10","supplement-11"]},{"id":"k-d03","title":"远期合约与期货合约的区别","pages":[57,72],"cats":["short","objective"],"star":"★★★","starNote":"第72页“期货与远期区别3★”已确认；第57页待核对。","plain":"同样是“约好未来买卖”，远期像私下签的定制借条，期货像交易所卖的标准票：一个暗处私人谈，一个亮处公开拍；一个怕对方跑，一个由交易所担保；一个到期才结账，一个每天结账。","points":["交易场所：远期主要在无组织的场外市场协商交易；期货在有组织的交易所内集中竞价。","合约标准化：远期条款由双方逐项协商，非标准化；期货除价格外，数量、质量、交割时间地点都标准化。","信用风险：远期没有交易所履约担保，违约风险高；期货有保证金、逐日盯市和交易所/清算所担保，违约风险低。","结算方式：远期大多到期一次交割或结算；期货逐日盯市、每日无负债，且多数在到期前平仓。","流动性与价格：远期流动性差、价格非公开；期货流动性高、价格公开透明。","保证金：远期通常不交保证金；期货须缴初始保证金，不足还要追加。"],"mnemonic":"远五低：场外、非标、信风险高、到期结、流动低；期货正好反。","exam":"简答4按“场所、标准化、风险、结算、流动性”五点成对比较；choice-11问期货区别于远期的制度，答案就是保证金和逐日盯市。","testedBy":["short-4","choice-11","supplement-9"]},{"id":"k-d04","title":"期权的定义与分类","pages":[58,59,73],"cats":["objective"],"star":"★","starNote":"第58页“期权定义1★”、第73页“期权类型1★”已确认；第59页分类待核对。","plain":"期权就像买房“认购意向金”：你付一笔权利金，就买到“将来按约定价买（或卖）”的权利；到时行情好就行权，行情不好大不了不要意向金，没人能强迫你。卖方收了钱，就要等买方决定。","points":["期权：买方向卖方支付权利金后，获得在约定时间以约定价格（执行价）买入或卖出一定数量标的资产的权利，但无必须履约的义务；卖方收取权利金并承担履约义务。","按权利分：看涨期权（买权，Call）——按执行价买入；看跌期权（卖权，Put）——按执行价卖出。","按行权时间分：欧式期权只能在到期日行权；美式期权可在到期日前任一交易日行权。","其他分类：按标的金融/实物期权，场内标准化/场外定制等。"],"mnemonic":"买方有权利不担义务，卖方收钱只担义务；看涨买、看跌卖；欧式等最后一天，美式随时可。","exam":"易错：买看涨得到的是按约定价“买入”的权利；欧式不是“任意一天行权”。","testedBy":["choice-12","supplement-12"]},{"id":"k-d05","title":"期权四种基本头寸与到期利润","pages":[60,61,62,63,64,65,73],"cats":["short","objective"],"star":"★★★","starNote":"第60、73页“四头寸3★/1★”、第60页“买入看涨1★”、第62页“卖出看涨1★”已确认；其余单腿页待核对。","plain":"把到期市价S记成“现在市场上卖多少”，执行价X是合同价，权利金C或P是入场费。买方：行情有利就行权，最多亏入场费；卖方：先收入场费，行情不利就得赔。买看涨盼涨，卖看涨觉得涨不动；买看跌盼跌，卖看跌觉得跌不动。","points":["买入看涨（Long Call）：到期净利＝max(S_T−X,0)−C；最大损失为权利金C，上行收益理论上无限，预期标的上涨。","卖出看涨（Short Call）：到期净利＝C−max(S_T−X,0)；最大收益为权利金C，上行损失理论上无限，预期不涨或小跌。","买入看跌（Long Put）：到期净利＝max(X−S_T,0)−P；最大损失为权利金P，最大收益为X−P（标的跌到0），预期下跌。","卖出看跌（Short Put）：到期净利＝P−max(X−S_T,0)；最大收益为P，最大损失为X−P，预期不跌或小涨。","四个盈亏平衡点：买call、卖call盈亏平衡S_T＝X＋C；买put、卖put盈亏平衡S_T＝X−P。零和博弈：买方净利＝−卖方净利。"],"mnemonic":"买涨最多亏C、涨上不封顶；卖涨最多赚C、涨上赔不完；买跌亏P赚到X−P；卖跌赚P亏到X−P。","exam":"choice-13：X＝50、S_T＝40、P＝3，买入看跌净利＝max(50−40,0)−3＝7元。计算先算内在价值再减权利金。","testedBy":["short-5","choice-12","choice-13","judge-6"]},{"id":"k-d06","title":"期权价值、内在价值和时间价值","pages":[66,67,73],"cats":["objective"],"star":"★","starNote":"第73页“期权价值1★”已确认；第66、67页待核对。","plain":"期权费＝“立刻行权能赚的”（内在价值）＋“未来还可能更赚的希望”（时间价值）。已经实值才有的赚是内在价值；虚值、平值内在价值是0，只剩希望值钱。越接近到期，希望越少，时间价值越接近0。","points":["期权价格（权利金）＝内在价值＋时间价值（外在价值）。","看涨期权内在价值＝max(标的现价−执行价,0)；看跌期权内在价值＝max(执行价−标的现价,0)。","实值：立即行权有正内在价值；平值：内在价值为0；虚值：内在价值为0。虚值、平值期权价值全是时间价值。","影响因素：标的资产价格（看涨正相关、看跌负相关）、执行价（看涨负相关、看跌正相关）、剩余期限（通常正相关，美式看跌等有例外）、波动率（正相关，两者都更值钱）、无风险利率（看涨正、看跌负）、红利（看涨负、看跌正，欧式）。","到期时时间价值＝0，期权价值只剩内在价值。"],"mnemonic":"期权费＝现在能赚的＋将来可能赚的；实值靠内在，虚平靠希望；越近到期希望越少；波动越大期权越贵。","exam":"易错：期权价值不等于内在价值；supplement-13说“只有内在价值”是错的。","testedBy":["supplement-13"]},{"id":"k-d07","title":"期权交易策略：保护性看跌、备兑看涨、跨式","pages":[68,69,70,73],"cats":["objective"],"star":"★","starNote":"第73页“期权策略1★”已确认；第68至70页待核对。","plain":"三种常见组合各有用途：①保护性看跌＝手里有股票，再买一份看跌保险，跌了有保底，涨了继续赚，代价是保险费；②备兑看涨＝手里有股票，卖一份看涨收租金，涨太多就被高价叫走，收益封顶；③跨式＝同时买看涨和看跌，押“要出大事、涨跌都行”，只要波动够大就赚，横盘就亏两份权利金。","points":["保护性看跌（Protective Put）：买入标的股票＋买入相同标的看跌期权；损益图像买看涨，下跌有执行价保底、上涨收益开放，成本是权利金，适合持有股票又怕下跌。","备兑看涨（Covered Call）：持有标的股票＋卖出看涨期权；收权利金增厚收益，但股价超过执行价后上涨收益被封顶，仍承担股价下跌风险。","多头跨式（Long Straddle）：同时买入相同标的、相同执行价、相同到期的看涨和看跌期权；预期标的将大幅波动但方向不确定；大幅涨跌均可获利，若到期市价接近执行价则两只期权作废，最大损失两份权利金。","易混：保护性看跌是买put不是卖put；备兑是卖call不是买call。"],"mnemonic":"保护性：持股买跌，买保险；备兑：持股卖涨，收租金但封顶；跨式：同价同到期，买涨又买跌，怕风平浪静。","exam":"supplement-14“持股并卖出看跌”错，保护性看跌是持股并买入看跌；注意策略名字和期权方向。","testedBy":["supplement-14"]},{"id":"k-d08","title":"互换的定义与类型","pages":[71,73],"cats":["objective"],"star":"★","starNote":"第71页“互换、远期特点1★”、第73页“互换定义和类型1★”已确认。","plain":"互换就是两家公司约好“以后定期交换现金流”。最常见是利率互换：本金名义上不动，你给我按固定利率的钱，我给你按浮动利率的钱，谁划算谁补差价；还有不同货币之间的本金和利息互换。","points":["互换：交易双方按约定条件，在未来一定期限内交换一系列现金流的场外衍生合约。","利率互换：同种货币、相同名义本金，交换固定利率与浮动利率利息（净额结算），主要管理利率风险、降低融资成本。","货币互换：交换不同货币的本金和利息，期末通常换回本金，管理汇率风险和币种错配。","其他类型：商品互换、股权互换、信用违约互换等。互换多在OTC按需定制，有信用风险。"],"mnemonic":"互换是“定期换钱流”，不是只换一次；利率同币种换固定浮动，货币换不同币种连本带息。","exam":"易错：互换不只是换货币，也可以只交换利率；supplement-15“只能交换不同货币”错。","testedBy":["supplement-15"]},{"id":"k-e01","title":"证券投资基金的特点","pages":[74,79],"cats":["short","objective"],"star":"★★★","starNote":"第79页“基金特点3★”已确认；第74页待核对。","plain":"买基金相当于“凑钱请专业管家”：大家的钱凑一池子，交给专业团队分散买很多股票债券，赚亏按你买的份额分；钱存在独立托管银行，不会和基金公司自己的钱混在一起。但请管家不等于保本。","points":["集合理财、专业管理：汇集众多投资者小额资金形成规模，由基金管理人专业团队投资。","组合投资、分散风险：用组合分散单只证券的非系统性风险，但仍有市场风险，不保证盈利。","利益共享、风险共担：基金资产产生的收益按持有人份额分配，亏损也按份额承担。","严格监管、信息透明：受法律法规和监管机构监督，定期披露净值、投资组合与运作信息。","独立托管、保障安全：基金财产由独立托管人保管，与管理人自有财产相互独立。"],"mnemonic":"集合钱、专家管、分散买、一起赚一起担、有人监管、银行托管；但不保本。","exam":"简答6五点都要有“名称＋作用”；判断“基金组合投资意味着不会亏损”错，它只降低非系统性风险。","testedBy":["short-6","judge-7"]},{"id":"k-e02","title":"基金的分类","pages":[75,79],"cats":["objective"],"star":"★","starNote":"第79页“基金分类1★”已确认；第75页待核对。","plain":"基金按“公司怎么设”分契约型和公司型；按“能不能随时进出”分开放式和封闭式；按“钱主要买什么”分股票、债券、货币、混合等；按“向谁募集”分公募和私募。","points":["按组织形式：契约型基金依据信托契约设立，基金份额持有人是受益人，不具有法人资格；公司型依据公司法设立，是独立法人，投资者是公司股东。","按运作方式：开放式基金份额总额不固定，投资者可按基金合同在开放日申购赎回，通常按基金净值成交；封闭式基金份额在存续期内固定，在交易所上市买卖，价格随供求偏离净值。","按投资对象：股票基金（主要投资股票，常见至少80%投股票）、债券基金、货币市场基金、混合基金、QDII等。","按募集方式：公募基金向不特定公众公开募集；私募基金向合格投资者非公开募集，门槛高、约束多、流动性通常较差。","其他：主动/被动（指数）基金、ETF、LOF、私募股权基金等。"],"mnemonic":"契约非法人、公司是法人；开放份额变、封闭份额定；股票八成股、债券八成债；公募对大众、私募对合格。","exam":"易错：开放式基金可按规则申购赎回、份额可变；封闭式才固定份额上市交易。","testedBy":["choice-14"]},{"id":"k-e03","title":"另类投资的特征与分类","pages":[76],"cats":["objective"],"star":"★","starNote":"第76页“另类投资特征1★”已确认；页内CDO等细点另列待核对。","plain":"平时说的股票、债券、现金像“主食”；另类投资则是“特色菜”：私募股权、房产、商品、对冲基金、不良资产等。味道可能更好，但不容易脱手，价格也不那么透明，估值和变现都要多留个心眼。","points":["另类投资：传统公开交易的股票、债券及现金之外的私募股权、房地产、大宗商品、对冲基金、基础设施、收藏品及结构化产品等。","特征：与传统股债相关性较低，有助于分散；但流动性差、透明度低、变现难、估值困难、单笔门槛高、管理复杂，可能高杠杆高风险。","作用：丰富组合收益来源、分散风险；不宜只看高收益，需匹配流动性承受能力和专业能力。"],"mnemonic":"另类：非股非债、低相关、难变现、不透明、门槛高；能分散不等于没风险。","exam":"易错：supplement-16说“透明度高、变现容易”正好说反。","testedBy":["supplement-16"]},{"id":"k-e04","title":"CDO分层、ABS、CDS与私募股权","pages":[76,77,78,79],"cats":["objective"],"star":"待核对","starNote":"原笔记此部分星级待核对。","plain":"把一堆能收钱的资产（债、贷款、房租等）打包成池子，再用池子的现金流发不同风险的“分级片”卖出去，这叫资产证券化。CDO里像切蛋糕：高级层先拿钱、最后挨打；权益层最后拿钱、最先亏。CDS不是卖保险的保险公司，而是买卖双方签的“信用违约对赌/保险合约”：买方定期付保护费，违约时卖方赔。私募股权基金像几家机构凑大钱、通常控股改造未上市公司几年后再卖。","points":["资产支持证券（ABS）：以房贷、车贷、信用卡应收款等资产池的未来现金流为支撑发行的证券；住房抵押贷款支持证券常称MBS。","CDO（担保债务凭证）：把债券、贷款等债务工具打包成资产池，按风险收益分层发行：高级（senior）、夹层（mezzanine）、权益（equity）。","现金流分配顺序通常：高级→夹层→权益；损失吸收顺序相反：权益最先承担→夹层→高级。权益层风险最高、要求收益也最高；分层是为重新分配风险和收益。","CDS（信用违约互换）：信用保护买方定期向卖方支付保护费，约定期限内发生约定信用事件（如违约）时，卖方向买方赔付；卖方承担信用风险。","私募股权基金：通过非公开方式向合格投资者募资，投资未上市公司股权或并购，常控股参与治理，封闭期长、流动性差；组织形式多为有限合伙，GP管钱、LP出钱。"],"mnemonic":"ABS池子现金流，CDO分级卖风险：先拿钱是高级，先挨打是权益；CDS买保护付费用，违约卖方赔；PE凑大钱、控股改造、长线退出。","exam":"易错：CDO各层损失先后不一样，权益层先亏；CDS买方是买保护、不是收保护费。","testedBy":["supplement-17"]},{"id":"k-f01","title":"基本面分析框架：宏观—行业—公司","pages":[80,81,104],"cats":["essay"],"star":"待核对","starNote":"第80、81页宏观/行业/公司分析的原笔记星数待核对；第104页列有“宏观政策3★”及行业公司、论述和计算范围（宏观政策星归入k-f03）。题库按★★★★★论述整理本文。","plain":"选股票像相亲：先看整个家庭和大环境靠不靠谱（宏观），再看这个行业有没有前途（行业），最后看这家公司自己赚不赚钱、管理好不好（公司），最后把三方面拼在一起判断该不该“下单”。","points":["宏观分析：研究经济增长（GDP）、通胀、失业、利率、汇率及经济周期，以及财政、货币等宏观政策，判断整体经济和市场估值的大方向。","行业分析：用PEST看行业外部环境，用行业生命周期看所处阶段，用市场结构与波特五力看竞争格局和盈利前景。","公司分析：分析公司战略、竞争地位、财务报表与比率（偿债、营运、盈利、成长），用内在价值或相对估值判断是否值得投资。","综合判断：把宏观、行业、公司三层次结论与市场价格比较，权衡风险收益后决定配置；基本面分析的假设是证券价格长期围绕内在价值。"],"mnemonic":"宏观定天气，行业选赛道，公司挑选手，最后比价钱作决定。","exam":"五星论述约250字：第一句总起三层次，再分宏观、行业、公司各写2至3个抓手，收尾点出综合判断和风险收益比。","testedBy":["essay-2"]},{"id":"k-f02","title":"经济周期与宏观指标","pages":[82,83,84,85,86],"cats":["objective"],"star":"待核对","starNote":"原笔记第82至86页细分点星级待核对。","plain":"经济像四季：有复苏、繁荣、衰退、萧条，不是只有两季。GDP是一个国家一年新做出来的东西值多少钱；通胀是钱不值钱、物价普遍涨；失业是没工作；M0/M1/M2是钱的不同“活期程度”。","points":["经济周期：经济活动围绕长期趋势的扩张与收缩交替，通常分复苏、繁荣、衰退、萧条四个阶段（也可粗略分扩张、收缩两阶段）。","GDP（国内生产总值）：一定时期一国境内所有常住单位生产的最终产品和服务的市场价值总和；支出法GDP＝C消费＋I投资＋G政府购买＋（X出口−M进口）。GNP按国民原则。","失业率：失业人口占劳动力人口比例；摩擦性、结构性、周期性失业；自愿不工作不算失业。","通货膨胀：物价总水平持续普遍上涨；按原因分需求拉动型、成本推动型、结构型；会损害固定收入者，对债务人相对有利。","货币供应：M0＝流通中现金；M1（狭义）＝M0＋企业活期存款等；M2（广义）＝M1＋居民储蓄存款、企业定期存款等准货币；M1活期程度高，M2更广。","利率与汇率：利率是资金价格，影响估值与投资；汇率是一国货币兑换他币的比率，影响进出口、资本流动与进口成本。"],"mnemonic":"四季轮回复苏繁荣衰退萧条；GDP花销＝消费＋投资＋政府买＋净出口；通胀是普涨；钱按活性M0<M1<M2。","exam":"易错：经济周期不是只有扩张收缩两段；通胀不是个别商品涨价，是普遍持续上涨。","testedBy":["supplement-18"]},{"id":"k-f03","title":"货币政策、财政政策与股市传导","pages":[87,88,104],"cats":["short","objective"],"star":"★★★","starNote":"第87页“宏观政策3★”、第88页“财政政策3★”、第104页“宏观政策3★”已确认；第89页汇率待核对另列k-f04。","plain":"政府管经济有两只手：财政政策是“政府直接花钱、收税”，像给经济加油或踩刹车；货币政策是央行调“钱的数量和价格”，让企业借钱更容易或更难。股市喜欢宽松：钱便宜、公司赚钱预期好，股票更有吸引力。","points":["财政政策：政府通过调整支出和税收影响总需求。扩张工具：增加政府购买、增加转移支付、降低税收、扩大赤字；紧缩则相反。","货币政策：中央银行为实现目标运用工具调节货币供应和利率。三大法宝：法定存款准备金率、再贴现率、公开市场业务（还有利率、窗口指导等）。扩张：降准、降再贴现率、公开市场买入债券；紧缩反之。","传导到股市：扩张政策→总需求增加、企业业绩和收入预期改善→投资者风险偏好上升，股票吸引力相对债券上升→股价趋于上涨；紧缩则相反。","财政政策直接影响总需求且决策快、针对性强；货币政策通过利率、信贷、货币供应间接作用，时滞较长；二者常配合使用。"],"mnemonic":"财政政府掏钱和收税：多买多补少收；货币央行管钱价：降准降息买债券；宽松股市暖，收紧股市冷。","exam":"choice-15财政工具选政府支出和税收；存款准备金是货币政策。short-7还要补汇率政策，见k-f04。","testedBy":["short-7","choice-15"]},{"id":"k-f04","title":"汇率政策与开放经济","pages":[89],"cats":["short"],"star":"待核对","starNote":"第89页汇率政策星数待核对；其属short-7货币、财政和汇率政策组成部分。","plain":"汇率就是人民币换外币的价钱。人民币升值，买进口东西便宜，但出口商品变贵可能卖不动；外国人拿外币也只能换更少人民币，可能减少来买A股的钱。反之贬值利好出口，但可能加速资本流出。","points":["汇率政策：政府或央行通过影响本币对外币的比价，调节进出口、资本流动和国际收支。工具包括外汇干预、调整利率、外汇管制、汇率制度安排等。","本币贬值：出口商品以外币计价更便宜、进口更贵，通常利好出口型行业、利空依赖进口原料的行业；资本可能外流。","本币升值：进口成本降低、利好进口与部分消费，出口承压；可能吸引外资流入。","传导到股市：汇率主要通过进出口企业盈利、外资流动和风险偏好影响市场；资本流入增加股票需求，流出则相反，但还要看经济基本面和其他政策配合。"],"mnemonic":"本币升值买进口便宜、出口难过；本币贬值出口好卖、进口更贵；外资流入股市多一杯水。","exam":"short-7问“主要工具及传导机制”，先回答财政、货币，再写汇率：影响进出口和资本流动，不能漏掉第三类。","testedBy":["short-7"]},{"id":"k-f05","title":"PEST分析与行业生命周期","pages":[90,91,92],"cats":["short","objective"],"star":"★★★","starNote":"第91页“PEST 3★”已确认；第90、92页生命周期等星级待核对。","plain":"PEST就是看行业外面的四扇窗：政治政策（P）、经济（E）、社会文化（S）、技术（T）。行业生命周期像人的一生：小时候（初创）花钱多风险大；青春期（成长）长得快；中年（成熟）稳定但慢；老年（衰退）需求下降。","points":["PEST宏观环境：P政治法律（政策、法规、政局）；E经济（增速、利率、汇率、居民收入）；S社会文化（人口、消费习惯、生活方式）；T技术（新技术、研发、数字化与替代）。","初创期：行业刚形成，技术不确定、市场小、研发投入大，利润低甚至亏损，破产风险高，适合风险投资关注。","成长期：需求快速增长、技术逐步成熟、利润上升，竞争者涌入，重点在抢占份额、扩大产能、建设品牌。","成熟期：需求增长放缓、利润率较稳定，竞争激烈、行业集中度提高，靠规模、成本和品牌取胜，现金分红较多。","衰退期：需求持续萎缩、产能过剩、利润下降，部分企业退出或转型。"],"mnemonic":"政治经济社技术四扇窗；初创烧钱、成长快长、成熟稳赚、衰退退场。","exam":"choice-16 PEST的T是技术环境，不是税收；short-8还要答四种市场结构，见k-f06。","testedBy":["short-8","choice-16"]},{"id":"k-f06","title":"市场结构、波特五力与竞争程度","pages":[92,94],"cats":["short","objective"],"star":"★","starNote":"核对清单第94页记“战略、竞争程度1★”（此处星号归属结合原图仍有不确定性，界面照录清单）；第92页市场结构待核对。","plain":"四种市场结构像四场比赛：完全竞争是无数小摊卖一样的东西，谁也不能定价；垄断竞争是很多店卖有差异的产品；寡头是几家巨头说了算；完全垄断是仅此一家。波特五力是问行业“钱容易被谁分走”：同行、新来的、替代的、供货的、买货的。","points":["完全竞争：买卖者众多、产品同质、信息完全、进出自由，单个厂商是价格接受者。","垄断竞争：厂商众多、产品有差异、进出较容易，有一定定价权，常见广告和非价格竞争。","寡头垄断：少数大厂商占主要份额，相互依存，价格竞争或串谋/价格领导，进入壁垒高。","完全垄断：一家厂商独占市场，产品无相近替代品、进入壁垒极高，定价权最大。","波特五力：现有竞争者之间的竞争、潜在进入者的威胁、替代品的威胁、供应商的议价能力、购买者的议价能力。","进入壁垒高→新进入者威胁小；替代品多→价格上限低；供方/买方集中或议价强→行业利润被分走；同行竞争激烈→利润率承压。"],"mnemonic":"完全竞争谁也管不了价；垄断竞争有差异；寡头几家；垄断一家。五力：同行、新丁、替代、供方、买方；企业自身利润率不在五力里。","exam":"choice-17问不属于波特五力的一项，“企业每股收益/自身利润率”不属于；short-8四种市场结构都要写出厂商数目、产品差异、进出障碍和定价权。","testedBy":["short-8","choice-17","supplement-19"]},{"id":"k-f07","title":"SWOT分析与三种基本竞争战略","pages":[94],"cats":["short","objective"],"star":"★","starNote":"核对清单第94页记“战略1★”；该页星号归属待核对，界面照录清单。","plain":"SWOT像给自己做体检：S长处、W短处是内部的、自己能改的；O机会、T威胁是外面的、风向给的。看完后选打法：要么比谁更便宜（成本领先），要么做别人替代不了的东西卖贵点（差异化），要么专攻一小块人群或细分市场（聚焦）。","points":["S（Strengths）优势、W（Weaknesses）劣势：内部因素，来自自身资源、能力、品牌、技术、管理、成本等。","O（Opportunities）机会、T（Threats）威胁：外部因素，来自政策、技术、市场、竞争、经济环境变化。","SWOT要交叉匹配：用优势抓机会（SO）、补短板避威胁（WT）等，不能只列清单。","成本领先：在保证基本功能下通过规模经济、供应链、流程效率把成本压到行业最低，以低价换份额。","差异化：在产品、品牌、设计、技术、服务上做出独特性，使顾客愿付溢价，靠创新和品牌维护。","聚焦（集中化）：选定细分市场或特定人群，集中资源做细分领域的差异化或成本领先，适合资源有限的企业。"],"mnemonic":"SW自己优缺点，OT外面风雨；成本领先靠省，差异化靠独特，聚焦靠专一。","exam":"choice-18问SWOT外部因素：新市场机会属于O；品牌、管理、技术缺陷是内部。","testedBy":["short-9","choice-18"]},{"id":"k-f08","title":"财务报表与偿债、营运、盈利能力","pages":[93],"cats":["objective"],"star":"★","starNote":"第93页“财报、杜邦、比率1★”已确认（星号覆盖财报/比率，具体细分归属以核对清单为准）。","plain":"三张表各看一件事：资产负债表是“某一天的家底照片”；利润表是“一段时间的盈亏录像”；现金流量表是“这段时间口袋里现金的进出流水”。利润≠现金，赊账卖货算收入，但钱可能还没收回来。","points":["资产负债表：时点报表，反映某一特定日期资产＝负债＋所有者权益的财务状况。","利润表（损益表）：期间报表，反映一定期间收入、成本费用、利润；按权责发生制确认收入，不等于实际收到现金。","现金流量表：期间报表，反映经营活动、投资活动、筹资活动现金流入流出；经营现金流才是真金白银。","偿债能力：流动比率＝流动资产÷流动负债；速动比率＝（流动资产−存货）÷流动负债；资产负债率＝负债总额÷资产总额。","营运能力：应收账款周转率＝营业收入÷平均应收账款；存货周转率＝营业成本÷平均存货；总资产周转率＝营业收入÷平均总资产。","盈利能力：销售净利率＝净利润÷营业收入；总资产收益率ROA＝净利润÷平均总资产；净资产收益率ROE＝净利润÷平均净资产。"],"mnemonic":"资产负债表看时点家底，利润表看期间盈亏，现金流量表看现金流水；利润可以赊，现金要真收；流动看短期、周转看效率、净利润率看赚钱。","exam":"易错：利润表不能直接告诉你收到多少现金；资产负债表是时点报表。原图看到94页也涉及利润表与杜邦，故星号同列F08/F09。","testedBy":["judge-8","supplement-20","supplement-21"]},{"id":"k-f09","title":"杜邦分析：ROE三因素分解","pages":[93,94],"cats":["objective"],"star":"★","starNote":"第94页“杜邦分析1★”、第93页“杜邦1★”已确认。","plain":"ROE就是股东每投1元一年能赚多少。杜邦把ROE拆成三个“发动机”：赚营收的效率（销售净利率）、用资产的效率（总资产周转率）、借钱的放大倍数（权益乘数）。哪个拖后腿就看哪项。","points":["ROE（净资产收益率）＝净利润÷平均所有者权益×100%。","杜邦分解：ROE＝销售净利率×总资产周转率×权益乘数。","销售净利率＝净利润÷营业收入：反映每1元收入最终留下多少利润（盈利质量与成本费用控制）。","总资产周转率＝营业收入÷平均总资产：反映资产创造收入的效率。","权益乘数＝平均总资产÷平均所有者权益＝1÷（1−资产负债率）：反映财务杠杆，越大则ROE被放大、财务风险也越高。"],"mnemonic":"ROE＝赚钱率×转得快×杠杆大；净利率看利润，周转率看效率，权益乘数看借力。","exam":"易错：supplement-20说ROE只由销售净利率决定是错的，还有周转率和权益乘数。","testedBy":["supplement-20"]},{"id":"k-f10","title":"公司估值：CAPM→WACC→FCFF","pages":[95,96],"cats":["calc","essay"],"star":"待核对","starNote":"原手写笔记估值公式页的单独标星待核对；第104页列为计算范围之一，题库按专项计算练习整理。","plain":"给整个公司估值好像算“这家店一年能给老板剩多少钱”。先用CAPM算股东想要的回报率，再按债和股的比例算公司整体资金成本WACC，最后把未来企业自由现金流FCFF用WACC折现。D/E是债和股的比例，不是债务权重本身：D/E=1/3就是债1份、股3份。","points":["第一步 股权成本（CAPM）：re＝rf＋β×(rm−rf)，rf无风险利率，rm市场组合期望收益率，β权益贝塔衡量系统性风险。","第二步 权重：D/E换算成wd＝D÷(D＋E)＝(D/E)÷(1＋D/E)，we＝E÷(D＋E)＝1−wd；不可把D/E直接当债务权重。","第三步 WACC：WACC＝wd×rd×(1−T)＋we×re；rd债务成本，T所得税率；只有债务利息成本乘(1−T)体现税盾，股权成本不乘。","第四步 永续增长FCFF估值：V＝FCFF1÷(WACC−g)，要求WACC>g；FCFF1是下一年（预测期第一年）现金流，若题给“明年FCFF”就直接用，不要再乘(1＋g)。","第五步 股权价值＝企业价值−净债务（若要求股东权益价值）；题目只问企业价值则停在V。"],"mnemonic":"先CAPM算股东要多少，再把D/E变权重，WACC只给债息省税，明年FCFF除以（WACC减g）。","exam":"例题：D/E＝1/3，rd＝6%，T＝25%，rf＝3%，rm＝8%，β＝1.2，明年FCFF＝100万，g＝3%。re＝3%＋1.2×5%＝9%；wd＝25%，we＝75%；WACC＝25%×6%×75%＋75%×9%＝7.875%；V＝100÷(7.875%−3%)＝2051.28万元。计算器可改数实时重算。","testedBy":["calc-1","calc-3","essay-2"]},{"id":"k-f11","title":"两阶段FCFF模型与终值","pages":[95,96],"cats":["calc"],"star":"待核对","starNote":"原手写笔记两阶段FCFF页的标星情况待核对；属公司估值计算范围。","plain":"公司刚开始可能增长很快，不可能永远超高速。两阶段模型：前n年高速期，每年FCFF单独折现；第n年以后假设进入稳定低增长，先算第n年末的“终值”，再折回今天。关键是终值里的分子要用第n＋1年的FCFF。","points":["适用：公司先经历n年可预测的高增长或过渡期，之后进入稳定永续增长（增长率g稳定且WACC>g）。","高速期现值＝Σ_{t=1}^{n} FCFF_t÷(1＋WACC)^t；每年现金流按对应年数分别贴现。","终值（第n年末的稳定期价值）TV_n＝FCFF_{n＋1}÷(WACC−g)＝FCFF_n×(1＋g)÷(WACC−g)。","终值折现：PV(TV_n)＝TV_n÷(1＋WACC)^n；企业价值V＝高速期现值合计＋PV(TV_n)。","结果再减净债务得股权价值、除以股数得每股价值；检查假设：g不能大于长期名义GDP增速太多，WACC必须大于g，终值通常占总价值大头要警惕假设敏感。"],"mnemonic":"前n年逐笔折，第n年算终值：用n＋1年现金流，除以（WACC−g），再折回n年前。","exam":"题给“第n年FCFF、之后增长率g”要先乘(1＋g)得FCFF_{n+1}；题已直接给第n＋1年FCFF则直接用。计算器内置示例会显示每期现值与终值。","testedBy":["calc-3"]},{"id":"k-f12","title":"有效市场假说：弱式、半强式、强式","pages":[97,98,101],"cats":["short","objective"],"star":"★★★","starNote":"第101页“有效市场3★”已确认；第97、98页待核对。","plain":"有效市场是说“价格已经把能知道的信息反映完了，所以很难靠公开信息长期赚超额收益”。弱式：过去K线没用；半强式：连公开新闻财报也没用；强式：连内幕消息也没用。现实里内幕交易仍能赚钱，所以强式往往不成立。","points":["有效市场假说（EMH）：若证券价格能及时、充分反映所有可得信息，价格就等于其内在价值，投资者难以持续获得风险调整后的超额收益。","弱式有效：价格已反映全部历史价格和交易量信息→技术分析不能持续赚超额收益；内幕和基本面分析仍可能有用。","半强式有效：价格已反映所有公开可得信息（历史、财报、新闻、宏观等）→技术分析和基本面分析都难持续获得超额收益；内幕消息仍可能有价值。","强式有效：价格已反映全部信息，包括公开信息与未公开内幕信息→任何投资者、任何分析方法都无法持续获得超额收益，连内幕交易也不能。","现实市场只有相对有效，行为金融发现过度自信、情绪、羊群、套利限制等会造成价格偏离；EMH不是“价格永远正确”。"],"mnemonic":"弱式管历史，技术分析失效；半强管公开，连基本面都失效；强式管内幕，谁也没法长期赢。","exam":"易错：judge-10半强式反映所有公开信息正确；注意三种有效市场都只否定“持续超额收益”，不是价格从不波动。","testedBy":["short-10","judge-10"]},{"id":"k-f13","title":"CAPM、资本市场线与证券市场线","pages":[101],"cats":["calc","objective"],"star":"★","starNote":"核对清单第101页记“CAPM与单指数旁1★”，星号具体归属待核对，界面照录清单。","plain":"CAPM说：你承担多少市场风险（β），就该多赚多少补偿。β=1跟大盘同呼吸；β>1比大盘更猛更颤；β<1更稳。只有系统风险有补偿，公司自己作死的非系统性风险多买几只就能分散，市场不会额外补偿。","points":["资本资产定价模型（CAPM）：E(Ri)＝Rf＋βi×[E(Rm)−Rf]；Rm−Rf为市场风险溢价，βi(E(Rm)−Rf)为风险补偿。","贝塔：βi＝Cov(Ri,Rm)÷σm²＝ρim×σi÷σm；衡量资产收益对市场组合收益变动的敏感程度，β=1同市场，β>1进攻，β<1防守，β=0时预期收益为Rf。","资本市场线CML：有效组合期望收益与总风险σ的关系；证券市场线SML：CAPM图形，横轴是系统风险β，适用于单个资产和任意组合。","CAPM假设：投资者风险厌恶、同质期望、可无限借贷与无摩擦交易、只关心均值方差等；局限是β估计不稳定、市场组合不可观测、现实有摩擦和行为偏差。"],"mnemonic":"预期收益＝无风险＋β乘市场风险溢价；β量系统风险，非系统风险不补偿；CML画给有效组合看σ，SML横轴是β。","exam":"计算题第一步求股权成本re就套CAPM；choice-20选“对市场变动的敏感度”；β不能直接衡量公司特有风险。","testedBy":["calc-1","choice-20"]},{"id":"k-f14","title":"证券组合业绩评价四指标","pages":[101],"cats":["short"],"star":"★★★","starNote":"第101页“业绩评价3★”已确认；旧手写稿未细列公式，以下按课件/审核笔记的四指标公式给出。","plain":"评价基金经理不能只看赚多少，还要看冒多大险。夏普问“每担1份总风险赚多少超额”，特雷诺问“每担1份系统风险赚多少”，信息比率问“比基准多赚多少相对跟丢基准的风险”，詹森α问“扣掉应得β补偿后还多赚多少”。","points":["夏普比率＝(Rp−Rf)÷σp：组合超额收益除以总风险（标准差）；分母含系统和非系统风险，适合评价完整基金组合。","特雷诺比率＝(Rp−Rf)÷βp：组合超额收益除以系统风险β；更适合评价已充分分散的组合或分项风险资产。","信息比率＝(Rp−Rb)÷跟踪误差：主动组合相对基准的超额收益除以跟踪误差（超额收益的标准差），衡量主动管理选股择时的信息效率。","詹森α＝Rp−[Rf＋βp(Rm−Rf)]：实际收益减去CAPM要求的风险补偿收益；α>0表示跑赢风险应得、业绩优于风险调整基准，α<0则相反。","共同点：都做风险调整，不能只比绝对收益率；夏普/特雷诺越大越好，詹森α为正越好。"],"mnemonic":"夏普除总风险σ，特雷诺除β，信息比率比基准、除跟踪误差；詹森α是超额收益减应得。","exam":"简答11四个都要写公式并说明含义；分子多为Rp−Rf（信息比率为Rp−Rb），别把σ和β混用。","testedBy":["short-11"]},{"id":"k-f15","title":"两种证券组合的均值—方差","pages":[99,100],"cats":["calc","objective"],"star":"★","starNote":"第100页“组合方差风险1★”已确认；第99页待核对。","plain":"把两种股票凑一块，收益是加权平均；但风险不是简单加权平均。两只要是一起涨一起跌（相关性高），风险没怎么降；要是反着来（相关系数负数），一只跌时另一只涨能互相抵消。相关系数最低-1时可以配出“零波动”组合。","points":["组合期望收益率：E(Rp)＝wA×E(RA)＋wB×E(RB)，权重和为1。","两证券组合方差：σp²＝wA²σA²＋wB²σB²＋2×wA×wB×Cov(A,B)，Cov(A,B)＝ρAB×σA×σB；标准差σp＝√σp²。","相关系数ρ取值[−1,1]；ρ=−1时完全负相关，可适当配比完全抵消波动；ρ=1时完全正相关无分散效果；ρ=0不代表一定独立，只表示无线性相关。","权重选择：求最小方差组合可对σp²关于w求导令其为0（wB＝1−wA）；也可按给定风险偏好选择给定收益下风险最小或给定风险下收益最大的有效组合。"],"mnemonic":"收益加权平均，风险平方加权再加2倍权重乘积乘协方差；权重和是1；负相关才真能互相抵消。","exam":"常见错：忘记权重平方、题目给方差不是标准差却忘记平方开根、相关系数为0误认为独立；记得检查标准差开根。","testedBy":["calc-2","judge-9","choice-19"]},{"id":"k-f16","title":"单指数模型、贝塔与风险分散化","pages":[102,103],"cats":["calc","objective"],"star":"★","starNote":"第102页“分散化、单指数1★”已确认；第103页待核对。","plain":"股票涨跌可拆成两半：大盘整体带着涨跌的部分（β×市场风险）和这只股票自己的故事（个股残差）。大盘部分分散不掉叫系统风险；自己的故事多买几只就能互相抵消叫非系统风险。单指数模型把整张协方差表省成“一只股票两个数”：β和残差方差。","points":["单指数（市场）模型：Ri−Rf＝αi＋βi(Rm−Rf)＋εi（简化常写Ri＝αi＋βiRm＋εi）；εi为个股特有扰动，E(εi)=0且与市场收益不相关。","个股总风险分解：σi²＝βi²σm²＋σ²(εi)；βi²σm²是系统风险，σ²(εi)是非系统性/特有风险；总标准差σi是总方差开根。","组合贝塔：βp＝Σ wi βi（线性加权）；组合残差方差：σ²(εp)＝Σ wi²σ²(εi)（残差之间不相关时）。","组合总方差：σp²＝βp²σm²＋σ²(εp)；充分分散时特有风险趋近于0，只剩系统风险βp²σm²，市场不会补偿可分散风险。","单指数下两资产协方差：Cov(Ri,Rj)＝βiβjσm²（i≠j），因各自残差不相关。","四步计算法：①算每只残差方差σ²(εi)＝σi²−βi²σm²；②βp＝Σwiβi；③σ²(εp)＝Σwi²σ²(εi)；④σp²＝βp²σm²＋σ²(εp)，开根得标准差。题目给方差就直接用，给标准差先平方。"],"mnemonic":"总风险＝大盘风险（β平方乘市场方差）＋自己的风险（残差方差）；β组合加权平均，残差方差权重平方；协方差只看β乘β乘市场方差；市场只补偿系统风险。","exam":"计算题务必分清题给σ还是方差σ²；β和权重在方差公式里要平方；残差与市场不相关、各残差之间不相关是模型假设。","testedBy":["calc-4","choice-20","judge-9","choice-19"]}],"questions":[{"id":"essay-1","category":"essay","subtype":"essay","source":"练习48题 · 第1题","sourceNo":1,"star":"★★★★★","typeLabel":"论述题","starNote":"","q":"论述个人投资规划的基本过程，并说明各步骤之间的关系。","e":"把投资想成一趟旅行：先确定目的地和预算， 再挑路线，出发后根据天气调整，最后看有没有到达目的地。投资的五步也一样。","r":"①明确目标与限制。调查收入、资产、负债和家庭支出，结合资金使用期限和风险承受能力，确定合理的收益与风险目标，并考虑税收、期限、流动性、法律法规与特殊需求。\n②配置资产。根据上述约束确定现金、债券、股票等的比例，近期要用的钱应重视流动性，长期资金可适当承担波动。\n③选择证券。比较具体证券的内在价值、价格、风险及相关性，分散持有，避免过度集中。\n④定期调整。检查实际权重与目标的偏离，根据市场环境和家庭情况的变化适时再平衡。\n⑤评价业绩。把组合收益和风险与既定目标、市场基准比较，找出差距及原因，反馈到下一轮规划。","k":"定目标、分资金、选证券、调组合、看结果","points":[{"title":"明确目标与限制","body":"调查收入、资产、负债和家庭支出，结合资金使用期限和风险承受能力，确定合理的收益与风险目标，并考虑税收、期限、流动性、法律法规与特殊需求。"},{"title":"配置资产","body":"根据上述约束确定现金、债券、股票等的比例，近期要用的钱应重视流动性，长期资金可适当承担波动。"},{"title":"选择证券","body":"比较具体证券的内在价值、价格、风险及相关性，分散持有，避免过度集中。"},{"title":"定期调整","body":"检查实际权重与目标的偏离，根据市场环境和家庭情况的变化适时再平衡。"},{"title":"评价业绩","body":"把组合收益和风险与既定目标、市场基准比较，找出差距及原因，反馈到下一轮规划。"}]},{"id":"essay-2","category":"essay","subtype":"essay","source":"练习48题 · 第2题","sourceNo":2,"star":"★★★★★","typeLabel":"论述题","starNote":"","q":"试述证券投资基本面分析的基本框架及其主要内容。","e":"选公司就像找工作：先看城市经济是不是好， 再看行业有没有前途，最后看你面前这家公司是不是值得加入。 投资还要多一步：公司好，不一定现在的价格便宜。","r":"基本面分析通常自上而下，由宏观经济、行业和公司三个层次判断证券的内在价值。\n①宏观分析。观察经济增长、通货膨胀、利率及经济周期，分析货币、财政和汇率政策如何影响市场需求、企业成本与估值。\n②行业分析。确定行业所处的生命周期阶段，结合市场需求、竞争格局、进入壁垒和技术变化，判断行业盈利空间与发展前景。\n③公司分析。考察企业经营管理和竞争优势，结合资产负债表、利润表和现金流量表，评价偿债、盈利及成长能力，用现金流折现或可比市盈率估值。\n④综合判断。把估计的内在价值与市场价格比较，考虑预测误差、经营风险及投资者自身约束，作出投资判断。","k":"宏观看方向、行业选赛道、公司看价值、最后作判断","points":[{"title":"宏观分析","body":"观察经济增长、通货膨胀、利率及经济周期，分析货币、财政和汇率政策如何影响市场需求、企业成本与估值。"},{"title":"行业分析","body":"确定行业所处的生命周期阶段，结合市场需求、竞争格局、进入壁垒和技术变化，判断行业盈利空间与发展前景。"},{"title":"公司分析","body":"考察企业经营管理和竞争优势，结合资产负债表、利润表和现金流量表，评价偿债、盈利及成长能力，用现金流折现或可比市盈率估值。"},{"title":"综合判断","body":"把估计的内在价值与市场价格比较，考虑预测误差、经营风险及投资者自身约束，作出投资判断。"}]},{"id":"short-1","category":"short","subtype":"short","source":"练习48题 · 第3题","sourceNo":3,"star":"★★★","typeLabel":"简答题","starNote":"","q":"简述证券市场的五项基本功能。","e":"证券市场就是给缺钱的企业和有闲钱的投资者提供一个交易场所。","r":"筹资与投资功能：证券发行使资金需求者能够筹集资金，同时为投资者提供投资渠道。\n资本定价功能：通过证券市场供求关系和交易形成价格，反映投资者对企业价值与风险的判断。\n资源配置功能：市场价格及收益信号引导资金流向较有效率、具有发展潜力的领域。\n风险分散功能：投资者可利用证券交易与组合投资降低非系统性风险或转移部分风险。\n宏观调控功能：证券市场反映经济运行及预期，为政府观察经济与制定有关政策提供信息。","k":"筹、定、配、散、调","points":[{"title":"筹资与投资功能","body":"证券发行使资金需求者能够筹集资金，同时为投资者提供投资渠道。"},{"title":"资本定价功能","body":"通过证券市场供求关系和交易形成价格，反映投资者对企业价值与风险的判断。"},{"title":"资源配置功能","body":"市场价格及收益信号引导资金流向较有效率、具有发展潜力的领域。"},{"title":"风险分散功能","body":"投资者可利用证券交易与组合投资降低非系统性风险或转移部分风险。"},{"title":"宏观调控功能","body":"证券市场反映经济运行及预期，为政府观察经济与制定有关政策提供信息。"}]},{"id":"short-2","category":"short","subtype":"short","source":"练习48题 · 第4题","sourceNo":4,"star":"★★★","typeLabel":"简答题","starNote":"","q":"简述利率期限结构的四种理论及其主要假设。","e":"为什么借一年和借五年的钱利率可能不同？因为人们对未来利率、流动性及不同期限的需求不一样。","r":"预期理论：假设不同期限债券具有较强的替代性，长期利率主要由当前和未来预期的短期利率决定。若预期短期利率未来上升，长期利率可能较高。\n流动性偏好理论：投资者一般偏好期限较短、流动性较好的证券，持有长期债券需要额外的流动性风险溢价。长期利率可理解为预期利率加溢价。\n市场分割理论：不同期限债券的投资者需求和供给不同，期限市场之间的替代性较低，因此各期限利率主要由本期限市场的供求决定。\n偏好期限理论：投资者具有一定的期限偏好，但如果其他期限的债券能提供足够风险补偿，也可能改变期限选择。","k":"预期看将来、流动看补偿、分割看供求、偏好可改变","points":[{"title":"预期理论","body":"假设不同期限债券具有较强的替代性，长期利率主要由当前和未来预期的短期利率决定。若预期短期利率未来上升，长期利率可能较高。"},{"title":"流动性偏好理论","body":"投资者一般偏好期限较短、流动性较好的证券，持有长期债券需要额外的流动性风险溢价。长期利率可理解为预期利率加溢价。"},{"title":"市场分割理论","body":"不同期限债券的投资者需求和供给不同，期限市场之间的替代性较低，因此各期限利率主要由本期限市场的供求决定。"},{"title":"偏好期限理论","body":"投资者具有一定的期限偏好，但如果其他期限的债券能提供足够风险补偿，也可能改变期限选择。"}]},{"id":"short-3","category":"short","subtype":"short","source":"练习48题 · 第5题","sourceNo":5,"star":"★★★","typeLabel":"简答题","starNote":"","q":"比较普通股与优先股。","e":"普通股像普通老板的一部分份额；优先股主要强调分红和清算时的优先权。","r":"表决权：普通股通常享有表决权，可参与公司重大事项决策；优先股表决权通常受到限制，具体依发行条款。\n股利分配：普通股股利取决于经营利润与分红决策，通常不固定；优先股通常按约定条件取得股息，并优先于普通股分配。\n剩余财产分配：公司清算后，在债权人之后，优先股一般先于普通股取得剩余财产。\n风险收益：普通股收益波动通常较大，潜在收益较高；优先股收益相对稳定，但不是无风险资产。","k":"表决、股息、清算、风险","points":[{"title":"表决权","body":"普通股通常享有表决权，可参与公司重大事项决策；优先股表决权通常受到限制，具体依发行条款。"},{"title":"股利分配","body":"普通股股利取决于经营利润与分红决策，通常不固定；优先股通常按约定条件取得股息，并优先于普通股分配。"},{"title":"剩余财产分配","body":"公司清算后，在债权人之后，优先股一般先于普通股取得剩余财产。"},{"title":"风险收益","body":"普通股收益波动通常较大，潜在收益较高；优先股收益相对稳定，但不是无风险资产。"}]},{"id":"short-4","category":"short","subtype":"short","source":"练习48题 · 第6题","sourceNo":6,"star":"★★★","typeLabel":"简答题","starNote":"","q":"比较远期合约与期货合约。","e":"远期像私下约好一笔未来买卖；期货像在交易所按统一标准买卖未来合同。","r":"交易场所：远期合同通常在场外以双方协商方式交易；期货合约在交易所集中交易。\n标准化程度：远期可按双方需求确定标的、数量、价格、期限等条款；期货通常采用标准化合约。\n信用风险：远期较依赖对手方履约能力；期货通过保证金、集中清算等制度管理信用风险。\n结算方式：远期通常在到期时交割结算；期货采取逐日盯市、每日结算方式。\n流动性：远期合同转让较不便利；期货通常可以通过反向交易平仓，流动性相对较强。","k":"场所、标准、信用、结算、流动","points":[{"title":"交易场所","body":"远期合同通常在场外以双方协商方式交易；期货合约在交易所集中交易。"},{"title":"标准化程度","body":"远期可按双方需求确定标的、数量、价格、期限等条款；期货通常采用标准化合约。"},{"title":"信用风险","body":"远期较依赖对手方履约能力；期货通过保证金、集中清算等制度管理信用风险。"},{"title":"结算方式","body":"远期通常在到期时交割结算；期货采取逐日盯市、每日结算方式。"},{"title":"流动性","body":"远期合同转让较不便利；期货通常可以通过反向交易平仓，流动性相对较强。"}]},{"id":"short-5","category":"short","subtype":"short","source":"练习48题 · 第7题","sourceNo":7,"star":"★★★","typeLabel":"简答题","starNote":"","q":"简述期权的四种基本头寸，并写出到期利润。","e":"看涨是有权买，看跌是有权卖。买方花钱买选择权，卖方收钱但必须承担履约义务。","r":"设S为到期标的价格，X为执行价格，C为看涨权利金，P为看跌权利金。\n买入看涨：拥有按X买入标的的权利，利润=max(S-X,0)-C。标的价格超过X时行权有价值。\n卖出看涨：承担按X卖出标的的义务，利润=C-max(S-X,0)。\n买入看跌：拥有按X卖出标的的权利，利润=max(X-S,0)-P。\n卖出看跌：承担按X买入标的的义务，利润=P-max(X-S,0)。","k":"看涨买入、看跌卖出；买方付费、卖方收钱并负责履约","points":[{"title":"买入看涨","body":"拥有按X买入标的的权利，利润=max(S-X,0)-C。标的价格超过X时行权有价值。"},{"title":"卖出看涨","body":"承担按X卖出标的的义务，利润=C-max(S-X,0)。"},{"title":"买入看跌","body":"拥有按X卖出标的的权利，利润=max(X-S,0)-P。"},{"title":"卖出看跌","body":"承担按X买入标的的义务，利润=P-max(X-S,0)。"}]},{"id":"short-6","category":"short","subtype":"short","source":"练习48题 · 第8题","sourceNo":8,"star":"★★★","typeLabel":"简答题","starNote":"","q":"简述证券投资基金的五项特点。","e":"基金就是大家凑钱交给专业的人管理，而不是自己单独买一只股票。","r":"集合理财、专业管理：集中众多投资者的资金，由专业管理人按基金合同进行投资。\n组合投资、分散风险：基金通常投资于多种证券或资产，分散资金，降低特定证券造成的非系统性风险。\n收益共享、风险共担：投资者按持有份额共享基金收益并承担相应投资风险。\n严格监管、信息透明：基金活动受相关规则监管，按规定进行信息披露，方便投资者了解运营情况。\n独立托管、保障安全：基金财产通常由独立托管人保管，基金管理与财产保管相分离。","k":"集、组、共、管、托","points":[{"title":"集合理财、专业管理","body":"集中众多投资者的资金，由专业管理人按基金合同进行投资。"},{"title":"组合投资、分散风险","body":"基金通常投资于多种证券或资产，分散资金，降低特定证券造成的非系统性风险。"},{"title":"收益共享、风险共担","body":"投资者按持有份额共享基金收益并承担相应投资风险。"},{"title":"严格监管、信息透明","body":"基金活动受相关规则监管，按规定进行信息披露，方便投资者了解运营情况。"},{"title":"独立托管、保障安全","body":"基金财产通常由独立托管人保管，基金管理与财产保管相分离。"}]},{"id":"short-7","category":"short","subtype":"short","source":"练习48题 · 第9题","sourceNo":9,"star":"★★★","typeLabel":"简答题","starNote":"","q":"简述货币、财政和汇率政策的主要工具及传导机制。","e":"央行管钱和利率，政府管支出和税收，汇率影响外贸。三者最终会影响企业盈利和投资市场。","r":"货币政策：主要工具包括存款准备金率、公开市场操作、再贴现政策等。扩张性货币政策通常增加货币供应、降低融资成本，从而促进消费和投资；紧缩性政策反向传导。\n财政政策：主要工具包括政府支出、税收等。扩张性财政政策通过增加支出或降低税收，提高总需求、促进经济活动；紧缩性政策有相反作用。政府支出也可能产生挤出效应。\n汇率政策：汇率影响商品相对价格、贸易与资本流动。本币贬值通常有利出口但会增加进口成本，本币升值通常相反；实际影响受需求弹性等因素约束。","k":"工具 → 利率/收入/进出口 → 消费投资 → GDP与市场","points":[{"title":"货币政策","body":"主要工具包括存款准备金率、公开市场操作、再贴现政策等。扩张性货币政策通常增加货币供应、降低融资成本，从而促进消费和投资；紧缩性政策反向传导。"},{"title":"财政政策","body":"主要工具包括政府支出、税收等。扩张性财政政策通过增加支出或降低税收，提高总需求、促进经济活动；紧缩性政策有相反作用。政府支出也可能产生挤出效应。"},{"title":"汇率政策","body":"汇率影响商品相对价格、贸易与资本流动。本币贬值通常有利出口但会增加进口成本，本币升值通常相反；实际影响受需求弹性等因素约束。"}]},{"id":"short-8","category":"short","subtype":"short","source":"练习48题 · 第10题","sourceNo":10,"star":"★★★","typeLabel":"简答题","starNote":"","q":"简述行业分析中的PEST、行业生命周期和四种市场结构。","e":"看行业外面有什么变化、行业处于什么成长阶段、行业里有几家企业互相竞争。","r":"PEST：P指政治和政策环境，E指经济环境，S指社会环境，T指技术环境。用于分析影响行业发展的外部宏观因素。\n行业生命周期：初创期市场尚不成熟，风险较高；成长期需求快速增加；成熟期增长放缓、竞争格局较稳定；衰退期需求下降、盈利承压。\n完全竞争：大量厂商提供同质产品，单个厂商难以决定价格；垄断竞争：厂商较多，产品有差异，具有一定定价能力。\n寡头垄断：少数大型厂商占主要市场份额，进入壁垒较高；完全垄断：一个主要卖方且进入壁垒很高。","k":"外部 PEST、阶段初成成熟衰、结构完垄寡完全","points":[{"title":"PEST","body":"P指政治和政策环境，E指经济环境，S指社会环境，T指技术环境。用于分析影响行业发展的外部宏观因素。"},{"title":"行业生命周期","body":"初创期市场尚不成熟，风险较高；成长期需求快速增加；成熟期增长放缓、竞争格局较稳定；衰退期需求下降、盈利承压。"},{"title":"完全竞争","body":"大量厂商提供同质产品，单个厂商难以决定价格；垄断竞争：厂商较多，产品有差异，具有一定定价能力。"},{"title":"寡头垄断","body":"少数大型厂商占主要市场份额，进入壁垒较高；完全垄断：一个主要卖方且进入壁垒很高。"}]},{"id":"short-9","category":"short","subtype":"short","source":"练习48题 · 第11题","sourceNo":11,"star":"★★★","typeLabel":"简答题","starNote":"","q":"简述SWOT分析和企业三种基本竞争战略。","e":"SWOT先列清公司自己的强项短板，以及外面给它什么机会、什么压力，然后才能选打法。","r":"S（优势）：公司内部有利条件，例如技术、品牌、成本或渠道优势。\nW（劣势）：公司内部不利条件，例如成本高、资金不足或管理效率低。\nO（机会）：外部有利因素，例如新的需求、技术革新或政策支持。\nT（威胁）：外部不利因素，例如竞争加剧、需求下滑或成本上涨。\n三种基本竞争战略：成本领先是通过降低成本取得竞争优势；差异化是形成独特产品、服务或品牌；聚焦战略是面向特定细分市场或客户。","k":"内部SW，外部OT；成本、差异、聚焦","points":[{"title":"S（优势）","body":"公司内部有利条件，例如技术、品牌、成本或渠道优势。"},{"title":"W（劣势）","body":"公司内部不利条件，例如成本高、资金不足或管理效率低。"},{"title":"O（机会）","body":"外部有利因素，例如新的需求、技术革新或政策支持。"},{"title":"T（威胁）","body":"外部不利因素，例如竞争加剧、需求下滑或成本上涨。"},{"title":"三种基本竞争战略","body":"成本领先是通过降低成本取得竞争优势；差异化是形成独特产品、服务或品牌；聚焦战略是面向特定细分市场或客户。"}]},{"id":"short-10","category":"short","subtype":"short","source":"练习48题 · 第12题","sourceNo":12,"star":"★★★","typeLabel":"简答题","starNote":"","q":"简述有效市场假说的三种类型。","e":"价格究竟包含了多少信息？越强的有效形式， 价格里已经反映的资料越多。","r":"弱式有效市场：证券价格反映历史成交价格、交易量等交易信息，单纯利用历史价格和成交量难以持续获得超额收益。\n半强式有效市场：证券价格反映所有公开信息，包括历史信息、公司公告、财务报表等，利用公开信息分析难以持续获得超额收益。\n强式有效市场：证券价格反映所有信息，包括公开信息和非公开信息，理论上任何投资者均不能持续获得超额收益。\n三种形式体现信息反映范围逐步扩大。这是理论假说，不代表现实市场一定完全有效。","k":"弱历史，半强公开，强全部","points":[{"title":"弱式有效市场","body":"证券价格反映历史成交价格、交易量等交易信息，单纯利用历史价格和成交量难以持续获得超额收益。"},{"title":"半强式有效市场","body":"证券价格反映所有公开信息，包括历史信息、公司公告、财务报表等，利用公开信息分析难以持续获得超额收益。"},{"title":"强式有效市场","body":"证券价格反映所有信息，包括公开信息和非公开信息，理论上任何投资者均不能持续获得超额收益。"},{"title":"","body":"三种形式体现信息反映范围逐步扩大。这是理论假说，不代表现实市场一定完全有效。"}]},{"id":"short-11","category":"short","subtype":"short","source":"练习48题 · 第13题","sourceNo":13,"star":"★★★","typeLabel":"简答题","starNote":"","q":"简述证券组合业绩评价的四个指标。","e":"成绩不只看赚多少钱，还要看承担了多少风险、 和基准比较有没有多赚。","r":"夏普比率=(组合收益率-无风险利率)/组合标准差，衡量单位总风险带来的超额收益。\n特雷诺比率=(组合收益率-无风险利率)/组合β，衡量单位系统性风险带来的超额收益。\n信息比率=(组合收益率-基准收益率)/跟踪误差，衡量单位主动风险产生的相对基准超额收益。\n詹森α=组合实际收益率-[无风险利率+组合β×(市场收益率-无风险利率)]，衡量超过CAPM理论收益的部分。","k":"夏普看总、特雷诺看系统、信息看基准、詹森看CAPM","points":[{"title":"","body":"夏普比率=(组合收益率-无风险利率)/组合标准差，衡量单位总风险带来的超额收益。"},{"title":"","body":"特雷诺比率=(组合收益率-无风险利率)/组合β，衡量单位系统性风险带来的超额收益。"},{"title":"","body":"信息比率=(组合收益率-基准收益率)/跟踪误差，衡量单位主动风险产生的相对基准超额收益。"},{"title":"","body":"詹森α=组合实际收益率-[无风险利率+组合β×(市场收益率-无风险利率)]，衡量超过CAPM理论收益的部分。"}]},{"id":"short-12","category":"short","subtype":"short","source":"练习48题 · 第14题","sourceNo":14,"star":"★★★","typeLabel":"简答题","starNote":"","q":"股票估值的绝对估值与相对估值有什么区别？","e":"公司未来能给股东多少钱是绝对估值；拿类似公司作比较就是相对估值。","r":"绝对估值以预期未来现金流或股利及适当折现率为基础，计算证券的内在价值。\n零增长股利模型P=D/r；固定增长股利模型P=D1/(r-g)，要求r>g；两阶段股利模型应将前期股利与稳定增长阶段终值分别折现。\n相对估值参考可比公司的估值倍数与本公司财务指标，例如目标股价=合理市盈率×本公司每股收益。\n绝对估值强调企业未来现金流和资金成本，相对估值强调可比企业，具体结果依赖假设。","k":"零增长除利率，固定除利差，两段分开折，同业看倍数","points":[{"title":"","body":"绝对估值以预期未来现金流或股利及适当折现率为基础，计算证券的内在价值。"},{"title":"","body":"零增长股利模型P=D/r；固定增长股利模型P=D1/(r-g)，要求r>g；两阶段股利模型应将前期股利与稳定增长阶段终值分别折现。"},{"title":"","body":"相对估值参考可比公司的估值倍数与本公司财务指标，例如目标股价=合理市盈率×本公司每股收益。"},{"title":"","body":"绝对估值强调企业未来现金流和资金成本，相对估值强调可比企业，具体结果依赖假设。"}]},{"id":"choice-1","category":"objective","subtype":"choice","source":"练习48题 · 第15题","sourceNo":15,"star":"★","typeLabel":"单项选择题","starNote":"","q":"下面哪项属于一级市场的活动？\nA. 投资者之间买卖已上市股票\nB. 企业首次公开发行股票\nC. 投资者卖出已发行债券\nD. 在交易所转让基金份额","e":"一级市场负责发行新证券，二级市场负责流通已有证券。","r":"B。一级市场负责发行新证券，二级市场负责流通已有证券。","k":"一级发二级转","stem":"下面哪项属于一级市场的活动？","options":[{"key":"A","text":"投资者之间买卖已上市股票"},{"key":"B","text":"企业首次公开发行股票"},{"key":"C","text":"投资者卖出已发行债券"},{"key":"D","text":"在交易所转让基金份额"}],"answerKey":"B","explanation":"一级市场负责发行新证券，二级市场负责流通已有证券。"},{"id":"choice-2","category":"objective","subtype":"choice","source":"练习48题 · 第16题","sourceNo":16,"star":"★","typeLabel":"单项选择题","starNote":"","q":"下列哪项不属于通常的证券市场功能？\nA. 筹资\nB. 资本定价\nC. 资源配置\nD. 保证投资者不会亏损","e":"证券市场提供投资与风险分散机制，但不能保证收益。","r":"D。证券市场提供投资与风险分散机制，但不能保证收益。","k":"市场不保本","stem":"下列哪项不属于通常的证券市场功能？","options":[{"key":"A","text":"筹资"},{"key":"B","text":"资本定价"},{"key":"C","text":"资源配置"},{"key":"D","text":"保证投资者不会亏损"}],"answerKey":"D","explanation":"证券市场提供投资与风险分散机制，但不能保证收益。"},{"id":"choice-3","category":"objective","subtype":"choice","source":"练习48题 · 第17题","sourceNo":17,"star":"★","typeLabel":"单项选择题","starNote":"","q":"债券的票面利率为6%、面值100元，年票息为多少？\nA. 4元\nB. 6元\nC. 10元\nD. 60元","e":"年票息=面值×票面利率=100×6%=6元。","r":"B。年票息=面值×票面利率=100×6%=6元。","k":"票息看面值","stem":"债券的票面利率为6%、面值100元，年票息为多少？","options":[{"key":"A","text":"4元"},{"key":"B","text":"6元"},{"key":"C","text":"10元"},{"key":"D","text":"60元"}],"answerKey":"B","explanation":"年票息=面值×票面利率=100×6%=6元。"},{"id":"choice-4","category":"objective","subtype":"choice","source":"练习48题 · 第18题","sourceNo":18,"star":"★","typeLabel":"单项选择题","starNote":"","q":"债券市场到期收益率上升（其他条件不变），固定利率债券价格通常怎样变化？\nA. 上涨\nB. 不变\nC. 下降\nD. 一定等于面值","e":"收益率是折现率，折现率越高，未来现金流现值越低。","r":"C。收益率是折现率，折现率越高，未来现金流现值越低。","k":"利升价跌","stem":"债券市场到期收益率上升（其他条件不变），固定利率债券价格通常怎样变化？","options":[{"key":"A","text":"上涨"},{"key":"B","text":"不变"},{"key":"C","text":"下降"},{"key":"D","text":"一定等于面值"}],"answerKey":"C","explanation":"收益率是折现率，折现率越高，未来现金流现值越低。"},{"id":"choice-5","category":"objective","subtype":"choice","source":"练习48题 · 第19题","sourceNo":19,"star":"★","typeLabel":"单项选择题","starNote":"","q":"固定利率债券票面利率高于市场到期收益率时，债券通常是？\nA. 折价\nB. 溢价\nC. 平价\nD. 必然无法交易","e":"票息比市场要求回报高，投资者愿意付较高价格。","r":"B。票息比市场要求回报高，投资者愿意付较高价格。","k":"票高溢价","stem":"固定利率债券票面利率高于市场到期收益率时，债券通常是？","options":[{"key":"A","text":"折价"},{"key":"B","text":"溢价"},{"key":"C","text":"平价"},{"key":"D","text":"必然无法交易"}],"answerKey":"B","explanation":"票息比市场要求回报高，投资者愿意付较高价格。"},{"id":"choice-6","category":"objective","subtype":"choice","source":"练习48题 · 第20题","sourceNo":20,"star":"★","typeLabel":"单项选择题","starNote":"","q":"债券全价与净价的关系是什么？\nA. 全价=净价-应计利息\nB. 全价=净价+应计利息\nC. 全价=面值\nD. 全价=票面利率","e":"全价包含成交净价及应计利息。","r":"B。全价包含成交净价及应计利息。","k":"净加息得全","stem":"债券全价与净价的关系是什么？","options":[{"key":"A","text":"全价=净价-应计利息"},{"key":"B","text":"全价=净价+应计利息"},{"key":"C","text":"全价=面值"},{"key":"D","text":"全价=票面利率"}],"answerKey":"B","explanation":"全价包含成交净价及应计利息。"},{"id":"choice-7","category":"objective","subtype":"choice","source":"练习48题 · 第21题","sourceNo":21,"star":"★","typeLabel":"单项选择题","starNote":"","q":"每年末永久收取10元，折现率5%，永续年金现值为？\nA. 50元\nB. 100元\nC. 200元\nD. 500元","e":"P=A/r=10/0.05=200元。","r":"C。P=A/r=10/0.05=200元。","k":"永续除利率","stem":"每年末永久收取10元，折现率5%，永续年金现值为？","options":[{"key":"A","text":"50元"},{"key":"B","text":"100元"},{"key":"C","text":"200元"},{"key":"D","text":"500元"}],"answerKey":"C","explanation":"P=A/r=10/0.05=200元。"},{"id":"choice-8","category":"objective","subtype":"choice","source":"练习48题 · 第22题","sourceNo":22,"star":"★","typeLabel":"单项选择题","starNote":"","q":"哪种理论认为长期债券要给予额外风险溢价？\nA. 市场分割理论\nB. 流动性偏好理论\nC. 有效市场假说\nD. 杜邦分析法","e":"投资者偏爱较短期限和流动性，需要补偿才愿持有长期债券。","r":"B。投资者偏爱较短期限和流动性，需要补偿才愿持有长期债券。","k":"长要补偿","stem":"哪种理论认为长期债券要给予额外风险溢价？","options":[{"key":"A","text":"市场分割理论"},{"key":"B","text":"流动性偏好理论"},{"key":"C","text":"有效市场假说"},{"key":"D","text":"杜邦分析法"}],"answerKey":"B","explanation":"投资者偏爱较短期限和流动性，需要补偿才愿持有长期债券。"},{"id":"choice-9","category":"objective","subtype":"choice","source":"练习48题 · 第23题","sourceNo":23,"star":"★","typeLabel":"单项选择题","starNote":"","q":"可赎回债券的提前赎回权通常属于？\nA. 债券发行人\nB. 所有股票投资者\nC. 证券交易所\nD. 债券持有人","e":"可赎回权属于发行人；可回售和转换权一般属于债券持有人。","r":"A。可赎回权属于发行人；可回售和转换权一般属于债券持有人。","k":"赎归发行人","stem":"可赎回债券的提前赎回权通常属于？","options":[{"key":"A","text":"债券发行人"},{"key":"B","text":"所有股票投资者"},{"key":"C","text":"证券交易所"},{"key":"D","text":"债券持有人"}],"answerKey":"A","explanation":"可赎回权属于发行人；可回售和转换权一般属于债券持有人。"},{"id":"choice-10","category":"objective","subtype":"choice","source":"练习48题 · 第24题","sourceNo":24,"star":"★","typeLabel":"单项选择题","starNote":"","q":"以下哪项通常是优先股的特点？\nA. 分红必然比普通股多\nB. 清算时优先于债权人\nC. 股息分配一般优先于普通股\nD. 有无限表决权","e":"优先股股息优先普通股，债权人仍一般先于股东受偿。","r":"C。优先股股息优先普通股，债权人仍一般先于股东受偿。","k":"债先优次普后","stem":"以下哪项通常是优先股的特点？","options":[{"key":"A","text":"分红必然比普通股多"},{"key":"B","text":"清算时优先于债权人"},{"key":"C","text":"股息分配一般优先于普通股"},{"key":"D","text":"有无限表决权"}],"answerKey":"C","explanation":"优先股股息优先普通股，债权人仍一般先于股东受偿。"},{"id":"choice-11","category":"objective","subtype":"choice","source":"练习48题 · 第25题","sourceNo":25,"star":"★","typeLabel":"单项选择题","starNote":"","q":"下列哪项是期货有别于典型远期合约的重要制度？\nA. 只能场外交易\nB. 逐日盯市及保证金制度\nC. 不能平仓\nD. 双方随意定制所有合约条款","e":"期货通常是交易所标准化合约，逐日盯市管理履约风险。","r":"B。期货通常是交易所标准化合约，逐日盯市管理履约风险。","k":"期货逐日结","stem":"下列哪项是期货有别于典型远期合约的重要制度？","options":[{"key":"A","text":"只能场外交易"},{"key":"B","text":"逐日盯市及保证金制度"},{"key":"C","text":"不能平仓"},{"key":"D","text":"双方随意定制所有合约条款"}],"answerKey":"B","explanation":"期货通常是交易所标准化合约，逐日盯市管理履约风险。"},{"id":"choice-12","category":"objective","subtype":"choice","source":"练习48题 · 第26题","sourceNo":26,"star":"★","typeLabel":"单项选择题","starNote":"","q":"买入看涨期权的人获得了什么权利？\nA. 按约定价格卖出标的\nB. 按约定价格买入标的\nC. 强迫卖方支付固定股息\nD. 不必付权利金","e":"看涨=买入权利；看跌=卖出权利。","r":"B。看涨=买入权利；看跌=卖出权利。","k":"涨买跌卖","stem":"买入看涨期权的人获得了什么权利？","options":[{"key":"A","text":"按约定价格卖出标的"},{"key":"B","text":"按约定价格买入标的"},{"key":"C","text":"强迫卖方支付固定股息"},{"key":"D","text":"不必付权利金"}],"answerKey":"B","explanation":"看涨=买入权利；看跌=卖出权利。"},{"id":"choice-13","category":"objective","subtype":"choice","source":"练习48题 · 第27题","sourceNo":27,"star":"★","typeLabel":"单项选择题","starNote":"","q":"看跌期权执行价为50元，标的价格到期40元，权利金3元，买入者净利润是多少？\nA. -3元\nB. 3元\nC. 7元\nD. 10元","e":"利润=max(50-40,0)-3=7元。","r":"C。利润=max(50-40,0)-3=7元。","k":"跌权先减价再减费","stem":"看跌期权执行价为50元，标的价格到期40元，权利金3元，买入者净利润是多少？","options":[{"key":"A","text":"-3元"},{"key":"B","text":"3元"},{"key":"C","text":"7元"},{"key":"D","text":"10元"}],"answerKey":"C","explanation":"利润=max(50-40,0)-3=7元。"},{"id":"choice-14","category":"objective","subtype":"choice","source":"练习48题 · 第28题","sourceNo":28,"star":"★","typeLabel":"单项选择题","starNote":"","q":"关于开放式基金，下列哪项通常正确？\nA. 份额不能变化\nB. 可按基金规则申购赎回\nC. 无需承担风险\nD. 一定是股票基金","e":"开放式基金可按规则申购赎回，份额可随之变化。","r":"B。开放式基金可按规则申购赎回，份额可随之变化。","k":"开放可申赎","stem":"关于开放式基金，下列哪项通常正确？","options":[{"key":"A","text":"份额不能变化"},{"key":"B","text":"可按基金规则申购赎回"},{"key":"C","text":"无需承担风险"},{"key":"D","text":"一定是股票基金"}],"answerKey":"B","explanation":"开放式基金可按规则申购赎回，份额可随之变化。"},{"id":"choice-15","category":"objective","subtype":"choice","source":"练习48题 · 第29题","sourceNo":29,"star":"★","typeLabel":"单项选择题","starNote":"","q":"下列哪一项属于宏观经济的财政政策工具？\nA. 存款准备金率\nB. 发行新股票\nC. 政府支出和税收\nD. 股票市盈率","e":"财政政策主要通过政府支出和税收影响总需求。","r":"C。财政政策主要通过政府支出和税收影响总需求。","k":"收支属财政","stem":"下列哪一项属于宏观经济的财政政策工具？","options":[{"key":"A","text":"存款准备金率"},{"key":"B","text":"发行新股票"},{"key":"C","text":"政府支出和税收"},{"key":"D","text":"股票市盈率"}],"answerKey":"C","explanation":"财政政策主要通过政府支出和税收影响总需求。"},{"id":"choice-16","category":"objective","subtype":"choice","source":"练习48题 · 第30题","sourceNo":30,"star":"★","typeLabel":"单项选择题","starNote":"","q":"PEST中的T表示什么？\nA. 税收\nB. 技术环境\nC. 贸易余额\nD. 期限","e":"PEST：政治政策、经济、社会、技术。","r":"B。PEST：政治政策、经济、社会、技术。","k":"政经社技","stem":"PEST中的T表示什么？","options":[{"key":"A","text":"税收"},{"key":"B","text":"技术环境"},{"key":"C","text":"贸易余额"},{"key":"D","text":"期限"}],"answerKey":"B","explanation":"PEST：政治政策、经济、社会、技术。"},{"id":"choice-17","category":"objective","subtype":"choice","source":"练习48题 · 第31题","sourceNo":31,"star":"★","typeLabel":"单项选择题","starNote":"","q":"下列哪项不属于波特五力？\nA. 现有竞争者\nB. 供应商议价能力\nC. 购买者议价能力\nD. 企业的每股收益","e":"每股收益是公司财务指标，非行业五力。","r":"D。每股收益是公司财务指标，非行业五力。","k":"五力看竞争","stem":"下列哪项不属于波特五力？","options":[{"key":"A","text":"现有竞争者"},{"key":"B","text":"供应商议价能力"},{"key":"C","text":"购买者议价能力"},{"key":"D","text":"企业的每股收益"}],"answerKey":"D","explanation":"每股收益是公司财务指标，非行业五力。"},{"id":"choice-18","category":"objective","subtype":"choice","source":"练习48题 · 第32题","sourceNo":32,"star":"★","typeLabel":"单项选择题","starNote":"","q":"下列哪项属于SWOT中的外部因素？\nA. 品牌优势\nB. 技术缺陷\nC. 新市场机会\nD. 内部管理能力","e":"机会与威胁是外部因素，优势与劣势是内部因素。","r":"C。机会与威胁是外部因素，优势与劣势是内部因素。","k":"内优劣外机威","stem":"下列哪项属于SWOT中的外部因素？","options":[{"key":"A","text":"品牌优势"},{"key":"B","text":"技术缺陷"},{"key":"C","text":"新市场机会"},{"key":"D","text":"内部管理能力"}],"answerKey":"C","explanation":"机会与威胁是外部因素，优势与劣势是内部因素。"},{"id":"choice-19","category":"objective","subtype":"choice","source":"练习48题 · 第33题","sourceNo":33,"star":"★","typeLabel":"单项选择题","starNote":"","q":"证券组合分散投资通常可以降低哪类风险？\nA. 所有市场风险\nB. 非系统性风险\nC. 无风险利率\nD. 所有投资亏损","e":"分散化可以降低个别资产风险，无法完全消除系统性风险。","r":"B。分散化可以降低个别资产风险，无法完全消除系统性风险。","k":"分散去个别","stem":"证券组合分散投资通常可以降低哪类风险？","options":[{"key":"A","text":"所有市场风险"},{"key":"B","text":"非系统性风险"},{"key":"C","text":"无风险利率"},{"key":"D","text":"所有投资亏损"}],"answerKey":"B","explanation":"分散化可以降低个别资产风险，无法完全消除系统性风险。"},{"id":"choice-20","category":"objective","subtype":"choice","source":"练习48题 · 第34题","sourceNo":34,"star":"★","typeLabel":"单项选择题","starNote":"","q":"在CAPM中，β主要衡量什么？\nA. 股票价格绝对值\nB. 资产对市场变动的敏感度\nC. 公司现金余额\nD. 股票的分红次数","e":"β用于衡量系统性风险的相对大小。","r":"B。β用于衡量系统性风险的相对大小。","k":"贝塔看市场","stem":"在CAPM中，β主要衡量什么？","options":[{"key":"A","text":"股票价格绝对值"},{"key":"B","text":"资产对市场变动的敏感度"},{"key":"C","text":"公司现金余额"},{"key":"D","text":"股票的分红次数"}],"answerKey":"B","explanation":"β用于衡量系统性风险的相对大小。"},{"id":"judge-1","category":"objective","subtype":"judgment","source":"练习48题 · 第35题","sourceNo":35,"star":"★","typeLabel":"判断题","starNote":"","q":"一级市场交易的主要功能是使已发行证券在投资者之间转让。","e":"这是二级市场功能；一级市场是新证券发行。","r":"错误。这是二级市场功能；一级市场是新证券发行。","k":"一发二转","answerBool":false,"answerKey":"错误"},{"id":"judge-2","category":"objective","subtype":"judgment","source":"练习48题 · 第36题","sourceNo":36,"star":"★","typeLabel":"判断题","starNote":"","q":"其他条件不变，固定利率债券价格与到期收益率通常反向变化。","e":"收益率越高，未来票息和本金现值越低。","r":"正确。收益率越高，未来票息和本金现值越低。","k":"价利反向","answerBool":true,"answerKey":"正确"},{"id":"judge-3","category":"objective","subtype":"judgment","source":"练习48题 · 第37题","sourceNo":37,"star":"★","typeLabel":"判断题","starNote":"","q":"普通年金现金流在期初发生，先付年金在期末发生。","e":"两者正好相反。","r":"错误。两者正好相反。","k":"普通末先付初","answerBool":false,"answerKey":"错误"},{"id":"judge-4","category":"objective","subtype":"judgment","source":"练习48题 · 第38题","sourceNo":38,"star":"★","typeLabel":"判断题","starNote":"","q":"修正久期越大，债券价格对利率变化通常越敏感。","e":"近似变化率=-修正久期×利率变化。","r":"正确。近似变化率=-修正久期×利率变化。","k":"久期记负号","answerBool":true,"answerKey":"正确"},{"id":"judge-5","category":"objective","subtype":"judgment","source":"练习48题 · 第39题","sourceNo":39,"star":"★","typeLabel":"判断题","starNote":"","q":"普通股股东通常一定能取得固定股息。","e":"普通股分红不固定，优先股一般按约定条件支付。","r":"错误。普通股分红不固定，优先股一般按约定条件支付。","k":"普股不保息","answerBool":false,"answerKey":"错误"},{"id":"judge-6","category":"objective","subtype":"judgment","source":"练习48题 · 第40题","sourceNo":40,"star":"★","typeLabel":"判断题","starNote":"","q":"期权买方具有权利，卖方在买方有效行权时承担履约义务。","e":"买方可按约定放弃行权；卖方有相应义务。","r":"正确。买方可按约定放弃行权；卖方有相应义务。","k":"买权卖责","answerBool":true,"answerKey":"正确"},{"id":"judge-7","category":"objective","subtype":"judgment","source":"练习48题 · 第41题","sourceNo":41,"star":"★","typeLabel":"判断题","starNote":"","q":"基金组合投资意味着不会发生亏损。","e":"分散风险不等于消除风险。","r":"错误。分散风险不等于消除风险。","k":"分散仍有险","answerBool":false,"answerKey":"错误"},{"id":"judge-8","category":"objective","subtype":"judgment","source":"练习48题 · 第42题","sourceNo":42,"star":"★","typeLabel":"判断题","starNote":"","q":"资产负债表反映某一特定日期的财务状况。","e":"利润表和现金流量表反映一段期间。","r":"正确。利润表和现金流量表反映一段期间。","k":"负债表看时点","answerBool":true,"answerKey":"正确"},{"id":"judge-9","category":"objective","subtype":"judgment","source":"练习48题 · 第43题","sourceNo":43,"star":"★","typeLabel":"判断题","starNote":"","q":"相关系数为0，意味着两种资产一定完全独立。","e":"相关系数为0只表示无线性相关。","r":"错误。相关系数为0只表示无线性相关。","k":"零相关未必独立","answerBool":false,"answerKey":"错误"},{"id":"judge-10","category":"objective","subtype":"judgment","source":"练习48题 · 第44题","sourceNo":44,"star":"★","typeLabel":"判断题","starNote":"","q":"半强式有效市场假说认为证券价格反映所有公开信息。","e":"包括历史交易、公开公告和财务信息等；非公开信息属于强式范围。","r":"正确。包括历史交易、公开公告和财务信息等；非公开信息属于强式范围。","k":"半强看公开","answerBool":true,"answerKey":"正确"},{"id":"calc-1","category":"calc","subtype":"calc","source":"练习48题 · 第45题","sourceNo":45,"star":"待核对","typeLabel":"计算题","starNote":"原笔记星级待核对；当前列为专项练习","q":"公司估值｜D/E=1/3，债务成本6%，税率25%，无风险3%，市场8%，β=1.2，明年FCFF为100万元，永续增长3%。求企业价值。","e":"债占四分之一，只给债务成本打税盾折扣。","r":"re=rf+β(rm-rf)=3%+1.2×(8%-3%)=9%。WACC=wd×rd×(1-T)+we×re=0.25×6%×0.75+0.75×9%=7.875%。V=FCFF₁/(WACC-g)=100/(0.07875-0.03)=2051.28万元。","k":"先股本，再加权，明年流量除利差"},{"id":"calc-2","category":"calc","subtype":"calc","source":"练习48题 · 第46题","sourceNo":46,"star":"待核对","typeLabel":"计算题","starNote":"原笔记星级待核对；当前列为专项练习","q":"组合计算｜权重40%、60%，收益8%、12%，标准差10%、20%，相关系数0.3。求收益和风险。","e":"收益直接加权，风险要算两者一起变动的部分。","r":"收益=0.4×8%+0.6×12%=10.4%。协方差=0.3×0.1×0.2=0.006。方差=0.4²×0.1²+0.6²×0.2²+2×0.4×0.6×0.006=0.01888。标准差=√0.01888≈13.74%。","k":"各自平方，加双交叉，最后开根"},{"id":"calc-3","category":"calc","subtype":"calc","source":"练习48题 · 第47题","sourceNo":47,"star":"待核对","typeLabel":"计算题","starNote":"原笔记星级待核对；当前列为专项练习","q":"两阶段估值｜前三年FCFF分别100、120、140万元，此后增长3%，WACC为8%。求企业价值。","e":"第三年末还握着未来所有现金流的价值。","r":"TV₃=140×1.03/(0.08-0.03)=2884万元。V=100/1.08+120/1.08²+(140+2884)/1.08³≈2596.02万元。","k":"第四年算终值，第三年一起折"},{"id":"calc-4","category":"calc","subtype":"calc","source":"练习48题 · 第48题","sourceNo":48,"star":"待核对","typeLabel":"计算题","starNote":"原笔记星级待核对；当前列为专项练习","q":"单指数｜权重0.4、0.6，β为0.8、1.2，标准差18%、24%，市场标准差15%，残差相互独立且与市场不相关。求组合标准差。","e":"先拆出每只证券自己的风险，再合并市场风险。","r":"残差方差=σᵢ²-βᵢ²σₘ²，分别0.018、0.0252。组合β=0.4×0.8+0.6×1.2=1.04。组合残差方差=0.4²×0.018+0.6²×0.0252=0.011952。系统方差=1.04²×0.15²=0.024336。总方差=0.036288，开根得19.05%。","k":"贝塔加权，残差平方加权"},{"id":"supplement-1","category":"objective","subtype":"supplement","source":"补充判断 · 第1题","sourceNo":1,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"有价证券只是普通收据，不代表财产权利。","e":"股票对应股权，债券对应债权。","r":"错。它表明持有人依法享有相应财产权利，可按规定转让。","k":"证券载权","answerBool":false,"answerKey":"错误"},{"id":"supplement-2","category":"objective","subtype":"supplement","source":"补充判断 · 第2题","sourceNo":2,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"证券投资由主体、客体和环境构成。","e":"谁投、投什么、在哪里投。","r":"对。投资者是主体，投资对象是客体，制度和市场等构成环境。","k":"人、物、环境","answerBool":true,"answerKey":"正确"},{"id":"supplement-3","category":"objective","subtype":"supplement","source":"补充判断 · 第3题","sourceNo":3,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"市场参与者只有投资者与发行人。","e":"发行和交易还要有人服务和监督。","r":"错。还有中介机构、自律组织、监管机构等。","k":"发投中自监","answerBool":false,"answerKey":"错误"},{"id":"supplement-4","category":"objective","subtype":"supplement","source":"补充判断 · 第4题","sourceNo":4,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"风险厌恶者在同收益时偏好更大波动。","e":"一样的预期回报，宁可走稳。","r":"错。同预期收益下，风险厌恶者偏好较低风险。","k":"同收挑低险","answerBool":false,"answerKey":"错误"},{"id":"supplement-5","category":"objective","subtype":"supplement","source":"补充判断 · 第5题","sourceNo":5,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"普通固定息无期权债券离到期越近，其他条件不变时净价趋向面值。","e":"同幅度降息的涨幅通常大于加息的跌幅。","r":"对。在付息日比较，利率与价格反向，票息率高于要求收益率则溢价，低则折价，相等则平价。临近到期趋向面值，价格对收益率通常呈凸性。","k":"反向、溢折、趋面、凸性","answerBool":true,"answerKey":"正确"},{"id":"supplement-6","category":"objective","subtype":"supplement","source":"补充判断 · 第6题","sourceNo":6,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"麦考利久期等于最后还本的时间。","e":"中间拿到的票息也要算。","r":"错。它是按各期现金流现值占比加权的平均回收时间。年付息时修正久期为麦考利久期/(1+y)。","k":"现值作权重","answerBool":false,"answerKey":"错误"},{"id":"supplement-7","category":"objective","subtype":"supplement","source":"补充判断 · 第7题","sourceNo":7,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"可回售债、可赎回债、可转债的选择权都归投资者。","e":"谁能主动把交易结束或换成股？","r":"错。回售和转股一般由持有人选择，赎回通常由发行人决定。","k":"我回售我转股，企业赎","answerBool":false,"answerKey":"错误"},{"id":"supplement-8","category":"objective","subtype":"supplement","source":"补充判断 · 第8题","sourceNo":8,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"除息后买入仍能获得该次已除的现金股利。","e":"要看登记日有没有名字。","r":"错。该次股利归登记日登记在册的股东。","k":"登记定归属","answerBool":false,"answerKey":"错误"},{"id":"supplement-9","category":"objective","subtype":"supplement","source":"补充判断 · 第9题","sourceNo":9,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"远期通常由双方场外定制。","e":"双方商量好将来怎么交易。","r":"对。条款灵活，流动性一般较低，存在对手违约风险。","k":"场外定制防违约","answerBool":true,"answerKey":"正确"},{"id":"supplement-10","category":"objective","subtype":"supplement","source":"补充判断 · 第10题","sourceNo":10,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"期货交保证金后无需每日结算。","e":"每天算盈亏，钱不够可能要补。","r":"错。实行保证金、每日无负债结算、持仓限额、大户报告及强行平仓等制度。","k":"保、日、限、报、平","answerBool":false,"answerKey":"错误"},{"id":"supplement-11","category":"objective","subtype":"supplement","source":"补充判断 · 第11题","sourceNo":11,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"套期保值、投机、套利目的相同。","e":"一个避险，一个押方向，一个看价差。","r":"错。套保对冲原有风险，投机承担风险争取收益，套利利用相关市场价差。","k":"避、押、差","answerBool":false,"answerKey":"错误"},{"id":"supplement-12","category":"objective","subtype":"supplement","source":"补充判断 · 第12题","sourceNo":12,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"欧式期权在到期日前任意一天都能行权。","e":"看涨有权买，看跌有权卖。","r":"错。欧式仅到期日行权，美式可在规定期限内行权。","k":"欧到期，美期内","answerBool":false,"answerKey":"错误"},{"id":"supplement-13","category":"objective","subtype":"supplement","source":"补充判断 · 第13题","sourceNo":13,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"期权价值只有内在价值。","e":"未来还有可能变得更值钱。","r":"错。按常见教材分解，期权价值为内在价值加时间价值。看涨内在价值=max(S-X,0)，看跌=max(X-S,0)。","k":"内在加时间","answerBool":false,"answerKey":"错误"},{"id":"supplement-14","category":"objective","subtype":"supplement","source":"补充判断 · 第14题","sourceNo":14,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"保护性看跌策略是持股并卖出看跌。","e":"买跌像给持股买保险。","r":"错。持股加买入看跌可限制下行损失。持股卖看涨为备兑，买入同期限同执行价的看涨和看跌为买入跨式。","k":"保护买跌，备兑卖涨，跨式两买","answerBool":false,"answerKey":"错误"},{"id":"supplement-15","category":"objective","subtype":"supplement","source":"补充判断 · 第15题","sourceNo":15,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"互换只能交换不同货币。","e":"同币种浮息也能换固定息。","r":"错。互换是按约定交换未来现金流，常见利率互换和货币互换。","k":"换利率，换货币","answerBool":false,"answerKey":"错误"},{"id":"supplement-16","category":"objective","subtype":"supplement","source":"补充判断 · 第16题","sourceNo":16,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"另类投资一般透明度高、变现容易。","e":"不一定跟着股债走，也可能很难卖。","r":"错。教材概括为与传统资产相关性较低，风险较高，透明度和流动性较差。","k":"低相关、高风险、两差","answerBool":false,"answerKey":"错误"},{"id":"supplement-17","category":"objective","subtype":"supplement","source":"补充判断 · 第17题","sourceNo":17,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"CDO各层承担损失的先后完全一样。","e":"先收钱的通常后承担损失。","r":"错。资产池现金流分层分配，优先级优先受偿，权益层通常先承担损失。","k":"优先先收，权益先亏","answerBool":false,"answerKey":"错误"},{"id":"supplement-18","category":"objective","subtype":"supplement","source":"补充判断 · 第18题","sourceNo":18,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"经济周期只有扩张和紧缩，不能再细分。","e":"从谷底回升到高峰，再回落。","r":"错。可分为复苏、繁荣、衰退和萧条，结合GDP增长、失业率、通胀等观察。","k":"复繁衰萧","answerBool":false,"answerKey":"错误"},{"id":"supplement-19","category":"objective","subtype":"supplement","source":"补充判断 · 第19题","sourceNo":19,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"波特五力包括企业自身利润率。","e":"同行、新人、替代品和上下游都能挤压利润。","r":"错。五力是现有竞争者、潜在进入者、替代品、供应商和购买者的议价力量或竞争压力。","k":"现潜替，供与买","answerBool":false,"answerKey":"错误"},{"id":"supplement-20","category":"objective","subtype":"supplement","source":"补充判断 · 第20题","sourceNo":20,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"杜邦分析中，ROE只由销售净利率决定。","e":"卖得赚、转得快、杠杆高都能影响ROE。","r":"错。ROE=净利润/平均净资产=销售净利率×总资产周转率×权益乘数，三项分别对应盈利、效率和杠杆。","k":"利、转、杠","answerBool":false,"answerKey":"错误"},{"id":"supplement-21","category":"objective","subtype":"supplement","source":"补充判断 · 第21题","sourceNo":21,"star":"★","typeLabel":"补充判断题","starNote":"来自交接补充题库，原笔记星级待核对","q":"利润表能直接说明本期收到了多少现金。","e":"赊销能确认收入，钱可能还没到。","r":"错。利润表看期间经营成果，现金流量表看经营、投资、筹资现金流，资产负债表看时点资产、负债和权益。","k":"家底、盈亏、收付","answerBool":false,"answerKey":"错误"}]};</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = window.ZQ_DATA || { cards: [], questions: [] };
+  var CARDS = DATA.cards || [];
+  var QS = DATA.questions || [];
+  var CMAP = {}, QMAP = {}, QIDX = {};
+  var i, k;
+  for (i = 0; i < CARDS.length; i++) { CMAP[CARDS[i].id] = CARDS[i]; }
+  for (i = 0; i < QS.length; i++) { QMAP[QS[i].id] = QS[i]; QIDX[QS[i].id] = i; }
+
+  var CATS = [
+    { key: 'objective', title: '客观题', tier: '★ 保底', color: '#2f7d6d', icon: '客', sub: '选择与判断 · 43 张考点卡 + 51 道题', one: '抓关键词、辨易混。先把 ★ 客观知识卡过一遍，再去刷题，用最短时间保住基础分。', short: '客观' },
+    { key: 'short', title: '简答题', tier: '★★★ 简答', color: '#c8912f', icon: '简', sub: '完整得分点 · 20 张考点卡 + 12 道题', one: '按「要点标题 + 一句话解释」分点写，关键词踩到就有分；口诀只帮你记，答卷要写完整。', short: '简答' },
+    { key: 'essay', title: '论述题', tier: '★★★★★ 论述', color: '#b5402f', icon: '论', sub: '约 250 字骨架 · 3 张考点卡 + 2 道题', one: '先搭骨架再展开：亮观点 → 分点论据 → 结合材料 → 收口。考场上先把标题句写出来。', short: '论述' },
+    { key: 'calc', title: '计算题', tier: '专项训练', color: '#3566a3', icon: '算', sub: '公式 + 实时计算器 · 9 张考点卡 + 4 道题', one: '先认符号，再代数：公司估值、两资产组合、两阶段 FCFF、单指数模型，换数字也能算。', short: '计算' }
+  ];
+
+  var CHAPTERS = [
+    { key: 'ch1', no: '第1章', short: '基础', title: '投资与证券市场基础', icon: '基', color: '#2f7d6d',
+      one: '证券是什么、投资如何规划、证券市场的功能、分类和参与者。',
+      ids: ['k-a01', 'k-a02', 'k-a03', 'k-a04', 'k-a05', 'k-a06'] },
+    { key: 'ch2', no: '第2章', short: '债券', title: '债券', icon: '债', color: '#3566a3',
+      one: '债券要素、收益率家族、定价与溢折价、久期凸性、利率期限结构与特殊债券。',
+      ids: ['k-b01', 'k-b02', 'k-b03', 'k-b04', 'k-b05', 'k-b06', 'k-b07', 'k-b08', 'k-b09'] },
+    { key: 'ch3', no: '第3章', short: '股票', title: '股票', icon: '股', color: '#c8912f',
+      one: '股票分类与重要日期、股利贴现模型、两阶段模型、市盈率和绝对估值。',
+      ids: ['k-c01', 'k-c02', 'k-c03', 'k-c04', 'k-c05', 'k-c06', 'k-c07'] },
+    { key: 'ch4', no: '第4章', short: '衍生', title: '金融衍生工具', icon: '衍', color: '#b5402f',
+      one: '远期、期货、期权四头寸与交易策略、期权价值、互换。',
+      ids: ['k-d01', 'k-d02', 'k-d03', 'k-d04', 'k-d05', 'k-d06', 'k-d07', 'k-d08'] },
+    { key: 'ch5', no: '第5章', short: '基金', title: '基金与另类投资', icon: '金', color: '#7b5ea7',
+      one: '证券投资基金的特点与分类、另类投资、CDO 分层、ABS、CDS 与私募股权。',
+      ids: ['k-e01', 'k-e02', 'k-e03', 'k-e04'] },
+    { key: 'ch6', no: '第6章', short: '宏观', title: '宏观与行业分析', icon: '宏', color: '#2e7d8f',
+      one: '经济周期与宏观指标、货币财政政策、汇率、PEST、行业生命周期、五力与 SWOT。',
+      ids: ['k-f01', 'k-f02', 'k-f03', 'k-f04', 'k-f05', 'k-f06', 'k-f07'] },
+    { key: 'ch7', no: '第7章', short: '估值', title: '公司财务与估值', icon: '估', color: '#a06a2c',
+      one: '三大报表与财务指标、杜邦分析、CAPM→WACC→FCFF、两阶段 FCFF 估值。',
+      ids: ['k-f08', 'k-f09', 'k-f10', 'k-f11'] },
+    { key: 'ch8', no: '第8章', short: '组合', title: '有效市场与组合定价', icon: '组', color: '#b0463c',
+      one: '有效市场三种形式、CAPM 与 CML/SML、业绩评价四指标、两资产组合、单指数模型。',
+      ids: ['k-f12', 'k-f13', 'k-f14', 'k-f15', 'k-f16'] }
+  ];
+
+  var PLAN = [
+    { day: '第一关', time: '最优先', sub: '高星简答 + 论述（★ 3–5 星的主干）', tasks: [
+      { id: 'p1', t: '把 ★★★ 简答 20 张知识卡的「要点标题」背成顺口溜', go: 'cat:short' },
+      { id: 'p2', t: '把 ★★★★★ 论述 2 道骨架默一遍：五步投资规划 / 有效市场与信息', go: 'cat:essay' },
+      { id: 'p3', t: '待核对的知识卡别死磕，先看「原句+口诀」混个眼熟', go: 'cards:pending' }
+    ] },
+    { day: '第二关', time: '保底分', sub: '★ 客观题：43 张考点卡 + 51 道选择判断', tasks: [
+      { id: 'p4', t: '过 ★ 客观知识卡：一页一图，重点看「先讲人话」', go: 'cat:objective' },
+      { id: 'p5', t: '刷客观题：选择 20 道 + 判断 31 道，错题自动进错题本', go: 'quiz:objective' }
+    ] },
+    { day: '第三关', time: '专项', sub: '计算题：4 类模板 + 换数字', tasks: [
+      { id: 'p6', t: '把 4 个计算器各点一遍，看懂「代入过程」每一步', go: 'cat:calc' },
+      { id: 'p7', t: '闭卷做 4 道计算题：先写公式，再代数，最后写单位', go: 'quiz:calc' }
+    ] },
+    { day: '第四关', time: '考前 10 分钟', sub: '进考场前只看那一页', tasks: [
+      { id: 'p8', t: '背「答题四步法 + 必背公式墙」', go: 'cram' },
+      { id: 'p9', t: '错题回炉：把错题本再刷一遍，能讲出来才算会', go: 'quiz:wrong' }
+    ] }
+  ];
+  var PLAN_TOTAL = 0;
+  for (i = 0; i < PLAN.length; i++) { PLAN_TOTAL += PLAN[i].tasks.length; }
+
+  var FORMULAS = [
+    '现值与终值：PV = FV ÷ (1 + r)^n；FV = PV × (1 + r)^n',
+    '永续年金：PV = C ÷ r；固定增长股利：P₀ = D₁ ÷ (k − g)',
+    '债券全价 = 净价 + 应计利息；应计利息 = 票面利息 × (计息天数 ÷ 计息期天数)',
+    '债券价格 = Σ C ÷ (1 + y)^t + F ÷ (1 + y)^n；票息率＞到期收益率 → 溢价',
+    '修正久期 D* = D ÷ (1 + y)；价格变化率 ≈ −D* × 到期收益率变化',
+    'CAPM：E(Rᵢ) = r_f + βᵢ × [E(R_m) − r_f]',
+    'WACC = W_d × r_d × (1 − T) + W_e × r_e；D/E = 1/3 ⇒ W_d = 1/4、W_e = 3/4',
+    '两资产组合：E(R_p) = w₁E(R₁) + w₂E(R₂)；σ_p² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂',
+    '单指数模型：σᵢ² = βᵢ²σ_m² + σ²(εᵢ)；β_p = Σwᵢβᵢ；σ_p² = β_p²σ_m² + Σwᵢ²σ²(εᵢ)',
+    '企业价值 V = FCFF₁ ÷ (WACC − g)；股权价值 V_E = FCFE₁ ÷ (r_e − g)',
+    '两阶段 FCFF：TV₃ = FCFF₄ ÷ (WACC − g)，再把 FCFF₁~₃ 与 TV₃ 分别折回现在',
+    '业绩评价：夏普 = (R_p − R_f) ÷ σ_p；特雷诺 = (R_p − R_f) ÷ β_p；詹森 α = R_p − [R_f + β_p(R_m − R_f)]'
+  ];
+  var PITFALLS = [
+    '一级市场 = 发行新证券；二级市场 = 已发行证券在投资者之间转让。',
+    '普通年金收付在期末；先付年金在期初，先付现值 = 普通现值 × (1 + r)。',
+    '债券价格与到期收益率反向变动；离到期越近，价格越向面值收敛。',
+    '票面利率 ＞ 到期收益率 → 溢价；票面利率 ＜ 到期收益率 → 折价。',
+    '修正久期越大，价格对利率越敏感；近似价格变化率别忘了前面的负号。',
+    '基金组合投资只是分散非系统风险，不等于保本，也不消除系统风险。',
+    '期权买方有权利无义务，最大损失是权利金；卖方有义务；四头寸盈利方向别弄反。',
+    '相关系数 = 0 只说明没有线性相关，不代表一定相互独立。',
+    'D/E 是「债务∶权益」，不是债务占比；D/E = 1/3 → W_d = 1/4、W_e = 3/4。',
+    'WACC 只给债务成本乘 (1 − T)，股权成本 r_e 不乘 (1 − T)。',
+    '标准差先平方才是方差；组合方差别漏交叉项 2w₁w₂Cov 里的 2。',
+    '单指数模型的组合残差方差没有交叉项（假设残差互不相关）；β_p 是线性加权，方差不是。',
+    '半强式市场：价格反映全部公开信息；强式市场：连内幕信息也反映。',
+    'CAPM 用 β 衡量系统风险；非系统风险可通过分散化降低，市场不给补偿。',
+    'FCFF 用 WACC 折现求企业价值；FCFE 用股权成本 r_e 折现求股权价值。',
+    '终值在预测期末，用「下一期现金流 ÷ (折现率 − g)」，还要再折回现在。'
+  ];
+
+  var STORE = {
+    get: function (key, def) {
+      try {
+        var v = localStorage.getItem(key);
+        return v ? JSON.parse(v) : def;
+      } catch (e) { return def; }
+    },
+    set: function (key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+  };
+  function toMap(arr) {
+    var m = {};
+    if (Object.prototype.toString.call(arr) === '[object Array]') {
+      for (var j = 0; j < arr.length; j++) { m[arr[j]] = true; }
+    }
+    return m;
+  }
+  function keysOf(m) {
+    var a = [];
+    for (var key in m) { if (Object.prototype.hasOwnProperty.call(m, key)) a.push(key); }
+    return a;
+  }
+  var known = toMap(STORE.get('zqgj_known', []));
+  var knownQ = toMap(STORE.get('zqgj_knownq', []));
+  var wrong = toMap(STORE.get('zqgj_wrong', []));
+  var planDone = toMap(STORE.get('zqgj_plan', []));
+
+  var S = {
+    view: 'home', org: 'chapter', chap: 'ch1', cat: 'objective', deck: 'all', order: [], idx: 0,
+    flipped: false, shuffle: false, quiz: null, quizMsg: '', calcRaw: {}
+  };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function fixed(n, digits) {
+    if (!isFinite(n)) return '—';
+    var s = n.toFixed(digits);
+    if (Number(s) === 0) s = (0).toFixed(digits);
+    return s;
+  }
+  function trimNum(n, digits) {
+    if (!isFinite(n)) return '—';
+    var s = n.toFixed(digits);
+    if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    if (s === '-0') s = '0';
+    return s;
+  }
+  function shuffleArr(arr) {
+    var j, t, rnd;
+    for (j = arr.length - 1; j > 0; j--) {
+      rnd = Math.floor(Math.random() * (j + 1));
+      t = arr[j]; arr[j] = arr[rnd]; arr[rnd] = t;
+    }
+    return arr;
+  }
+  function catByKey(key) {
+    for (var j = 0; j < CATS.length; j++) { if (CATS[j].key === key) return CATS[j]; }
+    return CATS[0];
+  }
+  function chapterByKey(key) {
+    for (var j = 0; j < CHAPTERS.length; j++) { if (CHAPTERS[j].key === key) return CHAPTERS[j]; }
+    return CHAPTERS[0];
+  }
+  function cardsOfChapter(key) {
+    var ch = chapterByKey(key), arr = [], j;
+    for (j = 0; j < ch.ids.length; j++) { if (CMAP[ch.ids[j]]) arr.push(CMAP[ch.ids[j]]); }
+    return arr;
+  }
+  function qsOfCards(list) {
+    var seen = {}, n = 0, j, t;
+    for (j = 0; j < list.length; j++) {
+      var ids = list[j].testedBy || [];
+      for (t = 0; t < ids.length; t++) {
+        if (!seen[ids[t]] && QMAP[ids[t]]) { seen[ids[t]] = true; n++; }
+      }
+    }
+    return n;
+  }
+  function chapterHasCalc(key) {
+    var list = cardsOfChapter(key);
+    for (var j = 0; j < list.length; j++) { if (list[j].cats && list[j].cats.indexOf('calc') !== -1) return true; }
+    return false;
+  }
+  function starCls(star) {
+    if (!star || star === '待核对') return 'pending';
+    return 't' + star.length;
+  }
+  function starLabel(star) {
+    if (!star || star === '待核对') return '待核对';
+    return star;
+  }
+  function pageLabel(pages) {
+    if (!pages || !pages.length) return '';
+    var uniq = [], j, exists;
+    for (j = 0; j < pages.length; j++) {
+      exists = false;
+      for (var z = 0; z < uniq.length; z++) { if (uniq[z] === pages[j]) { exists = true; break; } }
+      if (!exists) uniq.push(pages[j]);
+    }
+    return uniq.length === 1 ? 'P' + uniq[0] : 'P' + uniq.join('·');
+  }
+  function cardsOfCat(key) {
+    var arr = [];
+    for (var j = 0; j < CARDS.length; j++) {
+      if (CARDS[j].cats && CARDS[j].cats.indexOf(key) !== -1) arr.push(CARDS[j]);
+    }
+    return arr;
+  }
+  function qsOfCat(key) {
+    var n = 0;
+    for (var j = 0; j < QS.length; j++) { if (QS[j].category === key) n++; }
+    return n;
+  }
+  function relatedSummary(ids) {
+    if (!ids || !ids.length) return '暂无关联题';
+    var counts = {}, order = [], j, q, t;
+    for (j = 0; j < ids.length; j++) {
+      q = QMAP[ids[j]];
+      if (!q) continue;
+      t = q.category === 'objective' ? '选择/判断' : (q.category === 'short' ? '简答' : (q.category === 'essay' ? '论述' : '计算'));
+      if (!counts[t]) { counts[t] = 0; order.push(t); }
+      counts[t]++;
+    }
+    var parts = [];
+    for (j = 0; j < order.length; j++) parts.push(order[j] + ' ' + counts[order[j]]);
+    return parts.join('、') || '暂无关联题';
+  }
+  function catsText(cats) {
+    var map = { objective: '客观', short: '简答', essay: '论述', calc: '计算' };
+    var out = [];
+    if (cats) for (var j = 0; j < cats.length; j++) { out.push(map[cats[j]] || cats[j]); }
+    return out.join(' · ');
+  }
+
+  /* ======================= 总览 ======================= */
+  function catCardHTML(c) {
+    var list = cardsOfCat(c.key);
+    var kn = 0, j;
+    for (j = 0; j < list.length; j++) { if (known[list[j].id]) kn++; }
+    var qn = qsOfCat(c.key);
+    var prog = list.length ? Math.round(kn / list.length * 100) : 0;
+    return '<div class="ch-card" data-act="goCat" data-cat="' + c.key + '" style="--c:' + c.color + '">'
+      + '<div class="ch-card-top"><span class="ch-emoji">' + c.icon + '</span><span class="ch-no">' + esc(c.tier) + '</span><span class="ch-name">' + c.title + '</span></div>'
+      + '<p>' + esc(c.one) + '</p>'
+      + '<div class="mini-bar"><i style="width:' + prog + '%"></i></div>'
+      + '<div class="ch-meta"><span>' + list.length + ' 张考点卡 · ' + qn + ' 道题</span><span>已背会 ' + kn + '</span></div>'
+      + '</div>';
+  }
+  function chapterCardHTML(ch) {
+    var list = cardsOfChapter(ch.key);
+    var kn = 0, j;
+    for (j = 0; j < list.length; j++) { if (known[list[j].id]) kn++; }
+    var qn = qsOfCards(list);
+    var prog = list.length ? Math.round(kn / list.length * 100) : 0;
+    return '<div class="ch-card" data-act="goChapter" data-chap="' + ch.key + '" style="--c:' + ch.color + '">'
+      + '<div class="ch-card-top"><span class="ch-emoji">' + ch.icon + '</span><span class="ch-no">' + esc(ch.no) + '</span><span class="ch-name">' + esc(ch.title) + '</span></div>'
+      + '<p>' + esc(ch.one) + '</p>'
+      + '<div class="mini-bar"><i style="width:' + prog + '%"></i></div>'
+      + '<div class="ch-meta"><span>' + list.length + ' 张考点卡 · ' + qn + ' 道关联题</span><span>已背会 ' + kn + '</span></div>'
+      + '</div>';
+  }
+  function planHTML() {
+    var html = '<div class="plan-grid">';
+    for (var j = 0; j < PLAN.length; j++) {
+      var p = PLAN[j], t;
+      html += '<div class="plan-col"><div class="plan-head"><span class="plan-day">' + esc(p.day) + '</span><span class="plan-time">' + esc(p.time) + '</span><span class="plan-sub">' + esc(p.sub) + '</span></div>';
+      for (t = 0; t < p.tasks.length; t++) {
+        var task = p.tasks[t];
+        var checked = planDone[task.id];
+        html += '<div class="task' + (checked ? ' done' : '') + '"><label><input type="checkbox" data-plan="' + task.id + '"' + (checked ? ' checked' : '') + '><span>' + esc(task.t) + '</span></label><button type="button" class="go-btn" data-act="go" data-go="' + task.go + '">去学 →</button></div>';
+      }
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+  function homeHTML() {
+    var kn = keysOf(known).length;
+    var qn = keysOf(knownQ).length;
+    var pn = keysOf(planDone).length;
+    var html = '<section class="stats-row">'
+      + '<div class="stat"><b>' + CARDS.length + '</b><span>张打星考点卡</span></div>'
+      + '<div class="stat"><b>' + QS.length + '</b><span>道模拟练习</span></div>'
+      + '<div class="stat"><b id="stat-known">' + kn + '/' + CARDS.length + '</b><span>已背会考点</span></div>'
+      + '<div class="stat"><b id="stat-plan">' + pn + '/' + PLAN_TOTAL + '</b><span>计划打卡</span></div>'
+      + '</section>';
+
+    html += '<section class="sec"><div class="sec-head"><h2>八章地图 · 先记框架再填细节</h2><p>考点按 8 个章节整理：点任一章 → 看这一章的星标考点卡；进去后还能切到「按题型」背客观 / 简答 / 论述 / 计算。</p></div><div class="cat-grid">';
+    for (var j = 0; j < CHAPTERS.length; j++) html += chapterCardHTML(CHAPTERS[j]);
+    html += '</div></section>';
+
+    html += '<section class="sec"><div class="sec-head"><h2>考前急救路线</h2><p>按分值从高到低排：先拿 ★★★ 简答和 ★★★★★ 论述的大头，再用 ★ 客观题保底，计算题套模板。每项可打勾，进度自动存本机。</p></div>' + planHTML();
+    html += '<div class="note-box"><b>只剩一晚也别乱：</b>先过「考点」里的 ★★★ 简答和 ★★★★★ 论述骨架 → 刷 51 道客观题 →「计算题」4 个计算器看代入过程 →「考前10分钟」只背一页。星级照录原笔记核对清单，标「待核对」的先用原句+口诀混眼熟。</div></section>';
+    return html;
+  }
+
+  /* ======================= 互动计算器 ======================= */
+  function defaultsRaw(calc) {
+    var out = {};
+    for (var j = 0; j < calc.fields.length; j++) out[calc.fields[j].key] = calc.fields[j].def;
+    return out;
+  }
+  function getCalcRaw(id) {
+    if (!S.calcRaw[id]) S.calcRaw[id] = defaultsRaw(CALCULATORS[id]);
+    return S.calcRaw[id];
+  }
+  function parseNumber(raw, allowFraction) {
+    var s = String(raw == null ? '' : raw).trim().replace(/[,，\s]/g, '').replace(/[%％]/g, '');
+    if (!s) return null;
+    if (s.indexOf('/') !== -1) {
+      if (!allowFraction) return null;
+      var parts = s.split('/');
+      if (parts.length !== 2 || !/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(parts[0]) || !/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(parts[1])) return null;
+      var a = Number(parts[0]);
+      var b = Number(parts[1]);
+      if (!isFinite(a) || !isFinite(b) || b === 0) return null;
+      return a / b;
+    }
+    if (!/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(s)) return null;
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+  function readCalcInputs(calc, rawValues) {
+    var vals = {}, errors = [];
+    for (var j = 0; j < calc.fields.length; j++) {
+      var f = calc.fields[j];
+      var n = parseNumber(rawValues[f.key], f.allowFraction === true);
+      if (n === null) errors.push('「' + f.label + '」需要填有效数字。');
+      else vals[f.key] = n;
+    }
+    return { vals: vals, errors: errors };
+  }
+  function validationError(errors, result) {
+    var r = result || {};
+    r.ok = false;
+    r.errors = errors;
+    return r;
+  }
+    var CALCULATORS = {
+    'calc-1': {
+      title: '公司估值：CAPM → WACC → 永续增长',
+      intro: '用资本资产定价模型求股权成本，按 D/E 换成权重算出 WACC，再把明年的 FCFF 按永续增长模型折成企业价值。',
+      formula: 're = rf + β(rm − rf)　·　WACC = wd·rd·(1−T) + we·re　·　V = FCFF₁ / (WACC − g)',
+      inputNote: 'D/E 可填分数（如 1/3）或小数；利率、税率、增长率都按百分数填，例如 6 表示 6%。',
+      fields: [
+        { key: 'de', label: 'D/E 债务权益比', unit: '倍', def: '1/3', allowFraction: true },
+        { key: 'rd', label: '债务成本 rd', unit: '%', def: '6' },
+        { key: 'tax', label: '所得税率 T', unit: '%', def: '25' },
+        { key: 'rf', label: '无风险利率 rf', unit: '%', def: '3' },
+        { key: 'rm', label: '市场收益率 rm', unit: '%', def: '8' },
+        { key: 'beta', label: '贝塔 β', unit: '', def: '1.2' },
+        { key: 'fcff1', label: '明年 FCFF₁', unit: '万元', def: '100' },
+        { key: 'g', label: '永续增长率 g', unit: '%', def: '3' }
+      ],
+      quizTitle: '只填企业价值，单位：万元',
+      quizHelper: '请保留两位小数；数值在 ±0.05 内算对。',
+      quizFields: [{ label: '企业价值 V', unit: '万元', expected: 2051.28, tolerance: 0.051 }],
+      compute: function (raw) {
+        var read = readCalcInputs(this, raw);
+        if (read.errors.length) return validationError(read.errors, {});
+        var v = read.vals;
+        var errors = [];
+        if (v.de < 0) errors.push('D/E 不能为负数。');
+        if (v.rd < 0) errors.push('债务成本 rd 不能为负数。');
+        if (v.tax < 0 || v.tax > 100) errors.push('所得税率应在 0% 到 100% 之间。');
+        if (v.fcff1 <= 0) errors.push('明年 FCFF₁ 应大于 0。');
+        if (errors.length) return validationError(errors, {});
+        var rf = v.rf / 100;
+        var rm = v.rm / 100;
+        var rd = v.rd / 100;
+        var tax = v.tax / 100;
+        var g = v.g / 100;
+        var re = rf + v.beta * (rm - rf);
+        var wd = v.de / (1 + v.de);
+        var we = 1 - wd;
+        var afterTaxRd = rd * (1 - tax);
+        var wacc = wd * afterTaxRd + we * re;
+        if (!(wacc > g)) return validationError(['WACC 必须大于永续增长率 g，企业价值才有限。请检查 rd、T、rf、β、g 的输入。'], {});
+        var value = v.fcff1 / (wacc - g);
+        var reP = re * 100;
+        var waccP = wacc * 100;
+        var deText = trimNum(v.de, 6);
+        var steps = [
+          {
+            title: '第1步 · 股权成本 re（CAPM）',
+            math: ['re = rf + β × (rm − rf)', '　 = ' + trimNum(v.rf, 4) + '% + ' + trimNum(v.beta, 4) + ' × (' + trimNum(v.rm, 4) + '% − ' + trimNum(v.rf, 4) + '%)', '　 = ' + fixed(reP, 2) + '%'],
+            note: 'β衡量股票相对市场的系统性风险；这里是股权投资者要求的回报率。'
+          },
+          {
+            title: '第2步 · 把 D/E 换成资金权重',
+            math: ['wd = D / (D + E) = ' + deText + ' / (1 + ' + deText + ') = ' + fixed(wd * 100, 2) + '%', 'we = 1 − wd = ' + fixed(we * 100, 2) + '%'],
+            note: 'D/E = 1/3 表示 D:E = 1:3，所以债务占 1/4、权益占 3/4；不要把 D/E 直接当作债务权重。'
+          },
+          {
+            title: '第3步 · 加权平均资本成本 WACC',
+            math: ['WACC = wd × rd × (1 − T) + we × re', '　　 = ' + fixed(wd * 100, 2) + '% × ' + trimNum(v.rd, 4) + '% × (1 − ' + trimNum(v.tax, 4) + '%) + ' + fixed(we * 100, 2) + '% × ' + fixed(reP, 2) + '%', '　　 = ' + fixed(waccP, 3) + '%'],
+            note: '只对债务成本乘 (1 − T) 体现利息税盾；股权成本 re 不乘 (1 − T)。'
+          },
+          {
+            title: '第4步 · 永续增长模型求企业价值',
+            math: ['V = FCFF₁ / (WACC − g)', '　 = ' + trimNum(v.fcff1, 4) + ' / (' + fixed(waccP, 3) + '% − ' + trimNum(v.g, 4) + '%)', '　 = ' + fixed(value, 2) + ' 万元'],
+            note: 'FCFF₁已经是明年的现金流，直接用；不要再乘 (1 + g)。分母的增长率用小数参与计算。'
+          }
+        ];
+        return {
+          ok: true,
+          hero: [{ label: '企业价值 V', value: fixed(value, 2), unit: '万元' }],
+          metrics: [
+            { label: '股权成本 re', value: fixed(reP, 2) + '%' },
+            { label: '加权平均资本成本 WACC', value: fixed(waccP, 3) + '%' },
+            { label: '债务权重 wd', value: fixed(wd * 100, 2) + '%' },
+            { label: '权益权重 we', value: fixed(we * 100, 2) + '%' }
+          ],
+          steps: steps
+        };
+      },
+      defaultSteps: function () { return this.compute(defaultsRaw(this)).steps; }
+    },
+    'calc-2': {
+      title: '两种证券组合：期望收益与风险',
+      intro: '期望收益率按权重直接加权；风险要同时看两资产各自的方差，以及它们一起变动的协方差。',
+      formula: 'E(Rp) = w₁E(R₁) + w₂E(R₂)　·　Cov = ρσ₁σ₂　·　σp² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂Cov',
+      inputNote: '权重、期望收益率、标准差都填百分数（如权重 40 表示 40%）；相关系数 ρ 填 −1 到 1 之间的小数。',
+      fields: [
+        { key: 'w1', label: '证券1权重 w₁', unit: '%', def: '40' },
+        { key: 'w2', label: '证券2权重 w₂', unit: '%', def: '60' },
+        { key: 'r1', label: '证券1期望收益 E(R₁)', unit: '%', def: '8' },
+        { key: 'r2', label: '证券2期望收益 E(R₂)', unit: '%', def: '12' },
+        { key: 's1', label: '证券1标准差 σ₁', unit: '%', def: '10' },
+        { key: 's2', label: '证券2标准差 σ₂', unit: '%', def: '20' },
+        { key: 'rho', label: '相关系数 ρ', unit: '', def: '0.3' }
+      ],
+      quizTitle: '填组合的期望收益率和标准差，单位：%',
+      quizHelper: '两个空都填百分数数值（例如 8.25 表示 8.25%），保留两位小数；每空误差 ±0.05 内算对。',
+      quizFields: [
+        { label: '组合期望收益率 E(Rp)', unit: '%', expected: 10.4, tolerance: 0.051 },
+        { label: '组合标准差 σp', unit: '%', expected: 13.74, tolerance: 0.051 }
+      ],
+      compute: function (raw) {
+        var read = readCalcInputs(this, raw);
+        if (read.errors.length) return validationError(read.errors, {});
+        var v = read.vals;
+        var errors = [];
+        if (v.w1 < 0 || v.w2 < 0) errors.push('证券权重不能为负数。');
+        if (Math.abs(v.w1 + v.w2 - 100) > 1e-7) errors.push('两项权重之和应为 100%。当前合计 ' + trimNum(v.w1 + v.w2, 4) + '%。');
+        if (v.s1 < 0 || v.s2 < 0) errors.push('标准差不能为负数。');
+        if (v.rho < -1 || v.rho > 1) errors.push('相关系数 ρ 应在 −1 到 1 之间。');
+        if (errors.length) return validationError(errors, {});
+        var w1 = v.w1 / 100;
+        var w2 = v.w2 / 100;
+        var r1 = v.r1 / 100;
+        var r2 = v.r2 / 100;
+        var s1 = v.s1 / 100;
+        var s2 = v.s2 / 100;
+        var rho = v.rho;
+        var rp = w1 * r1 + w2 * r2;
+        var cov = rho * s1 * s2;
+        var variance = w1 * w1 * s1 * s1 + w2 * w2 * s2 * s2 + 2 * w1 * w2 * cov;
+        if (variance < -1e-15) variance = 0;
+        var sd = Math.sqrt(Math.max(0, variance));
+        var steps = [
+          {
+            title: '第1步 · 组合期望收益率',
+            math: ['E(Rp) = w₁ × E(R₁) + w₂ × E(R₂)', '　　 = ' + trimNum(w1, 5) + ' × ' + trimNum(r1, 5) + ' + ' + trimNum(w2, 5) + ' × ' + trimNum(r2, 5), '　　 = ' + fixed(rp * 100, 2) + '%'],
+            note: '期望收益是线性加权，权重必须先换成小数。'
+          },
+          {
+            title: '第2步 · 先算协方差',
+            math: ['Cov(R₁, R₂) = ρ × σ₁ × σ₂', '　　　　　 = ' + trimNum(rho, 6) + ' × ' + trimNum(s1, 6) + ' × ' + trimNum(s2, 6), '　　　　　 = ' + trimNum(cov, 8)],
+            note: '协方差不是相关系数；ρ 为负时协方差为负，交叉项会转为分散风险的作用。'
+          },
+          {
+            title: '第3步 · 组合方差（各自的方差 + 双交叉项）',
+            math: ['σp² = w₁²σ₁² + w₂²σ₂² + 2w₁w₂Cov', '　　= (' + trimNum(w1, 5) + ')² × (' + trimNum(s1, 6) + ')² + (' + trimNum(w2, 5) + ')² × (' + trimNum(s2, 6) + ')² + 2 × ' + trimNum(w1, 5) + ' × ' + trimNum(w2, 5) + ' × ' + trimNum(cov, 8), '　　= ' + trimNum(variance, 8)],
+            note: '交叉项前面的 2 不能漏：它是两倍 w₁w₂Cov。'
+          },
+          {
+            title: '第4步 · 方差开根得标准差',
+            math: ['σp = √σp² = √(' + trimNum(variance, 8) + ')', '　　= ' + trimNum(sd, 8) + ' ≈ ' + fixed(sd * 100, 2) + '%'],
+            note: '标准差的单位随收益率，开根后别漏写百分号。'
+          }
+        ];
+        return {
+          ok: true,
+          hero: [
+            { label: '期望收益率 E(Rp)', value: fixed(rp * 100, 2) + '%', unit: '' },
+            { label: '组合标准差 σp', value: fixed(sd * 100, 2) + '%', unit: '' }
+          ],
+          metrics: [
+            { label: '协方差 Cov(R₁, R₂)', value: trimNum(cov, 6) },
+            { label: '组合方差 σp²', value: trimNum(variance, 6) },
+            { label: '权重（小数）', value: trimNum(w1, 4) + ' / ' + trimNum(w2, 4) },
+            { label: '交叉项 2w₁w₂Cov', value: trimNum(2 * w1 * w2 * cov, 6) }
+          ],
+          steps: steps
+        };
+      },
+      defaultSteps: function () { return this.compute(defaultsRaw(this)).steps; }
+    },
+    'calc-3': {
+      title: '两阶段 FCFF：前三年分别预测，之后稳定增长',
+      intro: '前三年逐年列现金流；从第4年起按永续增长，在第3年末求终值，再把各年现金流一起折回现在。',
+      formula: 'FCFF₄ = FCFF₃(1+g)　·　TV₃ = FCFF₄ / (WACC−g)　·　V = Σ FCFFt/(1+WACC)ᵗ + TV₃/(1+WACC)³',
+      inputNote: 'FCFF₁、FCFF₂、FCFF₃ 填第1至第3年的预测值，单位万元；WACC 与 g 填百分数。',
+      fields: [
+        { key: 'fcff1', label: '第1年 FCFF₁', unit: '万元', def: '100' },
+        { key: 'fcff2', label: '第2年 FCFF₂', unit: '万元', def: '120' },
+        { key: 'fcff3', label: '第3年 FCFF₃', unit: '万元', def: '140' },
+        { key: 'g', label: '稳定增长率 g', unit: '%', def: '3' },
+        { key: 'wacc', label: '折现率 WACC', unit: '%', def: '8' }
+      ],
+      quizTitle: '只填企业价值，单位：万元',
+      quizHelper: '请保留两位小数；数值在 ±0.05 内算对。',
+      quizFields: [{ label: '企业价值 V', unit: '万元', expected: 2596.02, tolerance: 0.051 }],
+      compute: function (raw) {
+        var read = readCalcInputs(this, raw);
+        if (read.errors.length) return validationError(read.errors, {});
+        var v = read.vals;
+        var errors = [];
+        if (v.wacc <= -100 || v.g <= -100) errors.push('折现率 WACC 与增长率 g 都必须大于 −100%。');
+        if (v.wacc <= v.g) errors.push('WACC 必须大于稳定增长率 g，终值才有限。');
+        if (errors.length) return validationError(errors, {});
+        var g = v.g / 100;
+        var wacc = v.wacc / 100;
+        var fcff4 = v.fcff3 * (1 + g);
+        var tv3 = fcff4 / (wacc - g);
+        var base = 1 + wacc;
+        var pv1 = v.fcff1 / base;
+        var pv2 = v.fcff2 / (base * base);
+        var pv3 = (v.fcff3 + tv3) / (base * base * base);
+        var total = pv1 + pv2 + pv3;
+        var steps = [
+          {
+            title: '第1步 · 先求第4年现金流（终值起点）',
+            math: ['FCFF₄ = FCFF₃ × (1 + g)', '　　　 = ' + trimNum(v.fcff3, 4) + ' × (1 + ' + trimNum(v.g, 4) + '%)', '　　　 = ' + fixed(fcff4, 2) + ' 万元'],
+            note: '第4年才进入稳定增长，所以先把第3年乘一次 (1 + g)。'
+          },
+          {
+            title: '第2步 · 第3年末的终值 TV₃',
+            math: ['TV₃ = FCFF₄ / (WACC − g)', '　　 = ' + fixed(fcff4, 2) + ' / (' + trimNum(v.wacc, 4) + '% − ' + trimNum(v.g, 4) + '%)', '　　 = ' + fixed(tv3, 2) + ' 万元'],
+            note: '这是站在第3年末看到的价值，不是今天的价值，后面还要折现。'
+          },
+          {
+            title: '第3步 · 各年分别折回第0年',
+            math: ['第1年：' + trimNum(v.fcff1, 4) + ' / (1 + ' + trimNum(v.wacc, 4) + '%)¹ = ' + fixed(pv1, 2) + ' 万元', '第2年：' + trimNum(v.fcff2, 4) + ' / (1 + ' + trimNum(v.wacc, 4) + '%)² = ' + fixed(pv2, 2) + ' 万元', '第3年：(' + trimNum(v.fcff3, 4) + ' + ' + fixed(tv3, 2) + ') / (1 + ' + trimNum(v.wacc, 4) + '%)³ = ' + fixed(pv3, 2) + ' 万元'],
+            note: '第3年的现值要同时包含当年 FCFF₃ 和第三年末终值 TV₃，两者都折3年。'
+          },
+          {
+            title: '第4步 · 三年现值加总',
+            math: ['V = PV₁ + PV₂ + PV₃', '　 ≈ ' + fixed(total, 2) + ' 万元'],
+            note: '终值已经折现，不能再单独折一次；中间尽量保留更多小数，最后再四舍五入。'
+          }
+        ];
+        return {
+          ok: true,
+          hero: [{ label: '企业价值 V', value: fixed(total, 2), unit: '万元' }],
+          metrics: [
+            { label: '第3年末终值 TV₃', value: fixed(tv3, 2) + ' 万元' },
+            { label: '第1年现金流现值', value: fixed(pv1, 2) + ' 万元' },
+            { label: '第2年现金流现值', value: fixed(pv2, 2) + ' 万元' },
+            { label: '第3年 FCFF₃+终值现值', value: fixed(pv3, 2) + ' 万元' }
+          ],
+          steps: steps
+        };
+      },
+      defaultSteps: function () { return this.compute(defaultsRaw(this)).steps; }
+    },
+    'calc-4': {
+      title: '单指数模型：把组合风险拆成系统与残差',
+      intro: '先用 σᵢ² − βᵢ²σm² 剥离每只证券的残差方差，再按残差相互独立合成组合残差方差，最后加回市场系统性方差。',
+      formula: 'σeᵢ² = σᵢ² − βᵢ²σm²　·　βp = Σwᵢβᵢ　·　σep² = Σwᵢ²σeᵢ²　·　σp² = βp²σm² + σep²',
+      inputNote: '权重、个股标准差、市场标准差填百分数；β 填小数。题目假设残差相互独立且与市场不相关。',
+      fields: [
+        { key: 'w1', label: '证券1权重 w₁', unit: '%', def: '40' },
+        { key: 'w2', label: '证券2权重 w₂', unit: '%', def: '60' },
+        { key: 'b1', label: '证券1贝塔 β₁', unit: '', def: '0.8' },
+        { key: 'b2', label: '证券2贝塔 β₂', unit: '', def: '1.2' },
+        { key: 's1', label: '证券1标准差 σ₁', unit: '%', def: '18' },
+        { key: 's2', label: '证券2标准差 σ₂', unit: '%', def: '24' },
+        { key: 'sm', label: '市场标准差 σm', unit: '%', def: '15' }
+      ],
+      quizTitle: '只填组合标准差，单位：%',
+      quizHelper: '填百分数数值（例如 12.34 表示 12.34%），保留两位小数；误差 ±0.05 内算对。',
+      quizFields: [{ label: '组合标准差 σp', unit: '%', expected: 19.05, tolerance: 0.051 }],
+      compute: function (raw) {
+        var read = readCalcInputs(this, raw);
+        if (read.errors.length) return validationError(read.errors, {});
+        var v = read.vals;
+        var errors = [];
+        if (v.w1 < 0 || v.w2 < 0) errors.push('证券权重不能为负数。');
+        if (Math.abs(v.w1 + v.w2 - 100) > 1e-7) errors.push('两项权重之和应为 100%。当前合计 ' + trimNum(v.w1 + v.w2, 4) + '%。');
+        if (v.s1 < 0 || v.s2 < 0 || v.sm < 0) errors.push('标准差不能为负数。');
+        if (errors.length) return validationError(errors, {});
+        var w1 = v.w1 / 100;
+        var w2 = v.w2 / 100;
+        var s1 = v.s1 / 100;
+        var s2 = v.s2 / 100;
+        var sm = v.sm / 100;
+        var res1 = s1 * s1 - v.b1 * v.b1 * sm * sm;
+        var res2 = s2 * s2 - v.b2 * v.b2 * sm * sm;
+        if (res1 < -1e-12) errors.push('证券1的残差方差为负：σ₁ 小于 |β₁|σm，请检查单指数模型的输入。');
+        if (res2 < -1e-12) errors.push('证券2的残差方差为负：σ₂ 小于 |β₂|σm，请检查单指数模型的输入。');
+        if (errors.length) return validationError(errors, {});
+        res1 = Math.max(0, res1);
+        res2 = Math.max(0, res2);
+        var betaP = w1 * v.b1 + w2 * v.b2;
+        var resVarP = w1 * w1 * res1 + w2 * w2 * res2;
+        var sysVar = betaP * betaP * sm * sm;
+        var totalVar = resVarP + sysVar;
+        var sd = Math.sqrt(Math.max(0, totalVar));
+        var steps = [
+          {
+            title: '第1步 · 各自剥离残差方差',
+            math: ['σeᵢ² = σᵢ² − βᵢ²σm²', '证券1：(' + trimNum(s1, 6) + ')² − (' + trimNum(v.b1, 5) + ')² × (' + trimNum(sm, 6) + ')² = ' + trimNum(res1, 8), '证券2：(' + trimNum(s2, 6) + ')² − (' + trimNum(v.b2, 5) + ')² × (' + trimNum(sm, 6) + ')² = ' + trimNum(res2, 8)],
+            note: '个股总方差 = 市场解释的系统方差 βᵢ²σm² + 公司特有的残差方差。'
+          },
+          {
+            title: '第2步 · 组合贝塔',
+            math: ['βp = w₁β₁ + w₂β₂', '　 = ' + trimNum(w1, 5) + ' × ' + trimNum(v.b1, 5) + ' + ' + trimNum(w2, 5) + ' × ' + trimNum(v.b2, 5), '　 = ' + trimNum(betaP, 6)],
+            note: 'β是按权重线性加权的，它只衡量系统性风险。'
+          },
+          {
+            title: '第3步 · 组合残差方差（无交叉项）',
+            math: ['σep² = w₁²σe₁² + w₂²σe₂²', '　　= (' + trimNum(w1, 5) + ')² × ' + trimNum(res1, 8) + ' + (' + trimNum(w2, 5) + ')² × ' + trimNum(res2, 8), '　　= ' + trimNum(resVarP, 8)],
+            note: '残差相互独立，协方差为0，所以没有 2w₁w₂σe₁σe₂ 这一项。'
+          },
+          {
+            title: '第4步 · 系统性方差',
+            math: ['系统方差 = βp² × σm²', '　　　　 = (' + trimNum(betaP, 6) + ')² × (' + trimNum(sm, 6) + ')²', '　　　　 = ' + trimNum(sysVar, 8)],
+            note: '市场的共同波动不会被分散，必须通过组合β传递到组合方差里。'
+          },
+          {
+            title: '第5步 · 总方差开根得组合标准差',
+            math: ['σp² = σep² + βp²σm²', '　　= ' + trimNum(resVarP, 8) + ' + ' + trimNum(sysVar, 8) + ' = ' + trimNum(totalVar, 8), 'σp = √' + trimNum(totalVar, 8) + ' = ' + trimNum(sd, 8) + ' ≈ ' + fixed(sd * 100, 2) + '%'],
+            note: '风险来自两块：公司特有风险按权重的平方合成，市场风险按组合β的平方计。'
+          }
+        ];
+        return {
+          ok: true,
+          hero: [{ label: '组合标准差 σp', value: fixed(sd * 100, 2) + '%', unit: '' }],
+          metrics: [
+            { label: '组合贝塔 βp', value: trimNum(betaP, 4) },
+            { label: '组合残差方差 σep²', value: trimNum(resVarP, 6) },
+            { label: '系统性方差 βp²σm²', value: trimNum(sysVar, 6) },
+            { label: '组合总方差 σp²', value: trimNum(totalVar, 6) }
+          ],
+          steps: steps
+        };
+      },
+      defaultSteps: function () { return this.compute(defaultsRaw(this)).steps; }
+    }
+  };
+
+
+  function renderCalcResult(res) {
+    if (!res || !res.ok) {
+      var errs = (res && res.errors) ? res.errors : ['计算出错，请检查输入。'];
+      var msg = '';
+      for (var e = 0; e < errs.length; e++) msg += '<div>' + esc(errs[e]) + '</div>';
+      return '<div class="calc-error" role="alert">' + msg + '</div>';
+    }
+    var html = '<div class="calc-hero">';
+    for (var h = 0; h < res.hero.length; h++) {
+      var hero = res.hero[h];
+      html += '<span class="ch-label">' + esc(hero.label) + '</span><span class="ch-value">' + esc(hero.value) + (hero.unit ? '<small>' + esc(hero.unit) + '</small>' : '') + '</span>';
+    }
+    html += '</div>';
+    if (res.metrics && res.metrics.length) {
+      html += '<div class="calc-metrics">';
+      for (var m = 0; m < res.metrics.length; m++) {
+        html += '<span class="metric">' + esc(res.metrics[m].label) + '：<b>' + esc(res.metrics[m].value) + '</b>' + (res.metrics[m].unit ? ' ' + esc(res.metrics[m].unit) : '') + '</span>';
+      }
+      html += '</div>';
+    }
+    html += '<details class="calc-steps"><summary>查看代入过程（' + res.steps.length + ' 步）</summary><ol>';
+    for (var s = 0; s < res.steps.length; s++) {
+      var st = res.steps[s];
+      html += '<li><b>' + esc(st.title) + '</b>';
+      if (st.math && st.math.length) {
+        for (var j = 0; j < st.math.length; j++) html += '<span class="mathline">' + esc(st.math[j]) + '</span>';
+      }
+      if (st.note) html += '<span class="step-note">' + esc(st.note) + '</span>';
+      html += '</li>';
+    }
+    html += '</ol></details>';
+    return html;
+  }
+  function calcBoxHTML(id, openFirst) {
+    var calc = CALCULATORS[id];
+    var raw = getCalcRaw(id);
+    var res = calc.compute(raw);
+    var html = '<details class="calc-box" data-calc-box="' + id + '"' + (openFirst ? ' open' : '') + '><summary>' + esc(calc.title) + '</summary><div class="calc-body">'
+      + '<p class="calc-intro">' + esc(calc.intro) + '</p>'
+      + '<div class="formula-line">' + esc(calc.formula) + '</div>'
+      + '<div class="calc-fields">';
+    for (var j = 0; j < calc.fields.length; j++) {
+      var f = calc.fields[j];
+      var inputMode = f.allowFraction ? 'text' : 'decimal';
+      html += '<div class="calc-field"><label for="cf_' + id + '_' + f.key + '">' + esc(f.label) + '</label><div class="input-unit"><input class="calc-input" id="cf_' + id + '_' + f.key + '" data-calc-input="' + id + '" data-calc-key="' + f.key + '" type="text" inputmode="' + inputMode + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="' + esc(raw[f.key]) + '" aria-label="' + esc(f.label + (f.unit ? '，单位' + f.unit : '')) + '">' + (f.unit ? '<span class="unit">' + esc(f.unit) + '</span>' : '') + '</div></div>';
+    }
+    html += '</div>';
+    if (calc.inputNote) html += '<p class="calc-form-note">' + esc(calc.inputNote) + '</p>';
+    html += '<div class="calc-actions"><span class="unit">输入改变，实时重算（示例数据）</span><button type="button" class="btn ghost small" data-act="calcReset" data-calc-id="' + id + '">恢复例题数值</button></div>'
+      + '<div class="calc-out" id="calc-out-' + id + '">' + renderCalcResult(res) + '</div>'
+      + '</div></details>';
+    return html;
+  }
+  function calcSectionHTML() {
+    return '<div class="sec" style="margin-top:0"><div class="sec-head"><h2>互动计算器</h2><p>示例数据：改任意数字，下面结果和代入过程实时重算。先自己按公式算一遍，再用它核对。</p></div><div class="calc-grid">'
+      + calcBoxHTML('calc-1', true) + calcBoxHTML('calc-2', false) + calcBoxHTML('calc-3', false) + calcBoxHTML('calc-4', false)
+      + '</div></div>';
+  }
+
+  /* ======================= 考点 ======================= */
+  function pointHTML(c) {
+    var isKnown = !!known[c.id];
+    var kn = keysOf(known).length;
+    var html = '<article class="pt" id="pt-' + c.id + '">'
+      + '<div class="pt-head"><span class="tier tier-' + starCls(c.star) + '">' + esc(starLabel(c.star)) + '</span><h3>' + esc(c.title) + '</h3>' + (c.pages && c.pages.length ? '<span class="pg">原笔记 ' + esc(pageLabel(c.pages)) + '</span>' : '') + '</div>'
+      + (c.starNote ? '<div class="star-note">星级依据：' + esc(c.starNote) + '</div>' : '')
+      + '<div class="plain-box"><b>先讲人话</b>' + esc(c.plain) + '</div>'
+      + '<div class="sub-label">考试要点</div><ul class="ans">';
+    for (var j = 0; j < c.points.length; j++) html += '<li>' + esc(c.points[j]) + '</li>';
+    html += '</ul>';
+    if (c.mnemonic) html += '<div class="tip">🔑 口诀：' + esc(c.mnemonic) + '</div>';
+    if (c.exam) html += '<div class="tip" style="background:#fff7e8;border-left-color:#d9a441;color:#5a3a22">⚠️ 怎么考：' + esc(c.exam) + '</div>';
+    html += '<div class="pt-foot"><span class="rel">关联题：' + esc(relatedSummary(c.testedBy)) + '</span><button type="button" class="star' + (isKnown ? ' on' : '') + '" data-act="toggleKnown" data-id="' + c.id + '">' + (isKnown ? '★ 已掌握' : '☆ 标记为已掌握') + '</button></div>'
+      + '</article>';
+    return html;
+  }
+  function chaptersHTML() {
+    var isChap = S.org !== 'cat';
+    var c, list, j, tabs = '';
+    if (isChap) {
+      c = chapterByKey(S.chap);
+      S.chap = c.key;
+      list = cardsOfChapter(c.key);
+    } else {
+      c = catByKey(S.cat);
+      S.cat = c.key;
+      list = cardsOfCat(c.key);
+    }
+    var orgSwitch = '<div class="org-switch"><button type="button" class="' + (isChap ? 'on' : '') + '" data-act="setOrg" data-org="chapter">📚 按章节背</button><button type="button" class="' + (!isChap ? 'on' : '') + '" data-act="setOrg" data-org="cat">🏷️ 按题型背</button></div>';
+    if (isChap) {
+      for (j = 0; j < CHAPTERS.length; j++) {
+        var ch = CHAPTERS[j];
+        tabs += '<button type="button" class="ch-tab' + (ch.key === c.key ? ' on' : '') + '" style="--c:' + ch.color + '" data-act="setChap" data-chap="' + ch.key + '">' + esc(ch.no + ' ' + ch.short) + '</button>';
+      }
+    } else {
+      for (j = 0; j < CATS.length; j++) {
+        var ct = CATS[j];
+        tabs += '<button type="button" class="ch-tab' + (ct.key === c.key ? ' on' : '') + '" style="--c:' + ct.color + '" data-act="setCat" data-cat="' + ct.key + '">' + ct.icon + ' ' + ct.title + ' ' + esc(ct.tier) + '</button>';
+      }
+    }
+    var kn = 0;
+    for (j = 0; j < list.length; j++) if (known[list[j].id]) kn++;
+    var kicker = isChap ? c.no + ' · 共 ' + list.length + ' 张打星考点卡' : c.sub;
+    var heroTitle = isChap ? esc(c.title) : c.icon + ' ' + c.title + ' · ' + esc(c.tier);
+    var meta = isChap
+      ? '<span>本章 ' + list.length + ' 张考点卡 · ' + qsOfCards(list) + ' 道关联题</span>'
+      : '<span>本类 ' + list.length + ' 张考点卡 · ' + qsOfCat(c.key) + ' 道题</span>';
+    var html = orgSwitch + '<div class="ch-tabs">' + tabs + '</div>'
+      + '<div class="ch-hero" style="--c:' + c.color + '"><div class="kicker">' + esc(kicker) + '</div><h2>' + heroTitle + '</h2>'
+      + '<div class="oneline"><span>怎么学</span><p>' + esc(c.one) + '</p></div>'
+      + '<div class="ch-meta" style="margin-top:10px">' + meta + '<span>已背会 ' + kn + '/' + list.length + '</span></div></div>';
+    if (isChap && chapterHasCalc(c.key)) {
+      html += '<div class="calc-jump"><button type="button" class="btn ghost small" data-act="goCat" data-cat="calc">🧮 打开 4 个计算器（配合本章计算题）→</button></div>';
+    }
+    if (!isChap && c.key === 'calc') html += calcSectionHTML();
+    html += '<div class="pt-list">';
+    for (j = 0; j < list.length; j++) html += pointHTML(list[j]);
+    html += '</div>';
+    var navArr = isChap ? CHAPTERS : CATS;
+    var idx = 0;
+    for (j = 0; j < navArr.length; j++) if (navArr[j].key === c.key) idx = j;
+    var prev = navArr[(idx + navArr.length - 1) % navArr.length];
+    var next = navArr[(idx + 1) % navArr.length];
+    if (isChap) {
+      html += '<div class="ch-nav"><button type="button" data-act="setChap" data-chap="' + prev.key + '">← ' + esc(prev.no + ' ' + prev.title) + '</button><button type="button" data-act="setChap" data-chap="' + next.key + '">' + esc(next.no + ' ' + next.title) + ' →</button></div>';
+    } else {
+      html += '<div class="ch-nav"><button type="button" data-act="setCat" data-cat="' + prev.key + '">← ' + esc(prev.title) + '</button><button type="button" data-act="setCat" data-cat="' + next.key + '">' + esc(next.title) + ' →</button></div>';
+    }
+    return html;
+  }
+
+  /* ======================= 闪卡 ======================= */
+  function deckMatch(c, deck) {
+    if (deck === 'pending') return c.star === '待核对';
+    if (deck === 't5') return c.star === '★★★★★';
+    if (deck === 't3') return c.star === '★★★';
+    if (deck === 't1') return c.star === '★';
+    return true;
+  }
+  function buildOrder() {
+    var arr = [];
+    for (var j = 0; j < CARDS.length; j++) {
+      if (deckMatch(CARDS[j], S.deck)) arr.push(CARDS[j].id);
+    }
+    if (S.shuffle) shuffleArr(arr);
+    S.order = arr;
+    S.idx = 0;
+    S.flipped = false;
+  }
+  function deckCount(deck) {
+    var n = 0;
+    for (var j = 0; j < CARDS.length; j++) if (deckMatch(CARDS[j], deck)) n++;
+    return n;
+  }
+  function cardsHTML() {
+    if (!S.order.length) buildOrder();
+    if (!S.order.length) return '<div class="q-msg">这一组暂时没有卡片。</div>';
+    if (S.idx < 0 || S.idx >= S.order.length) S.idx = 0;
+    var c = CMAP[S.order[S.idx]];
+    var knownN = keysOf(known).length;
+    var decks = [
+      { key: 'all', label: '全部 ' + deckCount('all') },
+      { key: 't5', label: '★★★★★ ' + deckCount('t5') },
+      { key: 't3', label: '★★★ ' + deckCount('t3') },
+      { key: 't1', label: '★ ' + deckCount('t1') },
+      { key: 'pending', label: '待核对 ' + deckCount('pending') }
+    ];
+    var html = '<div class="deck-bar">';
+    for (var j = 0; j < decks.length; j++) html += '<button type="button" class="deck' + (S.deck === decks[j].key ? ' on' : '') + '" data-act="deck" data-deck="' + decks[j].key + '">' + esc(decks[j].label) + '</button>';
+    html += '</div>';
+    html += '<div class="flash-top"><span>' + (S.idx + 1) + ' / ' + S.order.length + '</span><div class="bar"><i style="width:' + Math.round((S.idx + 1) / S.order.length * 100) + '%"></i></div><span>已背会 ' + knownN + '/' + CARDS.length + '</span></div>';
+    if (!S.flipped) {
+      html += '<div class="flash" data-act="flip" role="button" tabindex="0"><div class="flash-tags"><span class="ch-pill" style="--c:#c8912f">' + esc(catsText(c.cats)) + '</span><span class="tier tier-' + starCls(c.star) + '">' + esc(starLabel(c.star)) + '</span>' + (c.pages && c.pages.length ? '<span class="pg">原笔记 ' + esc(pageLabel(c.pages)) + '</span>' : '') + '</div>'
+        + '<div class="f-front"><div class="f-q">' + esc(c.title) + '</div><div class="f-hint">👆 点卡片翻面：先讲人话 + 考试要点 + 口诀（空格键也行）</div></div></div>';
+    } else {
+      html += '<div class="flash back" data-act="flip" role="button" tabindex="0"><div class="flash-tags"><span class="ch-pill" style="--c:#c8912f">' + esc(catsText(c.cats)) + '</span><span class="tier tier-' + starCls(c.star) + '">' + esc(starLabel(c.star)) + '</span>' + (known[c.id] ? '<span class="ok-pill">★ 已掌握</span>' : '') + '</div>'
+        + '<div class="f-back"><div class="f-a-label">' + esc(c.title) + '</div>'
+        + '<div class="plain-box"><b>先讲人话</b>' + esc(c.plain) + '</div>'
+        + '<div class="sub-label">考试要点</div><ul class="ans">';
+      for (j = 0; j < c.points.length; j++) html += '<li>' + esc(c.points[j]) + '</li>';
+      html += '</ul>';
+      if (c.mnemonic) html += '<div class="tip">🔑 口诀：' + esc(c.mnemonic) + '</div>';
+      if (c.exam) html += '<div class="tip" style="background:#fff7e8;border-left-color:#d9a441;color:#5a3a22">⚠️ 怎么考：' + esc(c.exam) + '</div>';
+      if (c.starNote) html += '<div class="star-note" style="margin-top:8px">星级依据：' + esc(c.starNote) + '</div>';
+      html += '</div></div>';
+    }
+    html += '<div class="flash-ctrl"><button type="button" data-act="prev">← 上一张</button><button type="button" class="no" data-act="again">还不会，再练</button><button type="button" class="yes" data-act="known">记住了 ✓</button><button type="button" data-act="next">下一张 →</button></div>'
+      + '<div class="shuf"><button type="button" data-act="shuffle">' + (S.shuffle ? '🔀 已打乱 · 再点恢复顺序' : '🔀 打乱这一组顺序') + '</button></div>';
+    return html;
+  }
+  function cardMove(delta) {
+    if (!S.order.length) return;
+    var n = S.order.length;
+    S.idx = (S.idx + delta + n) % n;
+    S.flipped = false;
+    render();
+  }
+  function cardMark(ok) {
+    if (!S.order.length) return;
+    var id = S.order[S.idx];
+    if (ok) known[id] = true; else delete known[id];
+    STORE.set('zqgj_known', keysOf(known));
+    cardMove(1);
+  }
+
+  /* ======================= 刷题 ======================= */
+  function matchSel(sel, q) {
+    if (sel === 'all') return true;
+    if (sel === 'objective') return q.category === 'objective';
+    if (sel === 'choice') return q.subtype === 'choice';
+    if (sel === 'judge') return q.category === 'objective' && q.subtype !== 'choice';
+    if (sel === 'subjective') return q.category === 'short' || q.category === 'essay';
+    if (sel === 'short') return q.category === 'short';
+    if (sel === 'essay') return q.category === 'essay';
+    if (sel === 'calc') return q.category === 'calc';
+    return true;
+  }
+  function countSel(sel) {
+    var n = 0;
+    for (var j = 0; j < QS.length; j++) if (matchSel(sel, QS[j])) n++;
+    return n;
+  }
+  function quizPickHTML() {
+    var wrongN = keysOf(wrong).length;
+    var html = '<div class="quiz-pick"><h2>选一组开始刷</h2><p class="q-sub">共 69 道模拟练习：选择 20 · 判断 31（含补充判断 21） · 简答 12 · 论述 2 · 计算 4。题目为模拟练习，不是老师原题。</p>'
+      + (S.quizMsg ? '<div class="q-msg">' + esc(S.quizMsg) + '</div>' : '')
+      + '<div class="pool-btns"><button type="button" class="btn" data-act="quizStart" data-sel="all">全部混刷（69 题）</button>'
+      + '<button type="button" class="btn ghost" data-act="quizStart" data-sel="wrong">只刷错题（' + wrongN + ' 题）</button></div>'
+      + '<div class="sub-label">按题型专项</div><div class="q-pool-row">';
+    var pools = [
+      { sel: 'objective', label: '客观题 ' + countSel('objective') },
+      { sel: 'choice', label: '选择题 ' + countSel('choice') },
+      { sel: 'judge', label: '判断题 ' + countSel('judge') },
+      { sel: 'subjective', label: '简答+论述 ' + countSel('subjective') },
+      { sel: 'short', label: '简答 ' + countSel('short') },
+      { sel: 'essay', label: '论述 ' + countSel('essay') },
+      { sel: 'calc', label: '计算 ' + countSel('calc') }
+    ];
+    for (var j = 0; j < pools.length; j++) html += '<button type="button" class="deck" data-act="quizStart" data-sel="' + pools[j].sel + '">' + esc(pools[j].label) + '</button>';
+    html += '</div><p class="pool-note">规则：选择题 / 判断题点选项立刻判分并显示解析，「没答对」自动进错题本；简答、论述、计算先自己写要点，再点「看参考答案」对得分点并自评，自评「还不会」也进错题本。所有进度只存本机浏览器。</p></div>';
+    return html;
+  }
+  function answerText(q) {
+    if (q.category === 'objective') {
+      if (q.subtype === 'choice') {
+        var opts = q.options || [];
+        for (var j = 0; j < opts.length; j++) if (opts[j].key === q.answerKey) return q.answerKey + '. ' + opts[j].text;
+        return q.answerKey || '见解析';
+      }
+      return q.answerBool ? '对（说法正确）' : '错（说法错误）';
+    }
+    return '见参考答案';
+  }
+  function qStemHTML(q) {
+    if (q.subtype === 'choice') return esc(q.stem || q.q).replace(/\n/g, '<br>');
+    return esc(q.q || q.stem).replace(/\n/g, '<br>');
+  }
+  function subjectiveAnswerHTML(q) {
+    var html = '';
+    if (q.e) html += '<div class="sub-label">先讲人话</div><div>' + esc(q.e) + '</div>';
+    var pts = q.points || [];
+    var joined = '';
+    for (var a = 0; a < pts.length; a++) joined += (pts[a].title ? pts[a].title + '：' : '') + (pts[a].body || '') + '\n';
+    var same = pts.length > 0 && String(q.r || '').replace(/\s/g, '') === joined.replace(/\s/g, '');
+    if (!same) html += '<div class="sub-label">参考答案</div><div class="ans-text">' + esc(q.r || '').replace(/\n/g, '<br>') + '</div>';
+    if (pts.length) {
+      html += '<div class="sub-label">' + (same ? '参考答案 · 得分点' : '得分点') + '</div><ul class="ans">';
+      for (var j = 0; j < pts.length; j++) {
+        var pt = pts[j];
+        if (pt.title) html += '<li><b>' + esc(pt.title) + '</b>：' + esc(pt.body) + '</li>';
+        else html += '<li>' + esc(pt.body) + '</li>';
+      }
+      html += '</ul>';
+    } else if (!q.r) {
+      html += '<div class="ans-text">（暂无参考答案）</div>';
+    }
+    if (q.k) html += '<div class="tip">🔑 口诀：' + esc(q.k) + '</div>';
+    if (q.starNote) html += '<div class="star-note">备注：' + esc(q.starNote) + '</div>';
+    return html;
+  }
+  function startQuiz(sel) {
+    S.quizMsg = '';
+    var pool = [];
+    for (var j = 0; j < QS.length; j++) {
+      if (!matchSel(sel, QS[j])) continue;
+      if (sel === 'wrong' && !wrong[QS[j].id]) continue;
+      pool.push(j);
+    }
+    if (!pool.length) {
+      S.quiz = null;
+      S.view = 'quiz';
+      S.quizMsg = sel === 'wrong' ? '错题本还是空的：先去刷几道题，答错或自评「还不会」的题会自动进来。' : '这个筛选暂时没有题目。';
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    shuffleArr(pool);
+    S.quiz = { sel: sel, pool: pool, idx: 0, answered: false, ok: null, picked: null, score: 0, wrongList: [], revealed: false };
+    S.view = 'quiz';
+    render();
+    window.scrollTo(0, 0);
+  }
+  function quizJudge(ok, picked) {
+    var z = S.quiz;
+    if (!z || z.answered) return;
+    var q = QS[z.pool[z.idx]];
+    z.answered = true;
+    z.ok = ok;
+    if (picked !== undefined) z.picked = picked;
+    if (ok) {
+      z.score++;
+      if (wrong[q.id]) { delete wrong[q.id]; STORE.set('zqgj_wrong', keysOf(wrong)); }
+      if (!knownQ[q.id]) { knownQ[q.id] = true; STORE.set('zqgj_knownq', keysOf(knownQ)); }
+    } else {
+      z.wrongList.push(z.pool[z.idx]);
+      wrong[q.id] = true;
+      STORE.set('zqgj_wrong', keysOf(wrong));
+      if (knownQ[q.id]) { delete knownQ[q.id]; STORE.set('zqgj_knownq', keysOf(knownQ)); }
+    }
+    render();
+  }
+  function briefAnswer(q) {
+    if (q.category === 'objective') return answerText(q);
+    var t = String(q.r || '').replace(/\n/g, ' ');
+    return t.length > 150 ? t.slice(0, 150) + '…' : t;
+  }
+  function quizSummaryHTML(z) {
+    var n = z.pool.length;
+    var rate = n ? Math.round(z.score / n * 100) : 0;
+    var html = '<div class="q-card"><h2 style="margin:0 0 6px">本轮完成 🎉</h2><p>掌握 / 答对 <b>' + z.score + '</b> / ' + n + ' 题，掌握率 <b>' + rate + '%</b>。</p>';
+    if (z.wrongList.length) {
+      html += '<div class="sub-label">本轮错题 · 回炉清单</div><ul class="wlist">';
+      for (var j = 0; j < z.wrongList.length; j++) {
+        var q = QS[z.wrongList[j]];
+        html += '<li><b>' + esc(q.typeLabel) + '</b>　' + esc(String(q.q || q.stem || '').replace(/\n/g, ' ').slice(0, 90)) + '<br><span class="ans-inline">✔ ' + esc(briefAnswer(q)) + '</span></li>';
+      }
+      html += '</ul>';
+    } else {
+      html += '<div class="tip">这一轮全对，没有错题！再去「考前10分钟」把口诀过一遍。</div>';
+    }
+    html += '<div class="pool-btns">'
+      + (z.wrongList.length ? '<button type="button" class="btn" data-act="quizRedoWrong">只重做本轮错题（' + z.wrongList.length + '）</button>' : '')
+      + '<button type="button" class="btn ghost" data-act="quizAgain">再来一轮</button>'
+      + '<button type="button" class="btn ghost" data-act="quizPick">换一组题型</button>'
+      + '<button type="button" class="btn ghost" data-act="go" data-go="home">回总览</button></div></div>';
+    return html;
+  }
+  function quizHTML() {
+    if (!S.quiz) return quizPickHTML();
+    var z = S.quiz;
+    if (z.idx >= z.pool.length) return quizSummaryHTML(z);
+    var q = QS[z.pool[z.idx]];
+    var catColor = q.category === 'short' ? '#c8912f' : (q.category === 'essay' ? '#b5402f' : (q.category === 'calc' ? '#3566a3' : '#2f7d6d'));
+    var html = '<div class="q-card"><div class="q-meta"><span>第 ' + (z.idx + 1) + ' / ' + z.pool.length + ' 题</span><span class="q-type">' + esc(q.typeLabel) + '</span><span class="tier tier-' + starCls(q.star) + '">' + esc(starLabel(q.star)) + '</span><span>' + esc(q.source || '') + '</span></div>';
+    if (q.starNote) html += '<div class="star-note">备注：' + esc(q.starNote) + '</div>';
+    html += '<div class="q-text">' + qStemHTML(q) + '</div>';
+
+    if (q.category === 'objective') {
+      if (q.subtype === 'choice') {
+        html += '<div class="q-opts">';
+        var opts = q.options || [];
+        for (var j = 0; j < opts.length; j++) {
+          var o = opts[j];
+          var cls = 'opt';
+          if (z.answered) {
+            cls += ' dis';
+            if (o.key === q.answerKey) cls += ' right';
+            else if (z.picked === o.key) cls += ' wrong';
+          }
+          html += '<button type="button" class="' + cls + '"' + (z.answered ? ' disabled' : '') + ' data-act="pick" data-key="' + esc(o.key) + '"><span class="lt">' + esc(o.key) + '</span><span>' + esc(o.text) + '</span></button>';
+        }
+        html += '</div>';
+      } else {
+        var vals = [['对', true, '说法正确'], ['错', false, '说法错误']];
+        html += '<div class="q-opts">';
+        for (var v = 0; v < vals.length; v++) {
+          var vcls = 'opt';
+          if (z.answered) {
+            vcls += ' dis';
+            if (vals[v][1] === q.answerBool) vcls += ' right';
+            else if (z.picked === vals[v][1]) vcls += ' wrong';
+          }
+          html += '<button type="button" class="' + vcls + '"' + (z.answered ? ' disabled' : '') + ' data-act="pick" data-val="' + (vals[v][1] ? 'true' : 'false') + '"><span class="lt">' + vals[v][0] + '</span><span>' + vals[v][2] + '</span></button>';
+        }
+        html += '</div>';
+      }
+      if (z.answered) {
+        html += '<div class="q-res ' + (z.ok ? 'ok' : 'bad') + '"><div>' + (z.ok ? '✅ 答对了！' : '❌ 没答对，已记进错题本') + '</div><div>参考答案：<b class="v">' + esc(answerText(q)) + '</b></div>'
+          + (q.explanation ? '<div>解析：' + esc(q.explanation) + '</div>' : '')
+          + (q.e ? '<div>大白话：' + esc(q.e) + '</div>' : '')
+          + (q.k ? '<div>口诀：' + esc(q.k) + '</div>' : '') + '</div>';
+      }
+    } else {
+      if (!z.revealed) {
+        html += '<div class="reveal-row"><button type="button" class="btn" data-act="reveal">看参考答案</button><span class="unit">先自己在心里（或纸上）列要点：简答写「要点标题 + 一句话」，论述写骨架，计算写公式，再展开核对。</span></div>';
+      } else {
+        html += '<div class="q-res ok">' + subjectiveAnswerHTML(q) + '</div>';
+        if (!z.answered) {
+          html += '<div class="self-btns"><button type="button" class="btn yes" data-act="selfScore" data-ok="true">记住了 ✓（答对）</button><button type="button" class="btn no" data-act="selfScore" data-ok="false">还不会，再练 ↻（进错题本）</button></div>';
+        } else {
+          html += '<div class="q-res ' + (z.ok ? 'ok' : 'bad') + '" style="margin-top:10px">' + (z.ok ? '已标记「记住了」，这题加入已掌握。' : '已标记「还不会」，已记进错题本，等下再来一轮。') + '</div>';
+        }
+      }
+    }
+    if (z.answered) {
+      html += '<div class="q-foot"><span class="q-meta">已记录 · 本轮已掌握 ' + z.score + ' 题</span><button type="button" class="btn" data-act="qnext">' + (z.idx + 1 >= z.pool.length ? '查看本轮结果 →' : '下一题 →') + '</button></div>';
+    }
+    html += '</div>';
+    return html;
+  }
+  function quizNext() {
+    var z = S.quiz;
+    if (!z) return;
+    z.idx++;
+    z.answered = false; z.ok = null; z.picked = null; z.revealed = false;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  /* ======================= 考前10分钟 ======================= */
+  function cramHTML() {
+    var high = [], essayCards = [], j;
+    for (j = 0; j < CARDS.length; j++) {
+      var c = CARDS[j];
+      if (c.star && c.star !== '待核对' && c.star.length >= 3) high.push(c);
+      if (c.cats && c.cats.indexOf('essay') !== -1) essayCards.push(c);
+    }
+    var wrongN = keysOf(wrong).length;
+    var html = '<section class="sec"><div class="sec-head"><h2>考前 10 分钟</h2><p>进考场前只看这一页：答题套路 → 必背公式 → 易混题眼 → 高星口诀 → 论述骨架。</p></div>'
+      + '<div class="cram-grid">'
+      + '<div class="cram-card wide"><h3>🧭 简答 / 论述 / 计算 · 答题四步法</h3><div class="steps">'
+      + '<div class="step"><b>① 定性</b><span>先写一句定义或总观点，把关键词亮出来。</span><i>→</i></div>'
+      + '<div class="step"><b>② 分点</b><span>简答 4–6 点、论述 3–4 层；每点「标题＋一句话解释」。</span><i>→</i></div>'
+      + '<div class="step"><b>③ 落点</b><span>计算题先写公式再代数；简答写出理论名称+作用。</span><i>→</i></div>'
+      + '<div class="step"><b>④ 收口</b><span>一句总结或结合材料，不留空白；字迹清楚。</span></div>'
+      + '</div><p class="quote">口诀：<b>定义开头亮关键词，要点分条排；论述多一层，计算写单位。</b>不会的题也别空着，把相关定义、公式、要点写上，能拿步骤分。</p></div>'
+      + '<div class="cram-card"><h3>🧮 必背公式墙</h3><div class="chips formula-chips">';
+    for (j = 0; j < FORMULAS.length; j++) html += '<span class="chip">' + esc(FORMULAS[j]) + '</span>';
+    html += '</div></div><div class="cram-card"><h3>⚠️ 易混题眼</h3><div class="chips">';
+    for (j = 0; j < PITFALLS.length; j++) html += '<span class="chip">' + esc(PITFALLS[j]) + '</span>';
+    html += '</div></div></div></section>';
+
+    html += '<section class="sec"><div class="sec-head"><h2>高星口诀墙</h2><p>背不出整段时，先想起这一句。以下来自原笔记明确标 ★★★ 及以上的考点。</p></div><div class="cram-card"><div class="slogan-list">';
+    for (j = 0; j < high.length; j++) {
+      html += '<div class="slogan-line"><span class="tier tier-' + starCls(high[j].star) + '">' + esc(high[j].star) + '</span><b>' + esc(high[j].title) + '</b>　' + esc(high[j].mnemonic || high[j].plain) + '</div>';
+    }
+    html += '</div></div></section>';
+
+    html += '<section class="sec"><div class="sec-head"><h2>论述骨架 · 计算模板</h2><p>论述题先记标题和骨架；计算题先认公式再代数。</p></div><div class="cram-card"><div class="slogan-list">';
+    for (j = 0; j < essayCards.length; j++) {
+      var ec = essayCards[j];
+      html += '<div class="slogan-line"><span class="tier tier-' + starCls(ec.star) + '">' + esc(starLabel(ec.star)) + '</span><b>' + esc(ec.title) + '</b>　' + esc(ec.plain) + '</div>';
+    }
+    for (j = 0; j < CARDS.length; j++) {
+      var cc = CARDS[j];
+      if (cc.cats && cc.cats.indexOf('calc') !== -1 && cc.mnemonic) {
+        html += '<div class="slogan-line"><span class="tier tier-' + starCls(cc.star) + '">' + esc(starLabel(cc.star)) + '</span><b>' + esc(cc.title) + '</b>　' + esc(cc.mnemonic) + '</div>';
+      }
+    }
+    html += '</div><div class="cram-cta"><button type="button" class="btn" data-act="go" data-go="quiz:wrong">错题回炉（' + wrongN + '）</button><button type="button" class="btn ghost" data-act="go" data-go="cat:calc">计算题 4 个计算器</button><button type="button" class="btn ghost" data-act="go" data-go="cards:pending">待核对闪卡</button></div></div></section>';
+    return html;
+  }
+
+  /* ======================= 渲染与事件 ======================= */
+  function render() {
+    var app = document.getElementById('app');
+    if (!app) return;
+    if (S.view === 'chapters') {
+      if (S.org !== 'cat') { S.org = 'chapter'; S.chap = chapterByKey(S.chap).key; }
+      else S.cat = catByKey(S.cat).key;
+    }
+    var html;
+    if (S.view === 'chapters') html = chaptersHTML();
+    else if (S.view === 'cards') html = cardsHTML();
+    else if (S.view === 'quiz') html = quizHTML();
+    else if (S.view === 'cram') html = cramHTML();
+    else { S.view = 'home'; html = homeHTML(); }
+    app.innerHTML = html;
+    document.body.setAttribute('data-view', S.view);
+    navActive();
+  }
+  function navActive() {
+    var nav = document.getElementById('nav');
+    if (!nav) return;
+    var btns = nav.getElementsByTagName('button');
+    for (var j = 0; j < btns.length; j++) {
+      if (btns[j].getAttribute('data-view') === S.view) btns[j].className = 'on';
+      else btns[j].className = '';
+    }
+  }
+  function updateStats() {
+    var a = document.getElementById('stat-known');
+    if (a) a.innerHTML = keysOf(known).length + '/' + CARDS.length;
+    var b = document.getElementById('stat-plan');
+    if (b) b.innerHTML = keysOf(planDone).length + '/' + PLAN_TOTAL;
+  }
+  function doGo(dest) {
+    if (!dest) return;
+    if (dest === 'home') { S.view = 'home'; }
+    else if (dest === 'cram') { S.view = 'cram'; }
+    else if (dest === 'chapters') { S.view = 'chapters'; }
+    else if (dest === 'cards') { if (!S.order.length) buildOrder(); S.view = 'cards'; }
+    else if (dest === 'quiz') { S.view = 'quiz'; }
+    else if (dest.indexOf('cat:') === 0) { S.org = 'cat'; S.cat = dest.slice(4); if (!catByKey(S.cat)) S.cat = 'objective'; S.view = 'chapters'; }
+    else if (dest.indexOf('chap:') === 0) { S.org = 'chapter'; S.chap = chapterByKey(dest.slice(5)).key; S.view = 'chapters'; }
+    else if (dest.indexOf('cards:') === 0) { S.deck = dest.slice(6); S.shuffle = false; buildOrder(); S.view = 'cards'; }
+    else if (dest.indexOf('quiz:') === 0) { startQuiz(dest.slice(5)); return; }
+    render();
+    window.scrollTo(0, 0);
+  }
+  function closestAct(node) {
+    var el = node;
+    while (el && el !== document) {
+      if (el.getAttribute && el.getAttribute('data-act')) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function refreshCalc(id) {
+    var box = document.getElementById('calc-out-' + id);
+    if (!box) return;
+    var calc = CALCULATORS[id];
+    box.innerHTML = renderCalcResult(calc.compute(getCalcRaw(id)));
+  }
+  function setKnownCard(id, val, btn) {
+    if (val) known[id] = true; else delete known[id];
+    STORE.set('zqgj_known', keysOf(known));
+    if (btn) {
+      if (val) btn.className = 'star on'; else btn.className = 'star';
+      btn.innerHTML = val ? '★ 已掌握' : '☆ 标记为已掌握';
+    }
+    updateStats();
+  }
+
+  document.addEventListener('click', function (e) {
+    var target = e.target || e.srcElement;
+    var t = closestAct(target);
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    if (act === 'go') { doGo(t.getAttribute('data-go')); return; }
+    if (act === 'setCat' || act === 'goCat') { S.org = 'cat'; S.cat = t.getAttribute('data-cat'); if (!catByKey(S.cat)) S.cat = 'objective'; S.view = 'chapters'; render(); window.scrollTo(0, 0); return; }
+    if (act === 'setChap' || act === 'goChapter') { S.org = 'chapter'; S.chap = t.getAttribute('data-chap') || t.getAttribute('data-go-chap') || t.getAttribute('data-go') || 'ch1'; S.chap = chapterByKey(S.chap).key; S.view = 'chapters'; render(); window.scrollTo(0, 0); return; }
+    if (act === 'setOrg') { S.org = t.getAttribute('data-org') === 'cat' ? 'cat' : 'chapter'; render(); window.scrollTo(0, 0); return; }
+    if (act === 'flip') { if (S.view === 'cards' && S.order.length) { S.flipped = !S.flipped; render(); } return; }
+    if (act === 'prev') { cardMove(-1); return; }
+    if (act === 'next') { cardMove(1); return; }
+    if (act === 'known') { cardMark(true); return; }
+    if (act === 'again') { cardMark(false); return; }
+    if (act === 'deck') { S.deck = t.getAttribute('data-deck'); S.shuffle = false; buildOrder(); render(); return; }
+    if (act === 'shuffle') { S.shuffle = !S.shuffle; buildOrder(); render(); return; }
+    if (act === 'toggleKnown') {
+      var id = t.getAttribute('data-id');
+      setKnownCard(id, !known[id], t);
+      return;
+    }
+    if (act === 'calcReset') {
+      var cid = t.getAttribute('data-calc-id');
+      var calc = CALCULATORS[cid];
+      if (!calc) return;
+      S.calcRaw[cid] = defaultsRaw(calc);
+      var inputs = document.querySelectorAll('[data-calc-input="' + cid + '"]');
+      for (var j = 0; j < inputs.length; j++) {
+        var key = inputs[j].getAttribute('data-calc-key');
+        inputs[j].value = S.calcRaw[cid][key];
+      }
+      refreshCalc(cid);
+      return;
+    }
+    if (act === 'quizStart') { startQuiz(t.getAttribute('data-sel')); return; }
+    if (act === 'pick') {
+      var z = S.quiz;
+      if (!z || z.answered) return;
+      var q = QS[z.pool[z.idx]];
+      if (q.subtype === 'choice') {
+        var picked = t.getAttribute('data-key');
+        quizJudge(picked === q.answerKey, picked);
+      } else {
+        var val = t.getAttribute('data-val') === 'true';
+        quizJudge(val === q.answerBool, val);
+      }
+      return;
+    }
+    if (act === 'reveal') { if (S.quiz && !S.quiz.revealed) { S.quiz.revealed = true; render(); } return; }
+    if (act === 'selfScore') { quizJudge(t.getAttribute('data-ok') === 'true'); return; }
+    if (act === 'qnext') { quizNext(); return; }
+    if (act === 'quizRedoWrong') {
+      var zz = S.quiz;
+      if (!zz || !zz.wrongList.length) return;
+      var pool = zz.wrongList.slice();
+      shuffleArr(pool);
+      S.quiz = { sel: zz.sel, pool: pool, idx: 0, answered: false, ok: null, picked: null, score: 0, wrongList: [], revealed: false };
+      S.view = 'quiz';
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (act === 'quizAgain') {
+      if (S.quiz) startQuiz(S.quiz.sel === 'wrong' ? 'all' : S.quiz.sel);
+      return;
+    }
+    if (act === 'quizPick') { S.quiz = null; S.quizMsg = ''; S.view = 'quiz'; render(); return; }
+  });
+
+  document.addEventListener('change', function (e) {
+    var target = e.target || e.srcElement;
+    if (target && target.getAttribute && target.getAttribute('data-plan')) {
+      var id = target.getAttribute('data-plan');
+      if (target.checked) planDone[id] = true; else delete planDone[id];
+      STORE.set('zqgj_plan', keysOf(planDone));
+      var task = target.parentNode && target.parentNode.parentNode;
+      if (task && task.className) {
+        if (target.checked) task.className = task.className.replace('task', 'task done');
+        else task.className = task.className.replace(' done', '');
+      }
+      updateStats();
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    var target = e.target || e.srcElement;
+    if (!target || !target.getAttribute) return;
+    var cid = target.getAttribute('data-calc-input');
+    if (!cid) return;
+    var key = target.getAttribute('data-calc-key');
+    var raw = getCalcRaw(cid);
+    raw[key] = target.value;
+    refreshCalc(cid);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (S.view !== 'cards') return;
+    var target = e.target || e.srcElement;
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+    var key = e.key || e.keyCode;
+    if (key === ' ' || key === 'Spacebar' || key === 'Space' || key === 32) {
+      if (e.preventDefault) e.preventDefault();
+      S.flipped = !S.flipped; render();
+    } else if (key === 'ArrowLeft' || key === 37) { cardMove(-1); }
+    else if (key === 'ArrowRight' || key === 39) { cardMove(1); }
+  });
+
+  function boot() {
+    var nav = document.getElementById('nav');
+    if (!nav) { render(); return; }
+    var btns = nav.getElementsByTagName('button');
+    for (var j = 0; j < btns.length; j++) {
+      (function (btn) {
+        btn.addEventListener('click', function () {
+          var v = btn.getAttribute('data-view');
+          if (v === 'cards' && !S.order.length) buildOrder();
+          S.view = v || 'home';
+          if (S.view === 'home' || S.view === 'cram') {}
+          render();
+          window.scrollTo(0, 0);
+        });
+      })(btns[j]);
+    }
+    render();
+  }
+  window.__ZQ__ = { getState: function () { return { view: S.view, org: S.org, chap: S.chap, cat: S.cat, deck: S.deck, known: keysOf(known), knownQ: keysOf(knownQ), wrong: keysOf(wrong), plan: keysOf(planDone) }; } };
+  boot();
+})();
+
+</script>
+</body>
+</html>
